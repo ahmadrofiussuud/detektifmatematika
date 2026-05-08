@@ -6,7 +6,7 @@ export const HUD = ({ mission, timeLeft, formatTime }) => {
   const isUrgent = timeLeft < 60;
 
   return (
-    <header className="h-16 border-b border-emerald-500/30 bg-black/50 backdrop-blur-sm flex items-center justify-between px-8 sticky top-0 z-40">
+    <header className="h-16 border-b border-emerald-500/30 bg-black/50 backdrop-blur-sm flex items-center justify-between px-4 lg:px-8 sticky top-0 z-40">
       <div className="flex items-center gap-4">
         <motion.div 
           animate={{ rotate: [0, 90, 90, 0], scale: [1, 1.1, 1] }}
@@ -27,7 +27,7 @@ export const HUD = ({ mission, timeLeft, formatTime }) => {
         className={`flex items-center gap-6 px-8 py-2 border-x border-emerald-500/30 ${isUrgent ? 'text-rose-500 border-rose-500/50' : 'text-emerald-400'}`}
       >
         <Timer size={24} className={isUrgent ? 'animate-spin-slow' : ''} />
-        <span className="text-3xl font-black tracking-mono tabular-nums">{formatTime(timeLeft)}</span>
+        <span className="text-xl lg:text-3xl font-black tracking-mono tabular-nums">{formatTime(timeLeft)}</span>
       </motion.div>
 
       <div className="flex items-center gap-8 text-right">

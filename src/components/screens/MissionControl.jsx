@@ -28,7 +28,7 @@ export const MissionControl = ({
     <div className="min-h-screen bg-slate-950 text-emerald-400 font-mono crt relative overflow-hidden flex flex-col">
       <HUD mission={mission} timeLeft={timeLeft} formatTime={formatTime} />
 
-      <main className="flex flex-1 overflow-hidden relative">
+      <main className="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden relative">
         <IntelPanel 
           mission={mission} 
           solvedNodes={solvedNodes} 
@@ -137,7 +137,7 @@ export const MissionControl = ({
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                className="w-full max-w-lg border-2 border-emerald-500 bg-black shadow-[0_0_100px_rgba(16,185,129,0.3)]"
+                className="w-full max-w-lg border-2 border-emerald-500 bg-black shadow-[0_0_100px_rgba(16,185,129,0.3)] max-h-[95vh] overflow-y-auto scrollbar-hide"
               >
                 <div className="p-4 border-b-2 border-emerald-500/30 flex justify-between items-center bg-emerald-500/5">
                   <div className="flex items-center gap-3">

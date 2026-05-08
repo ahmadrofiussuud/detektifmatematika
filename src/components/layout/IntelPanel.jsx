@@ -6,7 +6,7 @@ export const IntelPanel = ({ solvedNodes, intelCodes, mission, onInitiateExtract
   const isReady = solvedNodes.length === 3;
 
   return (
-    <aside className="w-80 border-r border-emerald-500/30 bg-black/40 flex flex-col p-6 gap-8">
+    <aside className="w-full lg:w-80 border-b lg:border-r border-emerald-500/30 bg-black/40 flex flex-col p-6 gap-8">
       <div className="space-y-6">
         <h2 className="text-[10px] font-black tracking-[0.3em] flex items-center gap-2 text-emerald-500/80 uppercase">
           <Activity size={14} className="text-emerald-500" /> Intel & Analytics
