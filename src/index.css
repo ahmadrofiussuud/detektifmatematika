@@ -1,65 +1,189 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
 
 :root {
-  background-color: #020617; /* slate-950 */
-  color: #34d399; /* emerald-400 */
+  /* Font */
+  --font-main: 'Nunito', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+
+  /* Warna ceria per dunia */
+  --world1-bg: #FFF9E6;
+  --world1-primary: #F9A825;
+  --world1-secondary: #66BB6A;
+  --world1-card: #FFFDE7;
+
+  --world2-bg: #E8F5E9;
+  --world2-primary: #43A047;
+  --world2-secondary: #FF7043;
+  --world2-card: #F1F8E9;
+
+  --world3-bg: #E3F2FD;
+  --world3-primary: #1E88E5;
+  --world3-secondary: #AB47BC;
+  --world3-card: #E8EAF6;
+
+  /* UI umum */
+  --btn-radius: 16px;
+  --card-radius: 20px;
+  --shadow-fun: 0 6px 0 rgba(0,0,0,0.12);
+  --shadow-card: 0 4px 16px rgba(0,0,0,0.08);
+
+  --bg-main: #FFFDE7;
+  --text-primary: #1A1A2E;
 }
 
 body {
   margin: 0;
-  font-family: 'JetBrains Mono', monospace;
-  overflow: hidden;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.6;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-y: auto;
 }
 
-/* CRT Scanline Effect */
-.crt::before {
-  content: " ";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-  z-index: 50;
-  background-size: 100% 4px, 3px 100%;
-  pointer-events: none;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-main);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
 }
 
-.tactical-border {
-  border: 1px solid #10b981;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+/* Playful Cartoon Shadow */
+.playful-shadow {
+  box-shadow: 4px 4px 0px 0px #000000;
 }
 
-.tactical-glow {
-  text-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+.playful-shadow-lg {
+  box-shadow: 6px 6px 0px 0px #000000;
 }
 
-.tactical-glow-red {
-  text-shadow: 0 0 8px rgba(244, 63, 94, 0.6);
+.playful-shadow-sm {
+  box-shadow: 2px 2px 0px 0px #000000;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+/* Rounded and border designs */
+.playful-border {
+  border: 3px solid #000000;
 }
 
-.animate-blink {
-  animation: blink 1s step-end infinite;
+.playful-border-sm {
+  border: 2px solid #000000;
 }
 
-/* Custom Scrollbar for tactical look */
+/* Bubbly Hover effect */
+.bubbly-hover {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.bubbly-hover:hover {
+  transform: scale(1.04) translateY(-2px);
+}
+.bubbly-hover:active {
+  transform: scale(0.97) translateY(0px);
+}
+
+/* 3D Fun Button styles */
+.fun-btn {
+  border: none;
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 0.08s, box-shadow 0.08s;
+  -webkit-text-stroke: 0.5px rgba(0,0,0,0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fun-btn:active:not(:disabled) {
+  transform: translateY(4px);
+}
+
+.fun-btn-green {
+  background: #4CAF50;
+  box-shadow: 0 6px 0 #2E7D32, 0 8px 12px rgba(0,0,0,0.15);
+}
+.fun-btn-green:active:not(:disabled) {
+  box-shadow: 0 2px 0 #2E7D32, 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.fun-btn-yellow {
+  background: #FFD600;
+  box-shadow: 0 6px 0 #F9A825, 0 8px 12px rgba(0,0,0,0.15);
+  color: #5D4037 !important;
+}
+.fun-btn-yellow:active:not(:disabled) {
+  box-shadow: 0 2px 0 #F9A825, 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.fun-btn-red {
+  background: #F44336;
+  box-shadow: 0 6px 0 #B71C1C, 0 8px 12px rgba(0,0,0,0.15);
+}
+.fun-btn-red:active:not(:disabled) {
+  box-shadow: 0 2px 0 #B71C1C, 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.fun-btn-blue {
+  background: #1E88E5;
+  box-shadow: 0 6px 0 #0D47A1, 0 8px 12px rgba(0,0,0,0.15);
+}
+.fun-btn-blue:active:not(:disabled) {
+  box-shadow: 0 2px 0 #0D47A1, 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Keyframes shake untuk jawaban salah */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+  20%, 40%, 60%, 80% { transform: translateX(6px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Keyframe untuk Awan Berarak */
+@keyframes cloud-drift {
+  0% { transform: translateX(-10%); }
+  50% { transform: translateX(10%); }
+  100% { transform: translateX(-10%); }
+}
+.animate-cloud-drift {
+  animation: cloud-drift 20s ease-in-out infinite;
+}
+
+/* Keyframe untuk Pin Map yang Membal-Membal */
+@keyframes pin-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05); }
+}
+.animate-pin-bounce {
+  animation: pin-bounce 2s ease-in-out infinite;
+}
+
+/* Keyframe Confetti Fall */
+@keyframes confetti-fall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: #10b981;
+  background: #ffe082; /* amber-200 */
+  border-radius: 9999px;
+  border: 2px solid var(--bg-main);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #059669;
+  background: #ffd54f; /* amber-300 */
 }

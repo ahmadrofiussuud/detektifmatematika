@@ -1,0 +1,464 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { PlayfulCard } from '../ui/PlayfulCard';
+import { ProgressBadge } from '../ui/ProgressBadge';
+import { Lock, Map, ArrowLeft, Award, Star, BookOpen, Edit3, Key, Trophy, HelpCircle, RefreshCw, X } from 'lucide-react';
+import { WORLDS } from '../../data/worlds';
+import { MISSIONS_BY_WORLD } from '../../data/missions';
+import { CLASS_CONFIG } from '../../data/classConfig';
+import { FunButton } from '../ui/FunButton';
+import { WorldBackground } from '../ui/WorldBackground';
+
+export const WorldMapScreen = ({ 
+  unlockedWorlds = [1], 
+  playerXP = 0, 
+  completedMissions = {},
+  onSelectWorld,
+  onBack,
+  onResetProgress,
+  selectedClass,
+  onResetClass
+}) => {
+  const [showGuide, setShowGuide] = useState(false);
+
+  const classConfig = CLASS_CONFIG[selectedClass] || CLASS_CONFIG[1];
+  const finalUnlockedWorlds = unlockedWorlds.filter(wId => classConfig.unlockedWorlds.includes(wId));
+
+  const getCompletedCount = (worldId) => {
+    let count = 0;
+    for (let i = 0; i < 3; i++) {
+      if (completedMissions[`${worldId}-${i}`]) {
+        count++;
+      }
+    }
+    return count;
+  };
+
+  // Get total stars earned in a specific world
+  const getWorldStarsCount = (worldId) => {
+    let count = 0;
+    for (let i = 0; i < 3; i++) {
+      const mId = `${worldId}-${i}`;
+      if (completedMissions[mId]) {
+        count += completedMissions[mId].stars;
+      }
+    }
+    return count;
+  };
+
+  const getPlayerBadgesList = () => {
+    const badges = [];
+    Object.keys(completedMissions).forEach(mId => {
+      const parts = mId.split('-');
+      const wId = parseInt(parts[0]);
+      const mIdx = parseInt(parts[1]);
+      const mList = MISSIONS_BY_WORLD[wId];
+      if (mList && mList[mIdx]) {
+        const bName = mList[mIdx].badge.name;
+        if (!badges.includes(bName)) {
+          badges.push(bName);
+        }
+      }
+    });
+    return badges;
+  };
+
+  const badgesEarned = getPlayerBadgesList();
+
+  return (
+    <div className="min-h-screen text-[#1A1A2E] font-sans p-4 md:p-8 flex flex-col items-center relative overflow-hidden">
+      <WorldBackground worldId={selectedClass ? CLASS_CONFIG[selectedClass].recommendedWorld : 1} />
+      
+      {/* Cartoon Clouds Background */}
+      <div className="absolute inset-0 pointer-events-none opacity-20 z-0">
+        <div className="absolute top-20 left-10 w-32 h-16 bg-white rounded-full blur-sm"></div>
+        <div className="absolute bottom-20 right-10 w-44 h-20 bg-white rounded-full blur-sm"></div>
+      </div>
+
+      {/* Header Bar */}
+      <div className="w-full max-w-5xl z-10 flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <FunButton 
+            variant="blue"
+            onClick={onBack}
+            className="!py-2 !px-4 !text-xs"
+          >
+            <ArrowLeft size={16} /> Kembali
+          </FunButton>
+          
+          <FunButton 
+            variant="blue"
+            onClick={() => setShowGuide(true)}
+            className="!py-2 !px-4 !text-xs"
+          >
+            <HelpCircle size={16} /> Panduan Bermain 📖
+          </FunButton>
+
+          <FunButton 
+            variant="red"
+            onClick={() => {
+              if (window.confirm('⚠️ Apakah kamu yakin ingin menghapus seluruh progres petualanganmu? Semua bintang dan XP akan diulang dari nol!')) {
+                onResetProgress();
+              }
+            }}
+            className="!py-2 !px-4 !text-xs"
+          >
+            <RefreshCw size={14} /> Reset Progres 🔄
+          </FunButton>
+
+          {selectedClass && CLASS_CONFIG[selectedClass] && (
+            <div className="flex items-center gap-1.5 border-3 border-black bg-white rounded-2xl p-1.5 shadow-[2px_2px_0px_#000] shrink-0">
+              <span 
+                className="text-[10px] font-black text-white px-2.5 py-1.5 rounded-xl border-2 border-black/10 uppercase leading-none"
+                style={{ backgroundColor: CLASS_CONFIG[selectedClass].color }}
+              >
+                {CLASS_CONFIG[selectedClass].label} | Fase {CLASS_CONFIG[selectedClass].phase}
+              </span>
+              <FunButton 
+                variant="red"
+                onClick={onResetClass}
+                className="!px-2.5 !py-1.5 !text-[9px] !min-h-0"
+              >
+                Ganti Kelas ⚙️
+              </FunButton>
+            </div>
+          )}
+        </div>
+
+        <ProgressBadge xp={playerXP} className="w-full sm:max-w-md" />
+      </div>
+
+      {/* Title */}
+      <div className="text-center space-y-1.5 mb-6 z-10">
+        <h2 className="text-3xl md:text-4xl font-black text-slate-800 tracking-tight flex items-center justify-center gap-2">
+          <Map size={32} className="text-amber-500 animate-bounce" /> PETA EKSPEDISI NUSANTARA
+        </h2>
+        <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+          Jelajahi kepulauan dan selesaikan tantangan matematika!
+        </p>
+      </div>
+
+      {/* Badges Drawer */}
+      {badgesEarned.length > 0 && (
+        <div className="w-full max-w-5xl z-10 flex flex-wrap justify-center gap-2 mb-6 p-3 bg-white border-3 border-black rounded-3xl playful-shadow-sm">
+          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest self-center mr-2">Lencana Budaya:</span>
+          {badgesEarned.map((bName, i) => (
+            <motion.div 
+              key={i}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="px-3.5 py-1 bg-yellow-100 border-2 border-black rounded-full font-black text-[9px] text-yellow-800 uppercase flex items-center gap-1 shadow-sm italic"
+            >
+              <Award size={12} className="text-yellow-700 animate-bounce" /> {bName}
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      {/* Cartoon Indonesian Map (SVG Inline) */}
+      <div className="w-full max-w-5xl bg-sky-100/90 border-3 border-black rounded-3xl p-6 relative overflow-hidden playful-shadow flex flex-col items-center justify-center mb-8 min-h-[300px]">
+        {/* Sky / Grid Overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px] opacity-[0.03] z-0"></div>
+
+        {/* Highly Stylized Cartoon SVG Map of Indonesia */}
+        <svg 
+          viewBox="0 0 800 280" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-auto z-10 max-w-[750px] overflow-visible"
+        >
+          {/* Sumatera (Green Island, West) */}
+          <path 
+            d="M 50,40 L 95,65 L 140,110 L 160,145 L 130,170 L 115,160 L 70,120 L 40,80 Z" 
+            fill="#a5f3fc" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
+            className="transition-colors duration-500 fill-[#81C784]"
+          />
+          {/* Java (Green Long Island, South-West) */}
+          <path 
+            d="M 175,185 L 230,185 L 290,195 L 340,195 L 335,205 L 250,205 L 170,195 Z" 
+            fill="#81C784" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
+          />
+          {/* Kalimantan (Large Orange Island, Center-North) */}
+          <path 
+            d="M 230,50 L 295,40 L 330,65 L 340,110 L 315,145 L 255,145 L 220,105 Z" 
+            fill="#AED581" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
+            className="transition-colors duration-500 fill-[#FFB74D]"
+          />
+          {/* Sulawesi (Orchid shape, Center-East) */}
+          <path 
+            d="M 390,50 L 420,50 L 405,80 L 440,85 L 430,98 L 398,90 L 415,125 L 390,125 L 380,85 Z" 
+            fill="#FFB74D" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
+            className="transition-colors duration-500 fill-[#FFB74D]"
+          />
+          {/* Nusa Tenggara / Bali chain */}
+          <path d="M 350,198 H 375 L 395,200 L 425,203 L 450,205 L 475,202 Z" stroke="black" strokeWidth="6" strokeLinecap="round" />
+          <path d="M 350,198 H 375 L 395,200 L 425,203 L 450,205 L 475,202 Z" stroke="#FFD54F" strokeWidth="3" strokeLinecap="round" />
+
+          {/* Papua (Large Blue Bird-like, East) */}
+          <path 
+            d="M 580,90 L 610,95 L 615,80 L 640,95 L 670,125 L 675,185 L 630,185 L 595,145 L 565,135 Z" 
+            fill="#a5f3fc" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
+            className="transition-colors duration-500 fill-[#4FC3F7]"
+          />
+
+          {/* COMPASS DECOR AT TOP-LEFT */}
+          <g transform="translate(680, 40) scale(0.6)">
+            <circle cx="50" cy="50" r="40" fill="white" stroke="black" strokeWidth="3" />
+            <path d="M 50,20 L 58,45 L 50,50 Z" fill="#F44336" stroke="black" strokeWidth="1.5" />
+            <path d="M 50,80 L 42,55 L 50,50 Z" fill="#90A4AE" stroke="black" strokeWidth="1.5" />
+            <circle cx="50" cy="50" r="4" fill="white" stroke="black" strokeWidth="2" />
+            <text x="47" y="14" fill="black" fontSize="12" fontWeight="bold">U</text>
+          </g>
+
+          {/* Map Grid Text decorative */}
+          <text x="320" y="240" fill="rgba(0,0,0,0.15)" fontSize="10" fontWeight="bold" fontFamily="monospace">SAMUDERA HINDIA</text>
+          <text x="320" y="25" fill="rgba(0,0,0,0.15)" fontSize="10" fontWeight="bold" fontFamily="monospace">LAUT UTARA</text>
+        </svg>
+
+        {/* 3 WORLD PINS OVERLAID DYNAMICALLY */}
+        <div className="absolute inset-0 z-20 pointer-events-none">
+          {WORLDS.map((w) => {
+            const isUnlocked = finalUnlockedWorlds.includes(w.id);
+            const isCompleted = getCompletedCount(w.id) === 3;
+            const starCount = getWorldStarsCount(w.id);
+            const isRecommended = classConfig.recommendedWorld === w.id;
+
+            // Manual coordinate offsets mapping perfectly to cartoon SVG islands
+            const coords = {
+              1: 'top-[50%] left-[22%]', // Sumatra-Java
+              2: 'top-[35%] left-[45%]', // Kalimantan-Sulawesi
+              3: 'top-[45%] left-[76%]', // Papua/Bali/NTT
+            };
+
+            return (
+              <div 
+                key={w.id} 
+                className={`absolute ${coords[w.id]} pointer-events-auto transform -translate-x-1/2 -translate-y-1/2`}
+              >
+                <motion.button
+                  whileHover={isUnlocked ? { scale: 1.15 } : {}}
+                  whileTap={isUnlocked ? { scale: 0.95 } : {}}
+                  onClick={() => {
+                    if (isUnlocked) {
+                      onSelectWorld(w.id);
+                    } else {
+                      alert(`⚠️ Dunia ${w.id} Terkunci! Selesaikan Dunia ${w.id - 1} terlebih dahulu.`);
+                    }
+                  }}
+                  className={`relative p-3 rounded-full border-3 flex items-center justify-center transition-all duration-300 shadow-[3px_3px_0px_#000]
+                    ${isUnlocked 
+                      ? 'bg-yellow-300 border-black hover:bg-yellow-200 cursor-pointer animate-pin-bounce' 
+                      : 'bg-slate-300 border-slate-400 text-slate-500 cursor-not-allowed grayscale'}`}
+                >
+                  {!isUnlocked ? (
+                    <Lock size={20} className="stroke-[2.5]" />
+                  ) : (
+                    <span className="text-xl select-none">
+                      {w.id === 1 ? '🏠' : w.id === 2 ? '🌳' : '🌟'}
+                    </span>
+                  )}
+
+                  {/* Title Label under Pin */}
+                  <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-white border-2 border-black rounded-full px-2 py-0.5 text-[8px] font-black tracking-wide uppercase whitespace-nowrap shadow-sm">
+                    {w.name}
+                  </span>
+
+                  {/* Stars earned badge above Pin */}
+                  {isUnlocked && starCount > 0 && (
+                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-amber-400 border-2 border-black rounded-full px-1.5 py-0.5 flex items-center gap-0.5 shadow-sm text-[8px] font-black text-slate-900 leading-none">
+                      <Star size={8} className="fill-slate-900 stroke-none" /> {starCount}
+                    </div>
+                  )}
+
+                  {/* Recommendation badge above Pin */}
+                  {isUnlocked && isRecommended && (
+                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-yellow-400 border-2 border-black rounded-full px-2 py-0.5 flex items-center gap-0.5 shadow-md text-[7px] font-extrabold text-slate-900 uppercase whitespace-nowrap animate-bounce leading-none z-30">
+                      ⭐ Untukmu!
+                    </div>
+                  )}
+                </motion.button>
+              </div>
+            );
+          })}
+        </div>
+
+      </div>
+
+      {/* Grid of details for Worlds */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full z-10 items-stretch">
+        {WORLDS.map((w, index) => {
+          const isUnlocked = finalUnlockedWorlds.includes(w.id);
+          const completedCount = getCompletedCount(w.id);
+          const isRecommended = classConfig.recommendedWorld === w.id;
+
+          return (
+            <PlayfulCard
+              key={w.id}
+              color={isUnlocked ? w.cardColor : 'white'}
+              className={`flex flex-col justify-between min-h-[350px] text-left relative overflow-hidden
+                ${!isUnlocked ? 'opacity-60 grayscale border-dashed pointer-events-none' : ''}`}
+              delay={index * 0.08}
+            >
+              {/* Inner padlock overlay */}
+              {!isUnlocked && (
+                <div className="absolute inset-0 bg-slate-200/50 backdrop-blur-[1px] flex flex-col items-center justify-center z-10 p-6 text-center">
+                  <div className="w-12 h-12 bg-white border-3 border-black rounded-full flex items-center justify-center shadow-md mb-2 animate-bounce" style={{ animationDuration: '3s' }}>
+                    <Lock size={20} className="text-slate-400" />
+                  </div>
+                  <h4 className="font-black text-slate-700 text-xs uppercase">Dunia Terkunci</h4>
+                  <p className="text-[9px] text-slate-500 font-bold mt-1 uppercase max-w-[150px]">
+                    Selesaikan Dunia {w.id - 1} terlebih dahulu untuk membukanya!
+                  </p>
+                </div>
+              )}
+
+              {/* Title info */}
+              <div>
+                <div className="flex justify-between items-center mb-4">
+                  <span className="text-[9px] bg-white border-2 border-black rounded-full px-2.5 py-0.5 font-black uppercase shadow-sm">
+                    Dunia {w.id}
+                  </span>
+                  {isRecommended && (
+                    <span className="text-[9px] bg-amber-400 text-slate-900 border-2 border-black rounded-full px-2.5 py-0.5 font-black shadow-sm uppercase animate-pulse flex items-center gap-0.5">
+                      ⭐ Rekomendasi
+                    </span>
+                  )}
+                  <span className="text-[9px] bg-white border-2 border-black rounded-full px-2.5 py-0.5 font-black shadow-sm uppercase">
+                    {w.gradeLevel}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-slate-800 leading-tight mb-2 uppercase">
+                  {w.name}
+                </h3>
+
+                {/* Progress bar info */}
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="h-1.5 flex-1 bg-black/10 rounded-full overflow-hidden p-0.5 border border-black/10">
+                    <div 
+                      className="h-full bg-slate-800 rounded-full" 
+                      style={{ width: `${(completedCount / 3) * 100}%` }}
+                    />
+                  </div>
+                  <span className="text-[8px] font-black uppercase text-slate-600 bg-white/60 px-2 py-0.5 border border-black/10 rounded-full">
+                    {completedCount} / 3 Misi Selesai
+                  </span>
+                </div>
+
+                <p className="text-xs text-slate-600 font-medium leading-relaxed mt-2">
+                  {w.description}
+                </p>
+              </div>
+
+              {/* Select button */}
+              <div className="mt-6">
+                <FunButton
+                  variant="green"
+                  onClick={() => onSelectWorld(w.id)}
+                  className="w-full"
+                >
+                  🚀 Pilih Ekspedisi
+                </FunButton>
+              </div>
+
+            </PlayfulCard>
+          );
+        })}
+      </div>
+
+      {/* GUIDE MODAL */}
+      {showGuide && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <motion.div 
+            initial={{ scale: 0.9, y: 30 }}
+            animate={{ scale: 1, y: 0 }}
+            className="w-full max-w-4xl border-3 border-black bg-white rounded-3xl shadow-[8px_8px_0px_rgba(0,0,0,1)] max-h-[90vh] flex flex-col overflow-hidden relative z-50 p-6"
+          >
+            {/* Close Button */}
+            <button 
+              onClick={() => setShowGuide(false)}
+              className="absolute top-4 right-4 p-2 hover:bg-rose-100 hover:text-rose-600 rounded-full border-2 border-black bg-white transition-colors cursor-pointer z-10"
+            >
+              <X size={20} className="stroke-[2.5]" />
+            </button>
+
+            {/* Scrollable Modal Content */}
+            <div className="overflow-y-auto flex-1 scrollbar-hide pr-1 mt-6">
+              <div className="text-center space-y-2 mb-8 mt-2">
+                <span className="text-[10px] bg-yellow-400 border-2 border-black rounded-full px-3 py-1 font-black text-amber-900 uppercase">
+                  📖 Petunjuk Petualangan
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-black text-slate-800 uppercase tracking-tight mt-2">Cara Bermain Game</h3>
+                <p className="text-xs font-bold text-slate-500 leading-normal max-w-md mx-auto">
+                  Bantu Raka memecahkan teka-teki matematika dengan 4 langkah mudah berikut ini!
+                </p>
+              </div>
+
+              {/* 4 Illustrated Steps */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                
+                {/* Step 1 */}
+                <div className="p-4 bg-sky-50 border-2 border-black rounded-2xl flex flex-col items-center text-center space-y-3 relative overflow-hidden playful-shadow-sm">
+                  <div className="w-12 h-12 bg-sky-200 border-2 border-black rounded-full flex items-center justify-center text-xl font-black text-sky-800 shadow-inner">
+                    1
+                  </div>
+                  <BookOpen size={32} className="text-sky-600 animate-bounce" style={{ animationDuration: '3s' }} />
+                  <h4 className="font-extrabold text-slate-800 text-sm">Belajar Materi</h4>
+                  <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    Pahami konsep matematika sederhana di buku Raka sebelum mulai bermain!
+                  </p>
+                </div>
+
+                {/* Step 2 */}
+                <div className="p-4 bg-emerald-50 border-2 border-black rounded-2xl flex flex-col items-center text-center space-y-3 relative overflow-hidden playful-shadow-sm">
+                  <div className="w-12 h-12 bg-emerald-200 border-2 border-black rounded-full flex items-center justify-center text-xl font-black text-emerald-800 shadow-inner">
+                    2
+                  </div>
+                  <Edit3 size={32} className="text-emerald-600 animate-bounce" style={{ animationDuration: '3.5s' }} />
+                  <h4 className="font-extrabold text-slate-800 text-sm">Jawab Soal</h4>
+                  <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    Selesaikan 3 pos teka-teki perjalanan matematika yang seru dan menyenangkan!
+                  </p>
+                </div>
+
+                {/* Step 3 */}
+                <div className="p-4 bg-amber-50 border-2 border-black rounded-2xl flex flex-col items-center text-center space-y-3 relative overflow-hidden playful-shadow-sm">
+                  <div className="w-12 h-12 bg-amber-200 border-2 border-black rounded-full flex items-center justify-center text-xl font-black text-amber-800 shadow-inner">
+                    3
+                  </div>
+                  <Key size={32} className="text-amber-600 animate-bounce" style={{ animationDuration: '4s' }} />
+                  <h4 className="font-extrabold text-slate-800 text-sm">Kumpulkan Sandi</h4>
+                  <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    Catat setiap kepingan huruf sandi rahasia yang terkumpul di dalam jurnal!
+                  </p>
+                </div>
+
+                {/* Step 4 */}
+                <div className="p-4 bg-rose-50 border-2 border-black rounded-2xl flex flex-col items-center text-center space-y-3 relative overflow-hidden playful-shadow-sm">
+                  <div className="w-12 h-12 bg-rose-200 border-2 border-black rounded-full flex items-center justify-center text-xl font-black text-rose-800 shadow-inner">
+                    4
+                  </div>
+                  <Trophy size={32} className="text-rose-600 animate-bounce" style={{ animationDuration: '4.5s' }} />
+                  <h4 className="font-extrabold text-slate-800 text-sm">Buka Peti Emas</h4>
+                  <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    Masukkan sandi rahasia dengan tepat untuk membuka peti emas dan raih bintang!
+                  </p>
+                </div>
+
+              </div>
+
+              <button 
+                onClick={() => setShowGuide(false)}
+                className="w-full py-4.5 bg-yellow-400 hover:bg-yellow-300 border-3 border-black text-sm font-black tracking-wide text-slate-800 rounded-2xl shadow-[4px_4px_0px_#000] active:translate-y-0.5 transition-all uppercase cursor-pointer min-h-[44px] mb-2"
+              >
+                Aku Siap Berpetualang! 🧭
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+    </div>
+  );
+};
+export default WorldMapScreen;

@@ -1,50 +1,61 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Timer } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Compass, Timer, MapPin } from 'lucide-react';
 
 export const HUD = ({ mission, timeLeft, formatTime }) => {
   const isUrgent = timeLeft < 60;
+  const faseChar = mission.worldId === 1 ? 'A' : mission.worldId === 2 ? 'B' : 'C';
+
+  const formatMinutesSeconds = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m}m ${s < 10 ? '0' : ''}${s}d`;
+  };
 
   return (
-    <header className="h-16 border-b border-emerald-500/30 bg-black/50 backdrop-blur-sm flex items-center justify-between px-4 lg:px-8 sticky top-0 z-40">
-      <div className="flex items-center gap-4">
+    <header className="bg-sky-100 border-b-4 border-black p-4 flex flex-col md:flex-row md:items-center md:justify-between px-6 gap-4 relative z-40">
+      {/* Title / Location Section */}
+      <div className="flex items-center gap-3">
         <motion.div 
-          animate={{ rotate: [0, 90, 90, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="p-2 border border-emerald-500 bg-emerald-500/10"
+          animate={{ rotate: [0, 10, -10, 0] }}
+          transition={{ duration: 3, repeat: Infinity }}
+          className="p-2 border-2 border-black bg-yellow-300 rounded-2xl shadow-sm"
         >
-          <Terminal size={20} />
+          <Compass size={24} className="text-amber-700" />
         </motion.div>
         <div>
-          <h1 className="text-[10px] tracking-widest text-emerald-500/60 font-black uppercase">Mission Profile</h1>
-          <p className="text-lg font-black tracking-tighter text-emerald-400 italic uppercase">{mission.name}</p>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] bg-[#ef4444] text-white border-2 border-black rounded-full px-2 py-0.5 font-bold flex items-center gap-1 shadow-sm">
+              🇮🇩 INDONESIA
+            </span>
+            <span className="text-[10px] bg-[#3b82f6] text-white border-2 border-black rounded-full px-2 py-0.5 font-bold shadow-sm">
+              Fase {faseChar}
+            </span>
+          </div>
+          <h1 className="text-lg font-extrabold tracking-tight text-slate-800 uppercase flex items-center gap-1">
+            <MapPin size={16} className="text-amber-500 inline" /> {mission.title}
+          </h1>
         </div>
       </div>
 
+      {/* Timer Section */}
       <motion.div 
-        animate={isUrgent ? { scale: [1, 1.05, 1], backgroundColor: ['rgba(0,0,0,0.5)', 'rgba(244,63,94,0.1)', 'rgba(0,0,0,0.5)'] } : {}}
+        animate={isUrgent ? { scale: [1, 1.05, 1] } : {}}
         transition={{ duration: 0.5, repeat: Infinity }}
-        className={`flex items-center gap-6 px-8 py-2 border-x border-emerald-500/30 ${isUrgent ? 'text-rose-500 border-rose-500/50' : 'text-emerald-400'}`}
+        className={`flex items-center justify-center gap-3 px-6 py-2 border-3 border-black rounded-2xl shadow-[3px_3px_0px_#000]
+          ${isUrgent ? 'bg-rose-200 text-rose-700 animate-pulse' : 'bg-yellow-100 text-slate-800'}`}
       >
-        <Timer size={24} className={isUrgent ? 'animate-spin-slow' : ''} />
-        <span className="text-xl lg:text-3xl font-black tracking-mono tabular-nums">{formatTime(timeLeft)}</span>
+        <Timer size={24} className={isUrgent ? 'animate-spin-slow' : 'text-slate-600'} />
+        <span className="text-xl md:text-2xl font-black tracking-wider tabular-nums">
+          Waktu: {formatMinutesSeconds(timeLeft)}
+        </span>
       </motion.div>
 
-      <div className="flex items-center gap-8 text-right">
-        <div className="hidden lg:block">
-          <p className="text-[10px] text-emerald-500/40 uppercase font-black">Difficulty Level</p>
-          <p className="text-xs font-black tracking-widest text-emerald-500/80">{mission.difficulty}</p>
-        </div>
-        <div>
-          <p className="text-[10px] text-emerald-500/60 uppercase font-black">Network Status</p>
-          <div className="flex items-center gap-2 justify-end">
-            <motion.span 
-              animate={{ opacity: [1, 0.4, 1] }}
-              transition={{ duration: 1, repeat: Infinity }}
-              className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"
-            ></motion.span>
-            <span className="text-xs font-black text-emerald-500 uppercase tracking-widest">Encrypted</span>
-          </div>
+      {/* Stats/Fase Level Section */}
+      <div className="flex items-center gap-4 text-right justify-between md:justify-end">
+        <div className="text-left md:text-right">
+          <p className="text-[10px] text-slate-500 font-bold uppercase">Materi Belajar</p>
+          <p className="text-xs font-extrabold text-indigo-600">{mission.material.concept}</p>
         </div>
       </div>
     </header>
