@@ -13,6 +13,7 @@ import { FunButton } from '../ui/FunButton';
 import { WorldBackground } from '../ui/WorldBackground';
 import { LocationIllustration } from '../ui/LocationIllustration';
 import { triggerConfetti } from '../ui/ConfettiEffect';
+import { getCurrentBartleType, trackBehavior } from '../../utils/bartleDetector';
 
 export const GameScreen = ({
   mission,
@@ -33,11 +34,18 @@ export const GameScreen = ({
   extractionCode,
   setExtractionCode,
   currentMissionIdx,
-  onAbort
+  onAbort,
+  onReadMaterialAgain,
 }) => {
   const [isShaking, setIsShaking] = useState(false);
   const [mascotMood, setMascotMood] = useState('idle');
   const [wrongAttempts, setWrongAttempts] = useState(0);
+
+  const dominantType = getCurrentBartleType();
+  const progressData = JSON.parse(localStorage.getItem('ekspedisi_nusantara_progress') || '{}');
+  const missionProgress = progressData.completedMissions?.[mission.id] || null;
+  const bestStars = missionProgress ? missionProgress.stars : 0;
+  const bestTime = localStorage.getItem(`rekor_waktu_${mission.id}`) || null;
 
   useEffect(() => {
     setWrongAttempts(0);
@@ -110,6 +118,12 @@ export const GameScreen = ({
       setMascotMood('happy');
       triggerConfetti(15);
       setTimeout(() => setMascotMood('idle'), 2500);
+
+      // Track HINT_IGNORED if correct on the first attempt (wrongAttempts === 0)
+      if (wrongAttempts === 0) {
+        trackBehavior('HINT_IGNORED');
+      }
+
       handleSolveNode(e);
     } else {
       playErrorSound();
@@ -149,7 +163,9 @@ export const GameScreen = ({
 
   const classConfig = CLASS_CONFIG[selectedClass] || CLASS_CONFIG[1];
   const adaptive = activeNode ? getAdaptiveQuestion(activeNode, classConfig.phase) : null;
-  const showHint = activeNode && activeNode.hint && (classConfig.hintEnabled ? wrongAttempts >= 1 : wrongAttempts >= 2);
+  // Show hint: first wrong attempt shows Raka's tip, second shows the full hint text
+  const showFirstHint = activeNode && wrongAttempts >= 1;
+  const showFullHint  = activeNode && activeNode.hint && (classConfig.hintEnabled ? wrongAttempts >= 1 : wrongAttempts >= 2);
 
   // Helper to render cute visual counters for kids (e.g. 5 apples = 5 apple emojis)
   const renderVisualIllustrations = (question) => {
@@ -210,7 +226,34 @@ export const GameScreen = ({
           >
             {/* Mascot RAKA and active info */}
             <div className="flex items-center gap-3">
-              <MascotDisplay expression={getActiveMascotMood()} size="sm" />
+              <div className="relative flex items-center">
+                <MascotDisplay expression={getActiveMascotMood()} size="sm" />
+                <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-white border-2 border-black rounded-full overflow-hidden flex items-center justify-center p-0.5 shadow-md">
+                  {character === 'sena' ? (
+                    <svg viewBox="0 0 100 100" className="w-full h-full">
+                      <circle cx="50" cy="50" r="46" fill="#FFF9C4" stroke="black" strokeWidth="2.5" />
+                      <circle cx="50" cy="55" r="30" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+                      <path d="M 28,45 C 32,30 45,28 50,35 C 55,28 68,30 72,45 C 60,40 40,40 28,45 Z" fill="#5D4037" stroke="black" strokeWidth="2" />
+                      <path d="M 15,40 C 25,36 75,36 85,40 Z" fill="#81C784" stroke="black" strokeWidth="2.5" />
+                      <path d="M 25,38 C 25,18 75,18 75,38 Z" fill="#4CAF50" stroke="black" strokeWidth="2.5" />
+                      <circle cx="40" cy="56" r="4.5" fill="black" />
+                      <circle cx="60" cy="56" r="4.5" fill="black" />
+                      <path d="M 44,65 C 44,72 56,72 56,65" fill="none" stroke="black" strokeWidth="2.5" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 100 100" className="w-full h-full">
+                      <circle cx="50" cy="50" r="46" fill="#E1F5FE" stroke="black" strokeWidth="2.5" />
+                      <circle cx="50" cy="58" r="28" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+                      <path d="M 23,48 C 30,35 45,35 50,42 C 55,35 70,35 77,48 Z" fill="#212121" stroke="black" strokeWidth="2" />
+                      <circle cx="39" cy="56" r="8.5" fill="none" stroke="#E53935" strokeWidth="3.5" />
+                      <circle cx="61" cy="56" r="8.5" fill="none" stroke="#E53935" strokeWidth="3.5" />
+                      <circle cx="39" cy="56" r="3" fill="black" />
+                      <circle cx="61" cy="56" r="3" fill="black" />
+                      <path d="M 45,67 C 45,73 55,73 55,67" fill="none" stroke="black" strokeWidth="2.5" />
+                    </svg>
+                  )}
+                </div>
+              </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-xl font-black text-slate-800 leading-tight">Misi: {mission.title}</h3>
@@ -223,15 +266,35 @@ export const GameScreen = ({
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] text-[#FF9800] font-black bg-yellow-50 border border-amber-200 rounded-full px-3 py-0.5 inline-block mt-0.5">
-                  Bantu Raka melewati 3 pos perjalanan!
-                </p>
+                <div className="flex flex-col gap-1 mt-1">
+                  <p className="text-[10px] text-[#FF9800] font-black bg-yellow-50 border border-amber-200 rounded-full px-3 py-0.5 inline-block self-start">
+                    Bantu Raka melewati 3 pos perjalanan!
+                  </p>
+                  {dominantType === 'achiever' && (
+                    <p className="text-[9px] font-black text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-0.5 inline-block self-start">
+                      🏅 Bintang terbaik misimu: {bestStars > 0 ? '⭐'.repeat(bestStars) : 'Belum ada'}
+                    </p>
+                  )}
+                  {dominantType === 'competitor' && (
+                    <p className="text-[9px] font-black text-red-600 bg-red-50 border border-red-200 rounded-full px-2.5 py-0.5 inline-block self-start animate-pulse">
+                      ⚡ Rekor waktu terbaikmu: {bestTime ? `${bestTime} detik` : 'Belum ada'}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Timer bar integrated inside the map header */}
-            <div className="w-full sm:w-64 shrink-0">
-              <TimerBar timeLeft={timeLeft} totalTime={mission.timeLimit} />
+            {/* Timer bar integrated inside the map header with Reread Button */}
+            <div className="w-full sm:w-64 shrink-0 flex flex-col items-stretch sm:items-end gap-2">
+              <TimerBar timeLeft={timeLeft} totalTime={mission.timeLimit} isBossFight={!!mission.isBossFight} />
+              <FunButton
+                variant={dominantType === 'explorer' ? 'yellow' : 'blue'}
+                onClick={onReadMaterialAgain}
+                className={`!py-1 !px-2 !text-[9px] !min-h-0 border-2 border-black shadow-[1.5px_1.5px_0px_#000] cursor-pointer
+                  ${dominantType === 'explorer' ? 'animate-bounce !py-1.5 !px-3.5 !text-[10px] font-black' : ''}`}
+              >
+                {dominantType === 'explorer' ? '💡 Lihat Materi Lagi' : 'Baca Lagi ↩'}
+              </FunButton>
             </div>
           </motion.div>
 
@@ -373,16 +436,33 @@ export const GameScreen = ({
                     </div>
                   </div>
 
-                  {/* Hint box if wrong attempts exceed threshold */}
+                  {/* Hint box — supportive multi-level */}
                   <AnimatePresence>
-                    {showHint && (
+                    {showFirstHint && !showFullHint && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        className="p-3 bg-sky-50 border-2 border-sky-300 rounded-2xl flex items-start gap-3 text-sky-900 font-bold text-sm relative overflow-hidden"
+                      >
+                        <div className="absolute top-0 left-0 w-1.5 h-full bg-sky-300" />
+                        <span className="text-lg shrink-0">🤔</span>
+                        <div>
+                          <p className="text-[10px] font-black text-sky-600 uppercase tracking-widest mb-0.5">Coba pikirkan lagi...</p>
+                          <p className="text-slate-700 font-bold leading-relaxed text-xs">
+                            Petunjuk: {activeNode.hint}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                    {showFullHint && (
                       <motion.div 
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         className="p-4 bg-amber-50 border-3 border-amber-400 rounded-2xl flex items-start gap-3 text-amber-900 font-bold text-sm relative overflow-hidden"
                       >
-                        <div className="absolute top-0 left-0 w-2 h-full bg-amber-400"></div>
+                        <div className="absolute top-0 left-0 w-2 h-full bg-amber-400" />
                         <HelpCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5 animate-bounce" />
                         <div>
                           <p className="text-[10px] font-black text-amber-700 uppercase tracking-widest mb-0.5">Petunjuk dari Raka: 🦜</p>
@@ -406,6 +486,10 @@ export const GameScreen = ({
                       className="w-full bg-slate-50 border-3 border-black p-4 text-2xl text-center rounded-2xl focus:bg-white focus:border-indigo-500 outline-none font-black text-slate-800"
                       placeholder={activeNode.answerType === 'fraction' ? "Contoh: 1/2 atau 3/4" : "Tulis jawaban di sini"}
                     />
+                    {/* No-penalty reassurance */}
+                    <p className="text-center text-[10px] text-slate-400 font-bold">
+                      😊 Tidak ada hukuman untuk jawaban salah
+                    </p>
                   </div>
 
                   <AnimatePresence>

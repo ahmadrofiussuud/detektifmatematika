@@ -9,12 +9,16 @@ import { GameScreen } from './components/screens/GameScreen';
 import { VictoryScreen } from './components/screens/VictoryScreen';
 import { GameOverScreen } from './components/screens/GameOverScreen';
 import { ClassSelectScreen } from './components/screens/ClassSelectScreen';
+import { MissionPathScreen, PATH_CONFIG } from './components/screens/MissionPathScreen';
+import { BossFightIntroScreen } from './components/screens/BossFightIntroScreen';
+import { LoginProfileScreen } from './components/screens/LoginProfileScreen';
 import { CLASS_CONFIG } from './data/classConfig';
 import { getAdaptiveQuestion } from './utils/getAdaptiveQuestion';
 import { triggerConfetti } from './components/ui/ConfettiEffect';
 
 import { useGameTimer } from './hooks/useGameTimer';
 import { usePlayerProgress } from './hooks/usePlayerProgress';
+import { trackBehavior } from './utils/bartleDetector';
 
 export default function App() {
   // 1. STATE GLOBAL UTAMA
@@ -30,6 +34,11 @@ export default function App() {
   
   const [selectedCharacter, setSelectedCharacter] = useState('sena'); // sena, rara
 
+  // Path selection state (A or B)
+  const [selectedPath, setSelectedPath] = useState(() => {
+    return localStorage.getItem('ekspedisi_selected_path') || null;
+  });
+
   // Game session states (not saved persistently)
   const [solvedNodes, setSolvedNodes] = useState([]);
   const [activeNode, setActiveNode] = useState(null);
@@ -37,9 +46,31 @@ export default function App() {
   const [errorMsg, setErrorMsg] = useState('');
   const [inputValue, setInputValue] = useState('');
   const [extractionCode, setExtractionCode] = useState(['', '', '']);
+  const [isFromGame, setIsFromGame] = useState(false);
 
   // 2. CUSTOM HOOKS INTEGRATION
-  const { progress, updateProgress, resetProgress } = usePlayerProgress();
+  const { 
+    progress, 
+    updateProgress, 
+    resetProgress, 
+    getAttemptCount, 
+    incrementAttempt, 
+    resetAttempt,
+    profilesList,
+    activeProfile,
+    createProfile,
+    loginProfile,
+    logoutProfile
+  } = usePlayerProgress();
+
+  // Redirect to login if no profile is active
+  React.useEffect(() => {
+    if (!activeProfile) {
+      setCurrentScreen('loginProfile');
+    } else if (currentScreen === 'loginProfile') {
+      setCurrentScreen('welcome');
+    }
+  }, [activeProfile]);
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -53,15 +84,27 @@ export default function App() {
 
   const handleTimeUp = () => {
     timer.stop();
+    // Track attempt count for contextual fail messages
+    if (activeMission) incrementAttempt(activeMission.id);
     transitionToScreen('gameover');
   };
 
   const timer = useGameTimer(handleTimeUp);
 
   // 3. DERIVED MISSION STATE
-  const missionsList = selectedWorld ? MISSIONS_BY_WORLD[selectedWorld] : [];
-  const activeMission = (selectedWorld !== null && selectedMission !== null) 
-    ? missionsList[selectedMission] 
+  // Reorder missions based on chosen path
+  const getRawMissionsList = (worldId) => {
+    if (!worldId) return [];
+    const raw = MISSIONS_BY_WORLD[worldId];
+    if (!raw) return [];
+    const pathCfg = selectedPath && PATH_CONFIG[worldId]?.[selectedPath];
+    if (!pathCfg) return raw;
+    return pathCfg.order.map(idx => raw[idx]);
+  };
+
+  const missionsList = getRawMissionsList(selectedWorld);
+  const activeMission = (selectedWorld !== null && selectedMission !== null)
+    ? missionsList[selectedMission]
     : null;
 
   // 4. ACTION HANDLERS
@@ -69,6 +112,11 @@ export default function App() {
     setSelectedMission(missionIdx);
     const missionObj = missionsList[missionIdx];
     
+    // Track retry for achievers if mission was already completed
+    if (progress.completedMissions[missionObj.id]) {
+      trackBehavior('RETRY_FOR_MORE_STARS');
+    }
+
     // Reset session states
     setSolvedNodes([]);
     setCollectedFragments(['?', '?', '?']);
@@ -77,6 +125,7 @@ export default function App() {
     setActiveNode(null);
     setShowEscape(false);
     setInputValue('');
+    setIsFromGame(false);
     
     // Reset timer to preparing state with adaptive time multiplier
     const classConfig = CLASS_CONFIG[selectedClass];
@@ -90,12 +139,35 @@ export default function App() {
 
   const handleStartGameFromMaterial = () => {
     if (activeMission) {
-      const classConfig = CLASS_CONFIG[selectedClass];
-      const multiplier = classConfig ? classConfig.timeMultiplier : 1.0;
-      const finalTimeLimit = Math.round(activeMission.timeLimit * multiplier);
-      timer.start(finalTimeLimit);
-      transitionToScreen('game');
+      if (isFromGame) {
+        // Resume game timer
+        timer.start(timer.seconds);
+        transitionToScreen('game');
+      } else {
+        const classConfig = CLASS_CONFIG[selectedClass];
+        const multiplier = classConfig ? classConfig.timeMultiplier : 1.0;
+        const finalTimeLimit = Math.round(activeMission.timeLimit * multiplier);
+        timer.start(finalTimeLimit);
+        // If boss fight → show dramatic intro first, else go straight to game
+        if (activeMission.isBossFight) {
+          transitionToScreen('bossFightIntro');
+        } else {
+          transitionToScreen('game');
+        }
+      }
     }
+  };
+
+  const handleReadMaterialAgain = () => {
+    timer.pause();
+    setIsFromGame(true);
+    trackBehavior('REREAD_MATERIAL');
+    transitionToScreen('material');
+  };
+
+  const handleBackToGame = () => {
+    timer.start(timer.seconds);
+    transitionToScreen('game');
   };
 
   const handleSolveNode = (e) => {
@@ -140,12 +212,27 @@ export default function App() {
       if (percentageLeft > 60) earnedStars = 3;
       else if (percentageLeft > 30) earnedStars = 2;
 
-      // Update Player Progress (localStorage automatic)
+      // Track Bartle behaviors
+      trackBehavior('MISSION_COMPLETED');
+      if (percentageLeft > 70) {
+        trackBehavior('FAST_COMPLETION');
+      }
+
+      // Save best time record
+      const previousBestTime = parseInt(localStorage.getItem(`rekor_waktu_${activeMission.id}`) || '0', 10);
+      if (timer.seconds > previousBestTime) {
+        localStorage.setItem(`rekor_waktu_${activeMission.id}`, String(timer.seconds));
+      }
+
+      // Update Player Progress — boss fight gets ×1.5 XP bonus
+      const finalXP = activeMission.isBossFight
+        ? Math.round(activeMission.rewardXP * 1.5)
+        : activeMission.rewardXP;
       updateProgress(
         selectedWorld, 
         activeMission.id, 
         earnedStars, 
-        activeMission.rewardXP
+        finalXP
       );
 
       // Save badge name in player badges
@@ -155,6 +242,8 @@ export default function App() {
       
       transitionToScreen('victory');
       setShowEscape(false);
+      // Reset attempt counter on success
+      if (activeMission) resetAttempt(activeMission.id);
     } else {
       setErrorMsg('❌ SANDI KUNCI SALAH! PERIKSA KEMBALI JURNAL EKSPEDISIMU.');
       setTimeout(() => setErrorMsg(''), 3000);
@@ -263,6 +352,9 @@ export default function App() {
               completedMissions={progress.completedMissions}
               onResetProgress={resetProgress}
               selectedClass={selectedClass}
+              selectedPath={selectedPath}
+              activeProfile={activeProfile}
+              onLogoutProfile={logoutProfile}
               onResetClass={() => {
                 localStorage.removeItem('ekspedisi_kelas');
                 setSelectedClass(null);
@@ -270,17 +362,49 @@ export default function App() {
               }}
               onSelectWorld={(worldId) => {
                 setSelectedWorld(worldId);
-                // Immediately start the first unlocked mission of that world!
+                // Navigate to path selection screen first
+                transitionToScreen('missionPath');
+              }}
+              onBack={() => transitionToScreen('welcome')}
+            />
+          </motion.div>
+        )}
+
+        {/* MISSION PATH SELECTION SCREEN */}
+        {currentScreen === 'missionPath' && selectedWorld && (
+          <motion.div
+            key="missionPath"
+            initial={{ opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -60 }}
+            transition={{ duration: 0.4 }}
+          >
+            <MissionPathScreen
+              worldId={selectedWorld}
+              selectedCharacter={selectedCharacter}
+              savedPath={selectedPath}
+              onSelectPath={(pathKey) => {
+                // Persist chosen path
+                setSelectedPath(pathKey);
+                localStorage.setItem('ekspedisi_selected_path', pathKey);
+
+                // Calculate next mission to play (based on reordered list)
                 const savedProgress = progress.completedMissions;
+                const rawMissions = MISSIONS_BY_WORLD[selectedWorld];
+                const pathCfg = PATH_CONFIG[selectedWorld]?.[pathKey];
+                const orderedIndices = pathCfg ? pathCfg.order : [0, 1, 2];
+
+                // Find the first mission in the ordered list not yet completed
                 let nextToPlay = 0;
-                if (savedProgress[`${worldId}-0`]) nextToPlay = 1;
-                if (savedProgress[`${worldId}-1`]) nextToPlay = 2;
-                if (savedProgress[`${worldId}-2`]) nextToPlay = 0; // Repeat first one if all done
-                
-                setSelectedWorld(worldId);
+                for (let i = 0; i < orderedIndices.length; i++) {
+                  const origIdx = orderedIndices[i];
+                  const mId = `${selectedWorld}-${origIdx}`;
+                  if (!savedProgress[mId]) { nextToPlay = i; break; }
+                  if (i === orderedIndices.length - 1) nextToPlay = 0; // all done, replay first
+                }
+
                 setTimeout(() => {
-                  const worldMissions = MISSIONS_BY_WORLD[worldId];
-                  if (worldMissions) {
+                  if (rawMissions) {
                     setSelectedMission(nextToPlay);
                     setSolvedNodes([]);
                     setCollectedFragments(['?', '?', '?']);
@@ -289,17 +413,18 @@ export default function App() {
                     setActiveNode(null);
                     setShowEscape(false);
                     setInputValue('');
-                    
+
                     const classConfig = CLASS_CONFIG[selectedClass];
                     const multiplier = classConfig ? classConfig.timeMultiplier : 1.0;
-                    const finalTimeLimit = Math.round(worldMissions[nextToPlay].timeLimit * multiplier);
+                    const orderedMission = rawMissions[orderedIndices[nextToPlay]];
+                    const finalTimeLimit = Math.round(orderedMission.timeLimit * multiplier);
                     timer.reset(finalTimeLimit);
-                    
+
                     transitionToScreen('material');
                   }
                 }, 50);
               }}
-              onBack={() => transitionToScreen('welcome')}
+              onBack={() => transitionToScreen('worldMap')}
             />
           </motion.div>
         )}
@@ -319,6 +444,8 @@ export default function App() {
               selectedClass={selectedClass}
               onStartGame={handleStartGameFromMaterial}
               onBack={() => transitionToScreen('worldMap')}
+              onBackToGame={handleBackToGame}
+              isFromGame={isFromGame}
             />
           </motion.div>
         )}
@@ -352,6 +479,24 @@ export default function App() {
               setExtractionCode={setExtractionCode}
               currentMissionIdx={selectedMission}
               onAbort={handleAbort}
+              onReadMaterialAgain={handleReadMaterialAgain}
+            />
+          </motion.div>
+        )}
+
+        {/* BOSS FIGHT INTRO SCREEN */}
+        {currentScreen === 'bossFightIntro' && activeMission && (
+          <motion.div
+            key="bossFightIntro"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <BossFightIntroScreen
+              mission={activeMission}
+              character={selectedCharacter}
+              onEnterGame={() => transitionToScreen('game')}
             />
           </motion.div>
         )}
@@ -371,6 +516,8 @@ export default function App() {
               character={selectedCharacter}
               selectedClass={selectedClass}
               stars={calculateActiveStars()}
+              isBossFight={!!activeMission.isBossFight}
+              bonusXP={Math.round(activeMission.rewardXP * 1.5)}
               onNext={selectedMission < missionsList.length - 1 ? handleNextMission : null}
               onLobby={() => transitionToScreen('worldMap')}
             />
@@ -388,8 +535,29 @@ export default function App() {
           >
             <GameOverScreen 
               character={selectedCharacter}
+              completedNodes={solvedNodes.length}
+              missionId={activeMission?.id ?? null}
+              attemptCount={activeMission ? getAttemptCount(activeMission.id) : 0}
               onRetry={() => startMission(selectedMission)}
               onLobby={() => transitionToScreen('worldMap')}
+            />
+          </motion.div>
+        )}
+
+        {/* LOGIN PROFILE SCREEN */}
+        {currentScreen === 'loginProfile' && (
+          <motion.div 
+            key="loginProfile"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <LoginProfileScreen 
+              profilesList={profilesList}
+              createProfile={createProfile}
+              loginProfile={loginProfile}
+              onLoginSuccess={() => transitionToScreen('welcome')}
             />
           </motion.div>
         )}

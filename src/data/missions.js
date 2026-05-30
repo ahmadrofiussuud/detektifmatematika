@@ -7,6 +7,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Lumbung Desa Padi",
       locationName: "Desa Padi di Jawa Tengah",
       storyIntro: "Selamat datang di Desa Padi, Jawa Tengah! Sena & Rara membantu Pak Tani mengumpulkan hasil panen padi, menata ikat jerami kering, dan menyusun karung beras cadangan di lumbung desa. Ayo bantu mereka agar persediaan makanan warga tersusun rapi!",
+      isBossFight: false,
+      isRestMission: false,
+      difficultyMultiplier: 0.8,
       material: {
         concept: "Penjumlahan Angka 1-20",
         explanation: "Penjumlahan artinya menyatukan kelompok benda agar jumlahnya menjadi lebih banyak. Kita melambangkan penjumlahan dengan tanda tambah (+).",
@@ -17,6 +20,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m1-n1",
           storyContext: "Sena membantu Pak Tani mengumpulkan ikat padi yang baru dipotong dari sawah sebelah utara dan selatan untuk dinaikkan ke atas gerobak kayu lumbung.",
+          storyContextPersonalized: "{CHARACTER} dengan gembira membantu Pak Tani mengumpulkan ikat padi yang baru dipotong dari sawah sebelah utara dan selatan untuk dinaikkan ke atas gerobak kayu lumbung.",
           question: "Ada 8 ikat padi di gerobak utara. Ada 7 ikat padi di gerobak selatan. Berapa total ikat padi Pak Tani?",
           answer: 15,
           answerType: "number",
@@ -32,6 +36,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m1-n2",
           storyContext: "Rara membantu menumpuk karung beras cadangan pangan desa di rak lumbung agar aman dari gigitan hama tikus tanah.",
+          storyContextPersonalized: "{CHARACTER} dengan cekatan membantu menumpuk karung beras cadangan pangan desa di rak lumbung agar aman dari gigitan hama tikus tanah.",
           question: "Ada 9 karung beras di lumbung. Pak Tani membawa masuk 6 karung beras lagi. Berapa total karung beras sekarang?",
           answer: 15,
           answerType: "number",
@@ -47,6 +52,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m1-n3",
           storyContext: "Sena membantu menata ikat jerami kering yang akan digunakan sebagai alas agar karung gabah padi tidak lembap terkena lantai.",
+          storyContextPersonalized: "{CHARACTER} membantu menata ikat jerami kering yang akan digunakan sebagai alas agar karung gabah padi tidak lembap terkena lantai.",
           question: "Ada 11 ikat jerami kering di rak. Pak Tani menambah 5 ikat jerami lagi. Berapa total ikat jerami sekarang?",
           answer: 16,
           answerType: "number",
@@ -72,6 +78,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Oleh-Oleh Beringharjo",
       locationName: "Pasar Tradisional Yogyakarta",
       storyIntro: "Wah, ramai sekali Pasar Beringharjo di Yogyakarta! Sena & Rara membantu Bu Tedjo berbelanja oleh-oleh makanan khas Bakpia Pathok, menghitung sisa buah jeruk dagangan pedagang, dan menghitung lembar kain lurik tradisional Jawa.",
+      isBossFight: false,
+      isRestMission: false,
+      difficultyMultiplier: 1.0,
       material: {
         concept: "Pengurangan Angka 1-20",
         explanation: "Pengurangan artinya mengambil beberapa benda dari kelompoknya sehingga jumlahnya berkurang menjadi lebih sedikit. Kita melambangkan pengurangan dengan tanda kurang (-).",
@@ -82,6 +91,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m2-n1",
           storyContext: "Bu Tedjo memborong kotak makanan manis khas Bakpia Pathok untuk dibagikan kepada anak-anak panti asuhan di dekat pasar.",
+          storyContextPersonalized: "{CHARACTER} menemani Bu Tedjo memborong kotak makanan manis khas Bakpia Pathok untuk dibagikan kepada anak-anak panti asuhan di dekat pasar.",
           question: "Bu Tedjo membeli 14 kotak bakpia. Ibu memberikan 5 kotak bakpia kepada anak-anak. Berapa sisa kotak bakpia sekarang?",
           answer: 9,
           answerType: "number",
@@ -97,6 +107,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m2-n2",
           storyContext: "Sena membantu pedagang buah jeruk lokal menghitung sisa dagangannya setelah dibeli oleh pengunjung pasar pagi ini.",
+          storyContextPersonalized: "{CHARACTER} membantu pedagang buah jeruk lokal menghitung sisa dagangannya setelah dibeli oleh pengunjung pasar pagi ini.",
           question: "Ada 18 buah jeruk di keranjang. Pengunjung membeli 9 buah jeruk tersebut. Sisa berapa buah jeruk di keranjang?",
           answer: 9,
           answerType: "number",
@@ -112,6 +123,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m2-n3",
           storyContext: "Rara menghitung sisa gulungan kain lurik garis-garis tradisional yang dipajang di etalase depan Toko Beringharjo.",
+          storyContextPersonalized: "{CHARACTER} dengan teliti menghitung sisa gulungan kain lurik garis-garis tradisional yang dipajang di etalase depan Toko Beringharjo.",
           question: "Toko mempunyai 20 lembar kain lurik. Sebanyak 12 lembar kain lurik sudah terjual. Berapa sisa lembar kain lurik?",
           answer: 8,
           answerType: "number",
@@ -137,6 +149,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Pantai Parangtritis",
       locationName: "Pantai Parangtritis",
       storyIntro: "Angin laut berembus hangat di Pantai Parangtritis, Yogyakarta! Sena & Rara membantu penjaga pantai menghitung jumlah kepiting pasir kecil, merapikan nomor urut pelampung penyelamat, dan mengurutkan kapal nelayan dari yang terdekat.",
+      isBossFight: true,
+      isRestMission: false,
+      difficultyMultiplier: 1.3,
       material: {
         concept: "Mengenal Angka & Urutan",
         explanation: "Belajar membandingkan mana angka yang nilainya lebih besar atau lebih kecil, serta menyusun deretan angka secara teratur dari yang terkecil ke terbesar.",
@@ -147,6 +162,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m3-n1",
           storyContext: "Sena berjalan di pesisir pantai berpasir hitam dan menolong nelayan menghitung tangkapan kepiting pasir kecil.",
+          storyContextPersonalized: "{CHARACTER} berjalan menyusuri pesisir pantai berpasir hitam dan menolong nelayan menghitung tangkapan kepiting pasir kecil.",
           question: "Sena menemukan kepiting pasir kecil. Ada 13 kepiting jantan dan 6 kepiting betina. Berapa total kepiting pasir?",
           answer: 19,
           answerType: "number",
@@ -162,6 +178,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m3-n2",
           storyContext: "Rara merapikan gantungan ban pelampung keselamatan pos penjaga pantai yang urutan nomornya teracak berantakan.",
+          storyContextPersonalized: "{CHARACTER} merapikan gantungan ban pelampung keselamatan pos penjaga pantai yang urutan nomornya teracak berantakan.",
           question: "Lengkapi urutan nomor pelampung berikut: 14, 15, ..., 17, 18. Angka berapakah yang hilang?",
           answer: 16,
           answerType: "number",
@@ -177,6 +194,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w1-m3-n3",
           storyContext: "Penjaga pantai sedang mengamati radar keselamatan untuk memandu berlabuh 3 kapal nelayan tradisional dari laut.",
+          storyContextPersonalized: "{CHARACTER} menemani penjaga pantai yang sedang mengamati radar keselamatan untuk memandu berlabuh 3 kapal nelayan tradisional dari laut.",
           question: "Jarak Kapal A = 18 meter. Kapal B = 12 meter. Kapal C = 15 meter. Kapal mana yang paling dekat?",
           answer: "B",
           answerType: "number",
@@ -190,7 +208,7 @@ export const MISSIONS_BY_WORLD = {
           answerPhaseC: "B"
         }
       ],
-      timeLimit: 240,
+      timeLimit: 192,
       rewardXP: 150,
       extractionCode: "6P1",
       successStory: "Penjaga pantai sangat bangga! Keadaan pantai aman terkendali dan seluruh pelampung keselamatan teratur rapi. Kita dianugerahi Lencana Jagawana Pantai!",
@@ -206,6 +224,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Pasar Terapung Lok Baintan",
       locationName: "Pasar Terapung Banjarmasin",
       storyIntro: "Selamat datang di Pasar Terapung Lok Baintan, Kalimantan Selatan! Sena & Rara naik perahu motor klotok kayu menyusuri sungai untuk membantu acil-acil (ibu-ibu pedagang) menghitung buah rambutan, keranjang pisang, dan pesanan soto Banjar.",
+      isBossFight: false,
+      isRestMission: false,
+      difficultyMultiplier: 0.8,
       material: {
         concept: "Perkalian Dasar",
         explanation: "Perkalian adalah penjumlahan angka yang sama secara berulang-ulang. Kita melambangkan perkalian dengan tanda silang (x).",
@@ -216,6 +237,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m1-n1",
           storyContext: "Acil Aminah di perahu kayu sebelah kita sedang mengikat buah rambutan manis untuk segera dijual ke para pembeli.",
+          storyContextPersonalized: "{CHARACTER} tersenyum melihat Acil Aminah di perahu kayu sebelah kita yang sedang mengikat buah rambutan manis untuk segera dijual ke para pembeli.",
           question: "Acil membuat 6 ikat rambutan. Setiap ikat berisi 9 buah rambutan. Berapa total buah rambutan?",
           answer: 54,
           answerType: "number",
@@ -231,6 +253,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m1-n2",
           storyContext: "Sena membantu memindahkan keranjang anyaman bambu berisi pisang ambon tebal dari perahu ke dermaga penimbunan.",
+          storyContextPersonalized: "{CHARACTER} membantu memindahkan keranjang anyaman bambu berisi pisang ambon tebal dari perahu ke dermaga penimbunan.",
           question: "Ada 4 keranjang di perahu klotok. Setiap keranjang berisi 12 buah pisang. Berapa total buah pisang?",
           answer: 48,
           answerType: "number",
@@ -246,6 +269,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m1-n3",
           storyContext: "Rara mendata jumlah pesanan mangkuk makanan hangat soto Banjar yang dipesan rombongan turis di perahu warung terapung.",
+          storyContextPersonalized: "{CHARACTER} membantu mendata jumlah pesanan mangkuk makanan hangat soto Banjar yang dipesan rombongan turis di perahu warung terapung.",
           question: "Ada 7 meja memesan soto Banjar. Setiap meja memesan 5 mangkuk soto. Berapa total mangkuk soto?",
           answer: 35,
           answerType: "number",
@@ -271,6 +295,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Rehabilitasi Tanjung Puting",
       locationName: "Hutan Hujan Kalimantan",
       storyIntro: "Sena & Rara berada di tengah rimbanya Hutan Hujan Kalimantan! Di pusat rehabilitasi Tanjung Puting ini, kita akan membantu tim peneliti membagi adil makanan pisang anak Orangutan, bibit kantong semar, dan pot bunga anggrek hitam.",
+      isBossFight: false,
+      isRestMission: false,
+      difficultyMultiplier: 1.0,
       material: {
         concept: "Pembagian Dasar",
         explanation: "Pembagian artinya memecah atau membagikan sekelompok benda menjadi beberapa bagian yang sama rata/adil. Kita melambangkan pembagian dengan tanda titik dua (:).",
@@ -281,6 +308,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m2-n1",
           storyContext: "Rara membuat janji temu dengan dokter hewan untuk membantu membagi adil buah pisang emas camilan sore untuk anak-anak orangutan.",
+          storyContextPersonalized: "{CHARACTER} membuat janji temu dengan dokter hewan untuk membantu membagi adil buah pisang emas camilan sore untuk anak-anak orangutan.",
           question: "Dokter membawa 48 buah pisang emas. Pisang dibagikan rata kepada 6 anak orangutan. Berapa buah pisang per anak?",
           answer: 8,
           answerType: "number",
@@ -296,6 +324,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m2-n2",
           storyContext: "Sena membantu merapikan bibit tanaman hias kantong semar liar pelindung serangga ke dalam kotak kayu pembibitan baru.",
+          storyContextPersonalized: "{CHARACTER} membantu merapikan bibit tanaman hias kantong semar liar pelindung serangga ke dalam kotak kayu pembibitan baru.",
           question: "Ada 35 bibit kantong semar. Bibit diletakkan merata ke dalam 5 kotak. Berapa bibit di setiap kotak?",
           answer: 7,
           answerType: "number",
@@ -311,6 +340,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m2-n3",
           storyContext: "Rara menghitung pot bunga Anggrek Hitam khas Kalimantan Timur yang langka untuk dipajang di rak kaca pameran botani.",
+          storyContextPersonalized: "{CHARACTER} menghitung pot bunga Anggrek Hitam khas Kalimantan Timur yang langka untuk dipajang di rak kaca pameran botani.",
           question: "Ada 72 pot anggrek hitam. Pot disusun merata di 8 rak kaca. Berapa pot anggrek di setiap rak?",
           answer: 9,
           answerType: "number",
@@ -336,6 +366,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Misteri Sungai Mahakam",
       locationName: "Sungai Mahakam",
       storyIntro: "Sena & Rara sedang mengarungi Sungai Mahakam menggunakan perahu kayu panjang. Kita bertugas membantu tim navigasi mengukur batas wilayah air aman pesut mahakam menggunakan pecahan dan membagi kayu bakar kayu.",
+      isBossFight: true,
+      isRestMission: false,
+      difficultyMultiplier: 1.3,
       material: {
         concept: "Pecahan Sederhana (1/2, 1/4, 3/4)",
         explanation: "Pecahan menunjukkan seberapa banyak bagian benda yang kita ambil dibandingkan dengan jumlah keseluruhan potongan benda yang utuh.",
@@ -346,6 +379,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m3-n1",
           storyContext: "Rara memetakan daerah perlindungan lumba-lumba air tawar pesut mahakam agar terlindung dari baling-baling perahu cepat.",
+          storyContextPersonalized: "{CHARACTER} memetakan daerah perlindungan lumba-lumba air tawar pesut mahakam agar terlindung dari baling-baling perahu cepat.",
           question: "Wilayah air dibagi menjadi 4 zona. Sebanyak 3 zona adalah area aman pesut. Berapa pecahan area aman?",
           answer: "3/4",
           answerType: "fraction",
@@ -361,6 +395,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m3-n2",
           storyContext: "Sena menyiapkan bahan bakar kayu bakar tebal kering untuk digunakan memasak di tungku perapian kayu dapur perahu.",
+          storyContextPersonalized: "{CHARACTER} menyiapkan bahan bakar kayu bakar tebal kering untuk digunakan memasak di tungku perapian kayu dapur perahu.",
           question: "Kayu bakar dipotong menjadi 4 bagian. Rara memakai 1 bagian untuk memasak. Berapa pecahan kayu yang dipakai?",
           answer: "1/4",
           answerType: "fraction",
@@ -376,6 +411,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w2-m3-n3",
           storyContext: "Sena membantu nelayan merentangkan jala apung di sungai untuk mendata jumlah ikan air tawar endemik Mahakam.",
+          storyContextPersonalized: "{CHARACTER} membantu nelayan merentangkan jala apung di sungai untuk mendata jumlah ikan air tawar endemik Mahakam.",
           question: "Jaring nelayan sepanjang 12 meter. Setengah (1/2) bagian jaring terendam air. Berapa meter jaring yang basah?",
           answer: 6,
           answerType: "number",
@@ -389,7 +425,7 @@ export const MISSIONS_BY_WORLD = {
           answerPhaseC: 24
         }
       ],
-      timeLimit: 300,
+      timeLimit: 240,
       rewardXP: 250,
       extractionCode: "3P4",
       successStory: "Selamat! Peta konservasi pesut terpasang sempurna dan perahu kita melaju aman tanpa kendala. Kapten perahu menganugerahimu Lencana Sahabat Pesut Mahakam!",
@@ -405,6 +441,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Pelestarian Danau Toba",
       locationName: "Danau Toba",
       storyIntro: "Selamat datang di Kepulauan Eksotik Timur Nusantara! Sena & Rara memulai rute pertamanya dengan mengamati tingkat kebersihan air di Danau Toba, mengkalkulasi panen keramba ikan mas, dan mengukur persentase tenunan selendang kain Ulos Batak.",
+      isBossFight: false,
+      isRestMission: false,
+      difficultyMultiplier: 0.8,
       material: {
         concept: "Persen & Desimal Dasar",
         explanation: "Persen (%) adalah pecahan khusus per seratus. Desimal adalah bentuk pecahan persepuluh, perseratus dst. yang ditulis menggunakan koma (,).",
@@ -415,6 +454,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m1-n1",
           storyContext: "Rara mencatat persentase kebersihan danau dari stasiun sensor pantau otomatis kelestarian ekosistem air Danau Toba.",
+          storyContextPersonalized: "{CHARACTER} mencatat persentase kebersihan danau dari stasiun sensor pantau otomatis kelestarian ekosistem air Danau Toba.",
           question: "Ada 200 sampel air danau yang diuji. Sebanyak 15% sampel tercemar ringan. Berapa banyak lokasi yang tercemar?",
           answer: 30,
           answerType: "number",
@@ -430,6 +470,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m1-n2",
           storyContext: "Sena menimbang berat ikan mas hasil panen nelayan Toba menggunakan timbangan desimal digital di dermaga keramba apung.",
+          storyContextPersonalized: "{CHARACTER} menimbang berat ikan mas hasil panen nelayan Toba menggunakan timbangan desimal digital di dermaga keramba apung.",
           question: "Timbangan A = 0,45 kg ikan mas. Timbangan B = 0,3 kg ikan mas. Berapa kg total berat gabungan ikan?",
           answer: 0.75,
           answerType: "number",
@@ -445,6 +486,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m1-n3",
           storyContext: "Rara menghitung kemajuan pembuatan selembar selendang kain tenun Ulos tradisional Batak bercorak indah milik pengrajin lokal.",
+          storyContextPersonalized: "{CHARACTER} menghitung kemajuan pembuatan selembar selendang kain tenun Ulos tradisional Batak bercorak indah milik pengrajin lokal.",
           question: "Target panjang kain Ulos adalah 5 meter. Baru ditenun sepanjang 4 meter. Berapa persen kain yang selesai?",
           answer: 80,
           answerType: "number",
@@ -470,6 +512,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Konservasi Bahari Wayag",
       locationName: "Raja Ampat",
       storyIntro: "Yuk menyelam di kepulauan terumbu karang Raja Ampat, Papua Barat! Sena & Rara ditugaskan mengukur rasio kelestarian spesies penyu sisik, menghitung perbandingan ikan badut di anemon, dan mendata panen mutiara super.",
+      isBossFight: false,
+      isRestMission: false,
+      difficultyMultiplier: 1.0,
       material: {
         concept: "Rasio & Perbandingan",
         explanation: "Perbandingan atau rasio membandingkan ukuran dua kelompok benda yang berbeda dengan cara pembagian sederhana.",
@@ -480,6 +525,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m2-n1",
           storyContext: "Rara mencatat perbandingan penyu hijau dan penyu sisik yang dirawat di area karantina stasiun perlindungan penyu laut.",
+          storyContextPersonalized: "{CHARACTER} mencatat perbandingan penyu hijau dan penyu sisik yang dirawat di area karantina stasiun perlindungan penyu laut.",
           question: "Rasio penyu hijau dan penyu sisik adalah 4 : 3. Total seluruh penyu adalah 28 ekor. Berapa jumlah penyu hijau?",
           answer: 16,
           answerType: "number",
@@ -495,6 +541,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m2-n2",
           storyContext: "Sena menghitung perbandingan populasi ikan badut oranye (clownfish) dan ikan badut hitam yang berenang di satu kelompok anemon karang.",
+          storyContextPersonalized: "{CHARACTER} menghitung perbandingan populasi ikan badut oranye (clownfish) dan ikan badut hitam yang berenang di satu kelompok anemon karang.",
           question: "Rasio ikan badut oranye dan hitam adalah 3 : 2. Ada 15 ikan badut oranye. Berapa total seluruh ikan badut?",
           answer: 25,
           answerType: "number",
@@ -510,6 +557,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m2-n3",
           storyContext: "Rara membantu menyeleksi butir mutiara budidaya tiram air laut Raja Ampat untuk diekspor ke pelabuhan mancanegara.",
+          storyContextPersonalized: "{CHARACTER} membantu menyeleksi butir mutiara budidaya tiram air laut Raja Ampat untuk diekspor ke pelabuhan mancanegara.",
           question: "Ada 40 butir mutiara laut dipanen. Rasio mutiara super dan biasa adalah 5 : 3. Berapa selisih jumlah butir mutiara?",
           answer: 10,
           answerType: "number",
@@ -535,6 +583,9 @@ export const MISSIONS_BY_WORLD = {
       title: "Salju Puncak Jayawijaya",
       locationName: "Puncak Jayawijaya",
       storyIntro: "Dingin sekali! Sena & Rara menjejakkan kaki di lautan salju abadi Puncak Jayawijaya, Papua! Kita harus mendaki tebing es curam dan memecahkan persamaan aljabar sederhana untuk menyetel sensor cuaca dan berat ransel logistik.",
+      isBossFight: true,
+      isRestMission: false,
+      difficultyMultiplier: 1.3,
       material: {
         concept: "Aljabar Sederhana (x + 3 = 10)",
         explanation: "Aljabar sederhana melatih kita mencari sebuah angka misterius yang dilambangkan dengan huruf (seperti x) agar persamaan matematika bernilai seimbang.",
@@ -545,6 +596,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m3-n1",
           storyContext: "Sena mengkalibrasi temperatur udara termometer digital pos pemantau suhu abadi es agar stasiun dapat memancarkan data cuaca stabil.",
+          storyContextPersonalized: "{CHARACTER} mengkalibrasi temperatur udara termometer digital pos pemantau suhu abadi es agar stasiun dapat memancarkan data cuaca stabil.",
           question: "Bantu kalibrasi sensor termometer dengan persamaan aljabar: x + 3 = 10. Berapakah nilai x?",
           answer: 7,
           answerType: "number",
@@ -560,6 +612,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m3-n2",
           storyContext: "Rara membantu merapikan pembagian beban berat ransel logistik makanan bekal cadangan darurat agar seimbang kanan dan kiri saat mendaki.",
+          storyContextPersonalized: "{CHARACTER} membantu merapikan pembagian beban berat ransel logistik makanan bekal cadangan darurat agar seimbang kanan dan kiri saat mendaki.",
           question: "Dua kantong logistik (2x) ditambah tali 4 kg totalnya 20 kg (2x + 4 = 20). Berapa kg berat satu kantong (x)?",
           answer: 8,
           answerType: "number",
@@ -575,6 +628,7 @@ export const MISSIONS_BY_WORLD = {
         {
           id: "w3-m3-n3",
           storyContext: "Sena mengukur panjang sisa tali pengaman panjat tebing es yang terpasang kokoh di lintasan curam jalur pendakian menuju puncak.",
+          storyContextPersonalized: "{CHARACTER} mengukur panjang sisa tali pengaman panjat tebing es yang terpasang kokoh di lintasan curam jalur pendakian menuju puncak.",
           question: "Tali dipotong 5 meter. Sisa panjang tali sekarang adalah 15 meter (x - 5 = 15). Berapakah panjang tali awal (x)?",
           answer: 20,
           answerType: "number",
@@ -588,7 +642,7 @@ export const MISSIONS_BY_WORLD = {
           answerPhaseC: 20
         }
       ],
-      timeLimit: 360,
+      timeLimit: 288,
       rewardXP: 400,
       extractionCode: "7J8",
       successStory: "Selamat! Puncak bersalju Jayawijaya berhasil ditaklukkan, stasiun cuaca aktif mengirimkan data suhu stabil, dan tim mendaki dengan aman. Kamu dianugerahi Lencana Tertinggi Jayawijaya!",

@@ -2,12 +2,16 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PlayfulCard } from '../ui/PlayfulCard';
 import { ProgressBadge } from '../ui/ProgressBadge';
-import { Lock, Map, ArrowLeft, Award, Star, BookOpen, Edit3, Key, Trophy, HelpCircle, RefreshCw, X } from 'lucide-react';
+import { Lock, Map, ArrowLeft, Award, Star, BookOpen, Edit3, Key, Trophy, HelpCircle, RefreshCw, X, Navigation } from 'lucide-react';
 import { WORLDS } from '../../data/worlds';
 import { MISSIONS_BY_WORLD } from '../../data/missions';
 import { CLASS_CONFIG } from '../../data/classConfig';
 import { FunButton } from '../ui/FunButton';
 import { WorldBackground } from '../ui/WorldBackground';
+
+import { ProfileBadgeDisplay } from '../ui/ProfileBadgeDisplay';
+import { getBartleScores, getCurrentBartleType } from '../../utils/bartleDetector';
+import { AnimatePresence } from 'framer-motion';
 
 export const WorldMapScreen = ({ 
   unlockedWorlds = [1], 
@@ -17,9 +21,26 @@ export const WorldMapScreen = ({
   onBack,
   onResetProgress,
   selectedClass,
-  onResetClass
+  onResetClass,
+  selectedPath = null,
+  activeProfile = null,
+  onLogoutProfile = null,
 }) => {
   const [showGuide, setShowGuide] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
+
+  const bartleScores = getBartleScores();
+  const dominantType = getCurrentBartleType();
+
+  const getTotalStarsCount = () => {
+    let count = 0;
+    Object.keys(completedMissions).forEach(mId => {
+      if (completedMissions[mId]) {
+        count += completedMissions[mId].stars;
+      }
+    });
+    return count;
+  };
 
   const classConfig = CLASS_CONFIG[selectedClass] || CLASS_CONFIG[1];
   const finalUnlockedWorlds = unlockedWorlds.filter(wId => classConfig.unlockedWorlds.includes(wId));
@@ -78,6 +99,33 @@ export const WorldMapScreen = ({
       {/* Header Bar */}
       <div className="w-full max-w-5xl z-10 flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <div className="flex flex-wrap items-center gap-2">
+          {activeProfile && (
+            <div className="flex items-center gap-2 border-3 border-black bg-white rounded-2xl p-1.5 shadow-[2px_2px_0px_#000] shrink-0 mr-2">
+              <button
+                onClick={() => setShowProfileModal(true)}
+                className="flex items-center gap-2 hover:bg-slate-50 rounded-xl p-1 transition-colors cursor-pointer text-left border-none bg-transparent"
+              >
+                <span className="text-2xl filter drop-shadow-sm animate-pulse">{activeProfile.animal}</span>
+                <div className="flex flex-col">
+                  <span className="text-[8px] font-black text-[#FF9800] uppercase leading-none flex items-center gap-0.5">
+                    📖 Jurnal Profil
+                  </span>
+                  <span className="text-xs font-black text-slate-800 uppercase leading-normal truncate max-w-[80px]">
+                    {activeProfile.name}
+                  </span>
+                </div>
+              </button>
+              
+              <FunButton
+                variant="rose"
+                onClick={onLogoutProfile}
+                className="!px-2 !py-1 !text-[9px] !min-h-0"
+              >
+                Ganti Profil 👥
+              </FunButton>
+            </div>
+          )}
+
           <FunButton 
             variant="blue"
             onClick={onBack}
@@ -107,20 +155,25 @@ export const WorldMapScreen = ({
           </FunButton>
 
           {selectedClass && CLASS_CONFIG[selectedClass] && (
-            <div className="flex items-center gap-1.5 border-3 border-black bg-white rounded-2xl p-1.5 shadow-[2px_2px_0px_#000] shrink-0">
-              <span 
-                className="text-[10px] font-black text-white px-2.5 py-1.5 rounded-xl border-2 border-black/10 uppercase leading-none"
-                style={{ backgroundColor: CLASS_CONFIG[selectedClass].color }}
-              >
-                {CLASS_CONFIG[selectedClass].label} | Fase {CLASS_CONFIG[selectedClass].phase}
-              </span>
-              <FunButton 
-                variant="red"
-                onClick={onResetClass}
-                className="!px-2.5 !py-1.5 !text-[9px] !min-h-0"
-              >
-                Ganti Kelas ⚙️
-              </FunButton>
+            <div className="flex flex-col gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 border-3 border-black bg-white rounded-2xl p-1.5 shadow-[2px_2px_0px_#000] shrink-0">
+                <span 
+                  className="text-[10px] font-black text-white px-2.5 py-1.5 rounded-xl border-2 border-black/10 uppercase leading-none"
+                  style={{ backgroundColor: CLASS_CONFIG[selectedClass].color }}
+                >
+                  {CLASS_CONFIG[selectedClass].label} | Fase {CLASS_CONFIG[selectedClass].phase}
+                </span>
+                <FunButton 
+                  variant="red"
+                  onClick={onResetClass}
+                  className="!px-2.5 !py-1.5 !text-[9px] !min-h-0"
+                >
+                  Ganti Kelas ⚙️
+                </FunButton>
+              </div>
+              <div className="flex justify-end">
+                <ProfileBadgeDisplay />
+              </div>
             </div>
           )}
         </div>
@@ -258,10 +311,12 @@ export const WorldMapScreen = ({
                     </span>
                   )}
 
-                  {/* Title Label under Pin */}
-                  <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-white border-2 border-black rounded-full px-2 py-0.5 text-[8px] font-black tracking-wide uppercase whitespace-nowrap shadow-sm">
-                    {w.name}
-                  </span>
+                  {/* Jalur badge if path already selected */}
+                  {isUnlocked && selectedPath && (
+                    <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 bg-white border-2 border-black rounded-full px-2 py-0.5 flex items-center gap-0.5 shadow-sm text-[7px] font-black text-slate-700 uppercase whitespace-nowrap">
+                      <Navigation size={7} /> Jalur {selectedPath}
+                    </div>
+                  )}
 
                   {/* Stars earned badge above Pin */}
                   {isUnlocked && starCount > 0 && (
@@ -457,6 +512,168 @@ export const WorldMapScreen = ({
           </motion.div>
         </div>
       )}
+
+      {/* MODAL: INTERACTIVE JURNAL PROFIL PETUALANG */}
+      <AnimatePresence>
+        {showProfileModal && activeProfile && (
+          <>
+            <div 
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs cursor-pointer"
+              onClick={() => setShowProfileModal(false)}
+            />
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 30 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 30 }}
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl z-50 bg-[#FFFDE7] border-4 border-black rounded-3xl p-6 shadow-[6px_6px_0px_#000] overflow-y-auto max-h-[90vh] space-y-6"
+            >
+              {/* Header */}
+              <div className="flex justify-between items-center border-b-3 border-dashed border-slate-300 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">📖</span>
+                  <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight">
+                    Jurnal Profil Petualang: {activeProfile.name}
+                  </h3>
+                </div>
+                <button 
+                  onClick={() => setShowProfileModal(false)}
+                  className="p-1.5 hover:bg-slate-200/50 rounded-full border-2 border-black transition-colors cursor-pointer bg-white shadow-[2px_2px_0px_#000]"
+                >
+                  <X size={16} className="text-slate-800" />
+                </button>
+              </div>
+
+              {/* Main Content Layout */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                {/* Left Card: Identity & Core Stats */}
+                <div className="space-y-4">
+                  <div className={`p-5 rounded-2xl border-3 border-black text-center relative overflow-hidden shadow-[3px_3px_0px_#000]
+                    ${activeProfile.color === 'green' ? 'bg-emerald-100' : ''}
+                    ${activeProfile.color === 'sky' ? 'bg-sky-100' : ''}
+                    ${activeProfile.color === 'amber' ? 'bg-amber-100' : ''}
+                    ${activeProfile.color === 'rose' ? 'bg-rose-100' : ''}
+                  `}>
+                    <div className="absolute top-0 left-0 w-full h-2 bg-black/10"></div>
+                    <span className="text-5xl filter drop-shadow-md block mb-2">{activeProfile.animal}</span>
+                    <h4 className="text-2xl font-black text-slate-800 uppercase leading-none">{activeProfile.name}</h4>
+                    <span className="text-[9px] bg-white border border-black/10 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase leading-none mt-2 inline-block">
+                      Petualang Matematika 🧭
+                    </span>
+                  </div>
+
+                  {/* Core Stats Card */}
+                  <PlayfulCard color="white" className="p-4 space-y-3">
+                    <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider">Statistik Ekspedisimu:</h5>
+                    <div className="grid grid-cols-2 gap-3 text-center">
+                      <div className="bg-amber-50 p-2.5 border-2 border-black rounded-xl">
+                        <span className="text-xl">🌟</span>
+                        <span className="block font-black text-lg text-amber-800 mt-0.5">{playerXP}</span>
+                        <span className="text-[8px] font-black text-slate-400 uppercase">Total XP</span>
+                      </div>
+                      <div className="bg-yellow-50 p-2.5 border-2 border-black rounded-xl">
+                        <span className="text-xl">⭐</span>
+                        <span className="block font-black text-lg text-yellow-800 mt-0.5">{getTotalStarsCount()}</span>
+                        <span className="text-[8px] font-black text-slate-400 uppercase">Total Bintang</span>
+                      </div>
+                    </div>
+                  </PlayfulCard>
+                </div>
+
+                {/* Right Card: Bartle Charts & Badges */}
+                <div className="space-y-4">
+                  {/* Bartle Style Progress */}
+                  <PlayfulCard color="white" className="p-4 space-y-3">
+                    <div className="flex justify-between items-center">
+                      <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider">Gaya Belajarmu (Bartle):</h5>
+                      {dominantType && (
+                        <span className="text-[9px] font-black bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full uppercase">
+                          {dominantType === 'achiever' ? '🏅 Achiever' : dominantType === 'explorer' ? '🔍 Explorer' : '⚡ Competitor'}
+                        </span>
+                      )}
+                    </div>
+                    
+                    <div className="space-y-2.5 pt-1">
+                      {/* Achiever Bar */}
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[9px] font-black text-slate-600 uppercase">
+                          <span>🏅 Achiever (Pencari Bintang)</span>
+                          <span>{bartleScores.achiever} Poin</span>
+                        </div>
+                        <div className="w-full bg-slate-100 border border-black rounded-full h-3 overflow-hidden">
+                          <div 
+                            className="bg-amber-400 h-full border-r border-black" 
+                            style={{ width: `${Math.min(100, (bartleScores.achiever / 15) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Explorer Bar */}
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[9px] font-black text-slate-600 uppercase">
+                          <span>🔍 Explorer (Suka Cari Tahu)</span>
+                          <span>{bartleScores.explorer} Poin</span>
+                        </div>
+                        <div className="w-full bg-slate-100 border border-black rounded-full h-3 overflow-hidden">
+                          <div 
+                            className="bg-sky-400 h-full border-r border-black" 
+                            style={{ width: `${Math.min(100, (bartleScores.explorer / 15) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Competitor Bar */}
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[9px] font-black text-slate-600 uppercase">
+                          <span>⚡ Competitor (Si Cepat Kilat)</span>
+                          <span>{bartleScores.competitor} Poin</span>
+                        </div>
+                        <div className="w-full bg-slate-100 border border-black rounded-full h-3 overflow-hidden">
+                          <div 
+                            className="bg-rose-400 h-full border-r border-black" 
+                            style={{ width: `${Math.min(100, (bartleScores.competitor / 15) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </PlayfulCard>
+
+                  {/* Culture Badges collected */}
+                  <PlayfulCard color="white" className="p-4 space-y-2">
+                    <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider block">Koleksi Lencana Budaya:</h5>
+                    {badgesEarned.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {badgesEarned.map((bName, i) => (
+                          <div 
+                            key={i} 
+                            className="px-2 py-0.5 bg-yellow-50 border border-black rounded-full font-black text-[8px] text-yellow-800 uppercase flex items-center gap-1 shadow-xs italic"
+                          >
+                            ⭐ {bName}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-[10px] font-extrabold text-slate-400 uppercase italic">Belum ada lencana budaya yang terkumpul. Mulai ekspedisimu! 🌾</p>
+                    )}
+                  </PlayfulCard>
+                </div>
+
+              </div>
+
+              {/* Action */}
+              <div className="pt-2 border-t-3 border-dashed border-slate-300 flex justify-end">
+                <FunButton
+                  variant="yellow"
+                  onClick={() => setShowProfileModal(false)}
+                  className="!px-6 !py-2.5 !text-xs font-black"
+                >
+                  Tutup Jurnal 📕
+                </FunButton>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
     </div>
   );

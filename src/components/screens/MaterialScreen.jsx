@@ -12,7 +12,9 @@ export const MaterialScreen = ({
   character = 'sena', 
   selectedClass,
   onStartGame, 
-  onBack 
+  onBack,
+  onBackToGame = null,
+  isFromGame = false,
 }) => {
   const getRakaGreeting = () => {
     if (selectedClass === 1 || selectedClass === 2) {
@@ -247,6 +249,21 @@ export const MaterialScreen = ({
     <div className="min-h-screen text-[#1A1A2E] font-sans p-6 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
       <WorldBackground worldId={mission.worldId} />
       
+      {/* Top-Right Small Button for Reread / Back to Game */}
+      {isFromGame && (
+        <div className="absolute top-4 right-4 z-40">
+          <FunButton
+            variant="yellow"
+            onClick={() => {
+              if (onBackToGame) onBackToGame();
+            }}
+            className="!py-1.5 !px-3 !text-[10px] !min-h-0 border-2 border-black shadow-[2px_2px_0px_#000]"
+          >
+            Baca Lagi ↩
+          </FunButton>
+        </div>
+      )}
+      
       {/* Background clouds */}
       <div className="fixed inset-0 pointer-events-none opacity-20 z-0">
         <div className="absolute top-10 left-10 w-32 h-20 bg-white rounded-full blur-md"></div>
@@ -348,6 +365,62 @@ export const MaterialScreen = ({
           </FunButton>
         </PlayfulCard>
       </div>
+
+      {/* Floating Active Character Avatar at the bottom-right corner */}
+      <motion.div
+        className="fixed bottom-4 right-4 z-40 bg-white border-3 border-black p-2 rounded-2xl shadow-[3px_3px_0px_#000] flex items-center gap-2"
+        initial={{ y: 100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 120, delay: 0.5 }}
+      >
+        <div className="w-12 h-12 bg-amber-50 border-2 border-black rounded-full overflow-hidden flex items-center justify-center p-1 shadow-inner">
+          {character === 'sena' ? (
+            <svg viewBox="0 0 100 100" className="w-full h-full">
+              <circle cx="50" cy="50" r="46" fill="#FFF9C4" stroke="black" strokeWidth="2.5" />
+              <circle cx="22" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2" />
+              <circle cx="78" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2" />
+              <circle cx="50" cy="55" r="30" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+              <path d="M 28,45 C 32,30 45,28 50,35 C 55,28 68,30 72,45 C 60,40 40,40 28,45 Z" fill="#5D4037" stroke="black" strokeWidth="2" />
+              <path d="M 15,40 C 25,36 75,36 85,40 C 80,38 20,38 15,40 Z" fill="#81C784" stroke="black" strokeWidth="2.5" />
+              <path d="M 25,38 C 25,18 75,18 75,38 Z" fill="#4CAF50" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+              <path d="M 25,35 C 35,32 65,32 75,35" fill="none" stroke="#E53935" strokeWidth="3" />
+              <circle cx="40" cy="56" r="4.5" fill="black" />
+              <circle cx="42" cy="54" r="1.5" fill="white" />
+              <circle cx="60" cy="56" r="4.5" fill="black" />
+              <circle cx="62" cy="54" r="1.5" fill="white" />
+              <circle cx="32" cy="62" r="3" fill="#FF8A80" opacity="0.6" />
+              <circle cx="68" cy="62" r="3" fill="#FF8A80" opacity="0.6" />
+              <path d="M 44,65 C 44,72 56,72 56,65" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 100 100" className="w-full h-full">
+              <circle cx="50" cy="50" r="46" fill="#E1F5FE" stroke="black" strokeWidth="2.5" />
+              <circle cx="20" cy="35" r="12" fill="#212121" stroke="black" strokeWidth="2.5" />
+              <circle cx="80" cy="35" r="12" fill="#212121" stroke="black" strokeWidth="2.5" />
+              <path d="M 12,35 L 24,45" stroke="red" strokeWidth="3" strokeLinecap="round" />
+              <path d="M 88,35 L 76,45" stroke="red" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="24" cy="58" r="7" fill="#FFCC80" stroke="black" strokeWidth="2" />
+              <circle cx="76" cy="58" r="7" fill="#FFCC80" stroke="black" strokeWidth="2" />
+              <circle cx="50" cy="58" r="28" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+              <path d="M 23,48 C 30,35 45,35 50,42 C 55,35 70,35 77,48 C 65,42 35,42 23,48 Z" fill="#212121" stroke="black" strokeWidth="2" />
+              <circle cx="39" cy="56" r="8.5" fill="none" stroke="#E53935" strokeWidth="3.5" />
+              <circle cx="61" cy="56" r="8.5" fill="none" stroke="#E53935" strokeWidth="3.5" />
+              <line x1="47.5" y1="56" x2="52.5" y2="56" stroke="#E53935" strokeWidth="3.5" />
+              <circle cx="39" cy="56" r="3" fill="black" />
+              <circle cx="40.5" cy="54.5" r="1" fill="white" />
+              <circle cx="61" cy="56" r="3" fill="black" />
+              <circle cx="62.5" cy="54.5" r="1" fill="white" />
+              <circle cx="30" cy="66" r="3.5" fill="#FF8A80" opacity="0.6" />
+              <circle cx="70" cy="66" r="3.5" fill="#FF8A80" opacity="0.6" />
+              <path d="M 45,67 C 45,73 55,73 55,67" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          )}
+        </div>
+        <div className="flex flex-col text-left">
+          <span className="text-[9px] text-slate-400 font-black uppercase leading-none">Petualang Aktif</span>
+          <span className="text-xs font-black text-slate-800 uppercase leading-normal">{character} 🗺️</span>
+        </div>
+      </motion.div>
     </div>
   );
 };

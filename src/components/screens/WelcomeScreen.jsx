@@ -12,6 +12,35 @@ export const WelcomeScreen = ({
   onStart 
 }) => {
 
+  const [typedText, setTypedText] = React.useState('');
+  
+  const getGreetingText = () => {
+    if (selectedCharacter === 'sena') {
+      return "Halo Sena! Senang berpetualang bersamamu. Mari jelajahi nusantara!";
+    } else if (selectedCharacter === 'rara') {
+      return "Halo Rara! Kacamata analisismu sangat keren. Ayo pecahkan misteri nusantara bersama!";
+    }
+    return "Kenalkan Raka, burung Cendrawasih Papua yang cerdas! Dia terpisah dari teman-temannya saat menjelajahi Indonesia yang indah. Ayo bantu Raka memecahkan teka-teki matematika agar dia bisa pulang!";
+  };
+
+  const fullText = getGreetingText();
+
+  React.useEffect(() => {
+    let current = '';
+    let index = 0;
+    setTypedText('');
+    const interval = setInterval(() => {
+      if (index < fullText.length) {
+        current += fullText.charAt(index);
+        setTypedText(current);
+        index++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 25);
+    return () => clearInterval(interval);
+  }, [fullText]);
+
   return (
     <div className="min-h-screen text-[#1A1A2E] font-sans p-6 flex flex-col items-center justify-center relative overflow-hidden">
       <WorldBackground worldId={1} />
@@ -21,7 +50,7 @@ export const WelcomeScreen = ({
         <motion.div 
           initial={{ x: 300, opacity: 0, rotate: 30 }}
           animate={{ x: 0, opacity: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 80, damping: 10, delay: 0.1 }}
+          transition={{ type: 'spring', stiffness: 80, damping: 10, delay: 0.15 }}
           className="flex justify-center"
         >
           <MascotDisplay expression="happy" size="lg" className="playful-shadow rounded-full bg-white p-2 border-3 border-black" />
@@ -43,19 +72,20 @@ export const WelcomeScreen = ({
           </p>
         </div>
 
-        {/* Raka Backstory */}
+        {/* Raka Backstory with Typewriter */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
         >
-          <PlayfulCard color="white" className="p-4 text-left border-3 border-black relative overflow-hidden shadow-sm">
+          <PlayfulCard color="white" className="p-4 text-left border-3 border-black relative overflow-hidden shadow-sm min-h-[100px]">
             <div className="absolute top-0 left-0 w-2.5 h-full bg-yellow-400"></div>
             <h4 className="font-extrabold text-amber-800 text-xs uppercase mb-1 flex items-center gap-1">
-              🦜 Siapa itu Raka?
+              🦜 Pesan dari Raka
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed font-bold">
-              Kenalkan Raka, burung Cendrawasih Papua yang cerdas! Dia terpisah dari teman-temannya saat menjelajahi Indonesia yang indah. Ayo bantu Raka memecahkan teka-teki matematika agar dia bisa pulang!
+              {typedText}
+              <span className="inline-block w-1.5 h-3.5 bg-amber-500 animate-ping ml-0.5" />
             </p>
           </PlayfulCard>
         </motion.div>

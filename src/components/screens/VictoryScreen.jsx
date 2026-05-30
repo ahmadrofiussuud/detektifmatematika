@@ -13,9 +13,30 @@ export const VictoryScreen = ({
   stars = 3, 
   onNext, 
   onLobby,
-  selectedClass
+  selectedClass,
+  isBossFight = false,
+  bonusXP = 0,
+  character = 'sena',
 }) => {
+  const displayXP = isBossFight ? bonusXP : mission.rewardXP;
+
   const getVictoryHeading = () => {
+    const charUpper = character.toUpperCase();
+    // Boss fight special heading overrides everything
+    if (isBossFight) {
+      return (
+        <motion.h1
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={{ opacity: 1, scale: [0.7, 1.15, 1] }}
+          transition={{ type: 'spring', stiffness: 200, damping: 10 }}
+          className="text-3xl sm:text-4xl font-black text-slate-800 uppercase tracking-tight leading-tight"
+        >
+          LUAR BIASA, {charUpper}!{' '}
+          <span className="text-amber-500">Misi Pamungkas</span>{' '}
+          Ditaklukkan! 🏆
+        </motion.h1>
+      );
+    }
     if (selectedClass === 1 || selectedClass === 2) {
       return (
         <motion.h1 
@@ -23,7 +44,7 @@ export const VictoryScreen = ({
           animate={{ opacity: 1, y: 0 }}
           className="text-3xl sm:text-4xl font-black text-slate-800 uppercase tracking-tight"
         >
-          YAY! KAMU <span className="text-emerald-500">HEBAT!</span> 🌈
+          YAY! SELAMAT {charUpper}, KAMU <span className="text-emerald-500">HEBAT!</span> 🌈
         </motion.h1>
       );
     } else if (selectedClass === 3 || selectedClass === 4) {
@@ -33,7 +54,7 @@ export const VictoryScreen = ({
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl sm:text-5xl font-black text-slate-800 uppercase tracking-tight"
         >
-          MISI <span className="text-emerald-600">BERHASIL!</span> 🚀
+          MISI BERHASIL! SELAMAT {charUpper}! 🚀
         </motion.h1>
       );
     } else {
@@ -43,7 +64,7 @@ export const VictoryScreen = ({
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl sm:text-5xl font-black text-slate-800 uppercase tracking-tight"
         >
-          EKSPEDISI <span className="text-emerald-600">SUKSES!</span> 🏆
+          EKSPEDISI SUKSES! HEBAT, {charUpper}! 🏆
         </motion.h1>
       );
     }
@@ -85,12 +106,14 @@ export const VictoryScreen = ({
 
     playVictoryFanfare();
 
-    // Trigger pure JS/CSS confetti lebat
-    triggerConfetti(60);
-  }, []);
+    // Heavier confetti for boss fight victory
+    triggerConfetti(isBossFight ? 80 : 60);
+  }, [isBossFight]);
 
   return (
-    <div className="min-h-screen bg-[#ecfdf5] text-slate-800 font-sans flex flex-col items-center justify-center p-6 relative overflow-hidden">
+    <div className={`min-h-screen text-slate-800 font-sans flex flex-col items-center justify-center p-6 relative overflow-hidden
+      ${isBossFight ? 'bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50' : 'bg-[#ecfdf5]'}`}
+    >
       
       {/* Cartoon Background Elements */}
       <div className="absolute inset-0 pointer-events-none opacity-20 z-0">
@@ -110,9 +133,61 @@ export const VictoryScreen = ({
 
       <div className="text-center space-y-8 max-w-xl w-full relative z-10">
         
-        {/* Celebrating Mascot avatar RAKA & LocationIllustration bounce */}
+        {/* Celebrating Mascot avatar RAKA, Character jumping, & LocationIllustration bounce */}
         <div className="flex flex-col sm:flex-row justify-center gap-6 items-center">
-          <MascotDisplay expression="celebrate" size="md" />
+          <div className="flex items-center gap-3">
+            <MascotDisplay expression="celebrate" size="md" />
+            
+            {/* Jumping Active Character Avatar */}
+            <motion.div
+              animate={{ y: [0, -25, 0] }}
+              transition={{ repeat: Infinity, duration: 1, ease: "easeInOut" }}
+              className="w-16 h-16 bg-white border-3 border-black rounded-full overflow-hidden flex items-center justify-center p-1 playful-shadow shadow-md shrink-0"
+            >
+              {character === 'sena' ? (
+                <svg viewBox="0 0 100 100" className="w-full h-full">
+                  <circle cx="50" cy="50" r="46" fill="#FFF9C4" stroke="black" strokeWidth="2.5" />
+                  <circle cx="22" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2" />
+                  <circle cx="78" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2" />
+                  <circle cx="50" cy="55" r="30" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+                  <path d="M 28,45 C 32,30 45,28 50,35 C 55,28 68,30 72,45 C 60,40 40,40 28,45 Z" fill="#5D4037" stroke="black" strokeWidth="2" />
+                  <path d="M 15,40 C 25,36 75,36 85,40 C 80,38 20,38 15,40 Z" fill="#81C784" stroke="black" strokeWidth="2.5" />
+                  <path d="M 25,38 C 25,18 75,18 75,38 Z" fill="#4CAF50" stroke="black" strokeWidth="2.5" />
+                  <path d="M 25,35 C 35,32 65,32 75,35" fill="none" stroke="#E53935" strokeWidth="3" />
+                  <circle cx="40" cy="56" r="4.5" fill="black" />
+                  <circle cx="42" cy="54" r="1.5" fill="white" />
+                  <circle cx="60" cy="56" r="4.5" fill="black" />
+                  <circle cx="62" cy="54" r="1.5" fill="white" />
+                  <circle cx="32" cy="62" r="3" fill="#FF8A80" opacity="0.6" />
+                  <circle cx="68" cy="62" r="3" fill="#FF8A80" opacity="0.6" />
+                  <path d="M 44,65 C 44,72 56,72 56,65" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 100 100" className="w-full h-full">
+                  <circle cx="50" cy="50" r="46" fill="#E1F5FE" stroke="black" strokeWidth="2.5" />
+                  <circle cx="20" cy="35" r="12" fill="#212121" stroke="black" strokeWidth="2.5" />
+                  <circle cx="80" cy="35" r="12" fill="#212121" stroke="black" strokeWidth="2.5" />
+                  <path d="M 12,35 L 24,45" stroke="red" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M 88,35 L 76,45" stroke="red" strokeWidth="3" strokeLinecap="round" />
+                  <circle cx="24" cy="58" r="7" fill="#FFCC80" stroke="black" strokeWidth="2" />
+                  <circle cx="76" cy="58" r="7" fill="#FFCC80" stroke="black" strokeWidth="2" />
+                  <circle cx="50" cy="58" r="28" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+                  <path d="M 23,48 C 30,35 45,35 50,42 C 55,35 70,35 77,48 Z" fill="#212121" stroke="black" strokeWidth="2" />
+                  <circle cx="39" cy="56" r="8.5" fill="none" stroke="#E53935" strokeWidth="3.5" />
+                  <circle cx="61" cy="56" r="8.5" fill="none" stroke="#E53935" strokeWidth="3.5" />
+                  <line x1="47.5" y1="56" x2="52.5" y2="56" stroke="#E53935" strokeWidth="3.5" />
+                  <circle cx="39" cy="56" r="3" fill="black" />
+                  <circle cx="40.5" cy="54.5" r="1" fill="white" />
+                  <circle cx="61" cy="56" r="3" fill="black" />
+                  <circle cx="62.5" cy="54.5" r="1" fill="white" />
+                  <circle cx="30" cy="66" r="3.5" fill="#FF8A80" opacity="0.6" />
+                  <circle cx="70" cy="66" r="3.5" fill="#FF8A80" opacity="0.6" />
+                  <path d="M 45,67 C 45,73 55,73 55,67" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+              )}
+            </motion.div>
+          </div>
+
           <motion.div
             initial={{ scale: 0, rotate: -15 }}
             animate={{ scale: [0, 1.3, 1], rotate: 0 }}
@@ -177,27 +252,46 @@ export const VictoryScreen = ({
         <div className="grid grid-cols-2 gap-4 w-full">
           <PlayfulCard color="amber" className="text-left flex flex-col justify-between" bubbly={false}>
             <div>
-              <p className="text-[9px] font-black uppercase text-amber-800 mb-1 tracking-widest">Hadiah Bintang</p>
+              <p className="text-[9px] font-black uppercase text-amber-800 mb-1 tracking-widest">
+                {isBossFight ? 'Bonus XP Pamungkas 🔥' : 'Hadiah Bintang'}
+              </p>
               <h4 className="text-3xl font-black text-amber-700 italic">
-                +{mission.rewardXP} <span className="text-xs uppercase opacity-80 font-bold">XP</span>
+                +{displayXP} <span className="text-xs uppercase opacity-80 font-bold">XP</span>
               </h4>
+              {isBossFight && (
+                <p className="text-[9px] text-orange-600 font-black mt-0.5">×1.5 dari {mission.rewardXP} XP</p>
+              )}
             </div>
             <p className="text-[9px] text-amber-900 mt-2 font-bold leading-normal">
               Total XP kamu sekarang: {playerXP}
             </p>
           </PlayfulCard>
           
-          <PlayfulCard color="sky" className="text-left flex flex-col justify-between" bubbly={false}>
-            <div>
-              <p className="text-[9px] font-black uppercase text-blue-900 mb-1 tracking-widest">Lencana Kebudayaan</p>
-              <h4 className="text-sm font-black text-blue-900 uppercase italic leading-tight flex items-center gap-1">
-                <Trophy size={14} className="text-blue-700" /> {mission.badge.name} {mission.badge.icon}
-              </h4>
-            </div>
-            <p className="text-[9px] text-blue-800 mt-2 font-bold leading-normal">
-              Ditambahkan ke jurnal petualang!
-            </p>
-          </PlayfulCard>
+          {isBossFight ? (
+            <PlayfulCard color="amber" className="text-left flex flex-col justify-between border-yellow-400" bubbly={false}>
+              <div>
+                <p className="text-[9px] font-black uppercase text-amber-900 mb-1 tracking-widest">Lencana Eksklusif 🏆</p>
+                <h4 className="text-sm font-black text-amber-900 uppercase italic leading-tight flex items-center gap-1">
+                  <Trophy size={14} className="text-yellow-600" /> Penakluk {['', 'Jawa', 'Kalimantan', 'Timur Indonesia'][mission.worldId] || ''} ⚔️
+                </h4>
+              </div>
+              <p className="text-[9px] text-amber-800 mt-2 font-bold leading-normal">
+                Badge boss fight eksklusif — hanya bisa diraih di Misi Pamungkas!
+              </p>
+            </PlayfulCard>
+          ) : (
+            <PlayfulCard color="sky" className="text-left flex flex-col justify-between" bubbly={false}>
+              <div>
+                <p className="text-[9px] font-black uppercase text-blue-900 mb-1 tracking-widest">Lencana Kebudayaan</p>
+                <h4 className="text-sm font-black text-blue-900 uppercase italic leading-tight flex items-center gap-1">
+                  <Trophy size={14} className="text-blue-700" /> {mission.badge.name} {mission.badge.icon}
+                </h4>
+              </div>
+              <p className="text-[9px] text-blue-800 mt-2 font-bold leading-normal">
+                Ditambahkan ke jurnal petualang!
+              </p>
+            </PlayfulCard>
+          )}
         </div>
 
         {/* Action Button Controls */}
