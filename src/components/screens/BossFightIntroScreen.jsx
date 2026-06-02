@@ -27,6 +27,11 @@ export const BossFightIntroScreen = ({ mission, character, onEnterGame }) => {
   const [countdown, setCountdown] = useState(3);
   const [phase, setPhase] = useState('enter'); // 'enter' | 'countdown' | 'go'
 
+  const onEnterGameRef = React.useRef(onEnterGame);
+  useEffect(() => {
+    onEnterGameRef.current = onEnterGame;
+  }, [onEnterGame]);
+
   // Kick off phase sequence
   useEffect(() => {
     const enterTimer = setTimeout(() => setPhase('countdown'), 900);
@@ -38,12 +43,20 @@ export const BossFightIntroScreen = ({ mission, character, onEnterGame }) => {
     if (phase !== 'countdown') return;
     if (countdown === 0) {
       setPhase('go');
-      const goTimer = setTimeout(onEnterGame, 700);
-      return () => clearTimeout(goTimer);
+      return;
     }
     const t = setTimeout(() => setCountdown((c) => c - 1), 1000);
     return () => clearTimeout(t);
-  }, [phase, countdown, onEnterGame]);
+  }, [phase, countdown]);
+
+  // Handle transition to game
+  useEffect(() => {
+    if (phase !== 'go') return;
+    const goTimer = setTimeout(() => {
+      onEnterGameRef.current();
+    }, 700);
+    return () => clearTimeout(goTimer);
+  }, [phase]);
 
   const worldName = WORLD_NAMES[mission.worldId] || 'Nusantara';
 
