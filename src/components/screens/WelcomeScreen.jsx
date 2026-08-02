@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { PlayfulCard } from '../ui/PlayfulCard';
 import { MascotDisplay } from '../ui/MascotDisplay';
-import { Compass, Sparkles } from 'lucide-react';
+import { Compass, Sparkles, Lock } from 'lucide-react';
 import { FunButton } from '../ui/FunButton';
 import { WorldBackground } from '../ui/WorldBackground';
 
@@ -129,15 +129,15 @@ export const WelcomeScreen = ({
               <span className="text-[8px] bg-white border border-black/10 text-amber-700 font-bold px-2 py-0.5 rounded-full uppercase leading-none">Petualang</span>
             </button>
 
-            {/* Rara Card Button */}
-            <button
-              onClick={() => setSelectedCharacter('rara')}
-              className={`p-3 border-3 rounded-2xl flex flex-col items-center gap-2 transition-all duration-200 min-h-[44px] cursor-pointer
-                ${selectedCharacter === 'rara' 
-                  ? 'bg-amber-100 border-black shadow-md scale-103' 
-                  : 'bg-white border-slate-200 opacity-60'}`}
+            {/* Rara Card (LOCKED) */}
+            <div
+              className="p-3 border-3 border-slate-300 rounded-2xl flex flex-col items-center gap-2 relative bg-slate-100 opacity-60 cursor-not-allowed select-none min-h-[44px]"
             >
-              <div className="w-16 h-16 bg-white border-2 border-black rounded-full overflow-hidden shadow-inner relative flex items-center justify-center p-1">
+              {/* Lock Badge */}
+              <div className="absolute top-2 right-2 bg-slate-700 text-white p-1 rounded-full border border-black shadow-sm">
+                <Lock size={10} />
+              </div>
+              <div className="w-16 h-16 bg-slate-200 border-2 border-slate-400 rounded-full overflow-hidden shadow-inner relative flex items-center justify-center p-1 opacity-70">
                 {/* Rara Cute Researcher inline SVG */}
                 <svg viewBox="0 0 100 100" className="w-full h-full">
                   <circle cx="50" cy="50" r="46" fill="#E1F5FE" stroke="black" strokeWidth="2.5" />
@@ -161,9 +161,11 @@ export const WelcomeScreen = ({
                   <path d="M 45,67 C 45,73 55,73 55,67" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
               </div>
-              <span className="font-extrabold text-xs text-slate-800">RARA</span>
-              <span className="text-[8px] bg-white border border-black/10 text-amber-700 font-bold px-2 py-0.5 rounded-full uppercase leading-none">Peneliti</span>
-            </button>
+              <span className="font-extrabold text-xs text-slate-500">RARA</span>
+              <span className="text-[8px] bg-slate-200 border border-slate-300 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase leading-none flex items-center gap-1">
+                🔒 Terkunci
+              </span>
+            </div>
           </div>
         </PlayfulCard>
 

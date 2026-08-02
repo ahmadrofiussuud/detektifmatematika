@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PlayfulCard } from '../ui/PlayfulCard';
 import { ProgressBadge } from '../ui/ProgressBadge';
-import { Lock, Map, ArrowLeft, Award, Star, BookOpen, Edit3, Key, Trophy, HelpCircle, RefreshCw, X, Navigation } from 'lucide-react';
+import { Lock, Map, ArrowLeft, Award, Star, BookOpen, Edit3, Key, Trophy, HelpCircle, RefreshCw, X, Navigation, CheckCircle } from 'lucide-react';
 import { WORLDS } from '../../data/worlds';
 import { MISSIONS_BY_WORLD } from '../../data/missions';
 import { CLASS_CONFIG } from '../../data/classConfig';
+import { CLASS_CHAPTERS } from '../../data/classChapters';
 import { FunButton } from '../ui/FunButton';
 import { WorldBackground } from '../ui/WorldBackground';
+import { AlgebraBookModal } from '../ui/AlgebraBookModal';
 
 import { ProfileBadgeDisplay } from '../ui/ProfileBadgeDisplay';
 import { getBartleScores, getCurrentBartleType } from '../../utils/bartleDetector';
@@ -28,6 +30,8 @@ export const WorldMapScreen = ({
 }) => {
   const [showGuide, setShowGuide] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showBookModal, setShowBookModal] = useState(null); // chapter object or null
+  const [showAlgebraBook, setShowAlgebraBook] = useState(false); // 10-page algebra book
 
   const bartleScores = getBartleScores();
   const dominantType = getCurrentBartleType();
@@ -96,89 +100,90 @@ export const WorldMapScreen = ({
         <div className="absolute bottom-20 right-10 w-44 h-20 bg-white rounded-full blur-sm"></div>
       </div>
 
-      {/* Header Bar */}
-      <div className="w-full max-w-5xl z-10 flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
-        <div className="flex flex-wrap items-center gap-2">
-          {activeProfile && (
-            <div className="flex items-center gap-2 border-3 border-black bg-white rounded-2xl p-1.5 shadow-[2px_2px_0px_#000] shrink-0 mr-2">
+      {/* ── Unified Header Navbar ────────────────────────────────── */}
+      <div className="w-full max-w-5xl z-10 mb-6">
+        <div className="flex items-center justify-between gap-3 bg-white border-3 border-black rounded-2xl px-4 py-3 shadow-[3px_3px_0px_#000]">
+
+          {/* LEFT: Back + Profile */}
+          <div className="flex items-center gap-2">
+            {/* Back button — icon only, subtle */}
+            <button
+              onClick={onBack}
+              className="w-9 h-9 flex items-center justify-center rounded-xl border-2 border-black/20 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
+              title="Kembali"
+            >
+              <ArrowLeft size={16} className="text-slate-600" />
+            </button>
+
+            {/* Divider */}
+            <div className="w-px h-8 bg-black/10" />
+
+            {/* Profile chip */}
+            {activeProfile && (
               <button
                 onClick={() => setShowProfileModal(true)}
-                className="flex items-center gap-2 hover:bg-slate-50 rounded-xl p-1 transition-colors cursor-pointer text-left border-none bg-transparent"
+                className="flex items-center gap-2 rounded-xl px-2.5 py-1.5 hover:bg-amber-50 transition-colors cursor-pointer"
+                title="Lihat Jurnal Profil"
               >
-                <span className="text-2xl filter drop-shadow-sm animate-pulse">{activeProfile.animal}</span>
-                <div className="flex flex-col">
-                  <span className="text-[8px] font-black text-[#FF9800] uppercase leading-none flex items-center gap-0.5">
-                    📖 Jurnal Profil
-                  </span>
-                  <span className="text-xs font-black text-slate-800 uppercase leading-normal truncate max-w-[80px]">
+                <span className="text-xl">{activeProfile.animal}</span>
+                <div className="flex flex-col text-left leading-none">
+                  <span className="text-[7px] font-black text-amber-500 uppercase">Profil</span>
+                  <span className="text-xs font-black text-slate-800 uppercase truncate max-w-[72px]">
                     {activeProfile.name}
                   </span>
                 </div>
               </button>
-              
-              <FunButton
-                variant="rose"
-                onClick={onLogoutProfile}
-                className="!px-2 !py-1 !text-[9px] !min-h-0"
-              >
-                Ganti Profil 👥
-              </FunButton>
-            </div>
-          )}
+            )}
 
-          <FunButton 
-            variant="blue"
-            onClick={onBack}
-            className="!py-2 !px-4 !text-xs"
-          >
-            <ArrowLeft size={16} /> Kembali
-          </FunButton>
-          
-          <FunButton 
-            variant="blue"
-            onClick={() => setShowGuide(true)}
-            className="!py-2 !px-4 !text-xs"
-          >
-            <HelpCircle size={16} /> Panduan Bermain 📖
-          </FunButton>
-
-          <FunButton 
-            variant="red"
-            onClick={() => {
-              if (window.confirm('⚠️ Apakah kamu yakin ingin menghapus seluruh progres petualanganmu? Semua bintang dan XP akan diulang dari nol!')) {
-                onResetProgress();
-              }
-            }}
-            className="!py-2 !px-4 !text-xs"
-          >
-            <RefreshCw size={14} /> Reset Progres 🔄
-          </FunButton>
-
-          {selectedClass && CLASS_CONFIG[selectedClass] && (
-            <div className="flex flex-col gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 border-3 border-black bg-white rounded-2xl p-1.5 shadow-[2px_2px_0px_#000] shrink-0">
-                <span 
-                  className="text-[10px] font-black text-white px-2.5 py-1.5 rounded-xl border-2 border-black/10 uppercase leading-none"
+            {/* Class badge — inline, small */}
+            {selectedClass && CLASS_CONFIG[selectedClass] && (
+              <>
+                <div className="w-px h-8 bg-black/10" />
+                <span
+                  className="text-[9px] font-black text-white px-2.5 py-1.5 rounded-lg uppercase shrink-0"
                   style={{ backgroundColor: CLASS_CONFIG[selectedClass].color }}
                 >
-                  {CLASS_CONFIG[selectedClass].label} | Fase {CLASS_CONFIG[selectedClass].phase}
+                  {CLASS_CONFIG[selectedClass].label}
                 </span>
-                <FunButton 
-                  variant="red"
-                  onClick={onResetClass}
-                  className="!px-2.5 !py-1.5 !text-[9px] !min-h-0"
-                >
-                  Ganti Kelas ⚙️
-                </FunButton>
-              </div>
-              <div className="flex justify-end">
                 <ProfileBadgeDisplay />
-              </div>
-            </div>
-          )}
-        </div>
+              </>
+            )}
+          </div>
 
-        <ProgressBadge xp={playerXP} className="w-full sm:max-w-md" />
+          {/* RIGHT: Progress compact + Panduan */}
+          <div className="flex items-center gap-3 shrink-0">
+            {/* XP & Stars compact with mini bar */}
+            <div className="hidden sm:flex flex-col gap-1 min-w-[140px]">
+              <div className="flex justify-between items-center">
+                <span className="text-[8px] font-black text-amber-500 uppercase flex items-center gap-0.5">
+                  ⚡ {playerXP} XP
+                </span>
+                <span className="text-[8px] font-black text-slate-400 uppercase">
+                  Lv.{Math.floor(playerXP / 300) + 1}
+                </span>
+              </div>
+              {/* Mini XP bar */}
+              <div className="h-2.5 bg-slate-100 border-2 border-black/20 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full transition-all duration-700"
+                  style={{ width: `${Math.round(((playerXP % 300) / 300) * 100)}%` }}
+                />
+              </div>
+              <span className="text-[7px] font-bold text-slate-400 text-right leading-none">
+                {playerXP % 300} / 300 menuju level {Math.floor(playerXP / 300) + 2}
+              </span>
+            </div>
+
+            {/* Panduan icon button */}
+            <button
+              onClick={() => setShowGuide(true)}
+              className="w-9 h-9 flex items-center justify-center rounded-xl border-2 border-black/20 bg-slate-100 hover:bg-amber-100 hover:border-amber-300 transition-colors cursor-pointer shrink-0"
+              title="Panduan Bermain"
+            >
+              <HelpCircle size={16} className="text-slate-600" />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Title */}
@@ -339,87 +344,196 @@ export const WorldMapScreen = ({
 
       </div>
 
-      {/* Grid of details for Worlds */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full z-10 items-stretch">
-        {WORLDS.map((w, index) => {
-          const isUnlocked = finalUnlockedWorlds.includes(w.id);
-          const completedCount = getCompletedCount(w.id);
-          const isRecommended = classConfig.recommendedWorld === w.id;
+      {/* ── Chapter Cards (class-specific) OR fallback World Cards ── */}
+      {CLASS_CHAPTERS[selectedClass] ? (
+        // ── CLASS HAS CHAPTER DATA → tampilkan bab per kelas ────────────────
+        <div className="w-full max-w-5xl z-10">
+          {/* Subject Header */}
+          <div className="flex items-center gap-3 mb-5">
+            <span className="text-3xl">{CLASS_CHAPTERS[selectedClass].subjectIcon}</span>
+            <div>
+              <h3 className="text-xl font-black text-slate-800 uppercase leading-tight">
+                Mata Pelajaran: {CLASS_CHAPTERS[selectedClass].subject}
+              </h3>
+              <p className="text-xs font-bold text-slate-500">
+                {CLASS_CHAPTERS[selectedClass].description}
+              </p>
+            </div>
+          </div>
 
-          return (
-            <PlayfulCard
-              key={w.id}
-              color={isUnlocked ? w.cardColor : 'white'}
-              className={`flex flex-col justify-between min-h-[350px] text-left relative overflow-hidden
-                ${!isUnlocked ? 'opacity-60 grayscale border-dashed pointer-events-none' : ''}`}
-              delay={index * 0.08}
-            >
-              {/* Inner padlock overlay */}
-              {!isUnlocked && (
-                <div className="absolute inset-0 bg-slate-200/50 backdrop-blur-[1px] flex flex-col items-center justify-center z-10 p-6 text-center">
-                  <div className="w-12 h-12 bg-white border-3 border-black rounded-full flex items-center justify-center shadow-md mb-2 animate-bounce" style={{ animationDuration: '3s' }}>
-                    <Lock size={20} className="text-slate-400" />
-                  </div>
-                  <h4 className="font-black text-slate-700 text-xs uppercase">Dunia Terkunci</h4>
-                  <p className="text-[9px] text-slate-500 font-bold mt-1 uppercase max-w-[150px]">
-                    Selesaikan Dunia {w.id - 1} terlebih dahulu untuk membukanya!
-                  </p>
-                </div>
-              )}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {CLASS_CHAPTERS[selectedClass].chapters.map((chapter, idx) => {
+              const completedCount = getCompletedCount(chapter.worldId);
+              const isCompleted = completedCount === 3;
+              const isUnlocked = finalUnlockedWorlds.includes(chapter.worldId);
 
-              {/* Title info */}
-              <div>
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-[9px] bg-white border-2 border-black rounded-full px-2.5 py-0.5 font-black uppercase shadow-sm">
-                    Dunia {w.id}
-                  </span>
-                  {isRecommended && (
-                    <span className="text-[9px] bg-amber-400 text-slate-900 border-2 border-black rounded-full px-2.5 py-0.5 font-black shadow-sm uppercase animate-pulse flex items-center gap-0.5">
-                      ⭐ Rekomendasi
-                    </span>
-                  )}
-                  <span className="text-[9px] bg-white border-2 border-black rounded-full px-2.5 py-0.5 font-black shadow-sm uppercase">
-                    {w.gradeLevel}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-slate-800 leading-tight mb-2 uppercase">
-                  {w.name}
-                </h3>
-
-                {/* Progress bar info */}
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="h-1.5 flex-1 bg-black/10 rounded-full overflow-hidden p-0.5 border border-black/10">
-                    <div 
-                      className="h-full bg-slate-800 rounded-full" 
-                      style={{ width: `${(completedCount / 3) * 100}%` }}
-                    />
-                  </div>
-                  <span className="text-[8px] font-black uppercase text-slate-600 bg-white/60 px-2 py-0.5 border border-black/10 rounded-full">
-                    {completedCount} / 3 Misi Selesai
-                  </span>
-                </div>
-
-                <p className="text-xs text-slate-600 font-medium leading-relaxed mt-2">
-                  {w.description}
-                </p>
-              </div>
-
-              {/* Select button */}
-              <div className="mt-6">
-                <FunButton
-                  variant="green"
-                  onClick={() => onSelectWorld(w.id)}
-                  className="w-full"
+              return (
+                <motion.div
+                  key={chapter.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.08, type: 'spring', stiffness: 200, damping: 20 }}
+                  className={`relative flex flex-col rounded-3xl border-3 border-black shadow-[4px_4px_0px_#000] overflow-hidden
+                    ${isUnlocked ? '' : 'opacity-50 grayscale pointer-events-none'}`}
+                  style={{ backgroundColor: chapter.bgColor }}
                 >
-                  🚀 Pilih Ekspedisi
-                </FunButton>
-              </div>
+                  {/* Lock overlay */}
+                  {!isUnlocked && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-slate-100/80">
+                      <Lock size={28} className="text-slate-400 mb-1" />
+                      <span className="text-[9px] font-black text-slate-500 uppercase">Bab Terkunci</span>
+                    </div>
+                  )}
 
-            </PlayfulCard>
-          );
-        })}
-      </div>
+                  {/* Top color strip */}
+                  <div className="h-1.5 w-full" style={{ backgroundColor: chapter.color }} />
+
+                  <div className="p-5 flex flex-col gap-3 flex-1">
+                    {/* Bab badge + done badge */}
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-black text-white px-2.5 py-1 rounded-full border border-black/10"
+                        style={{ backgroundColor: chapter.color }}>
+                        Bab {chapter.order}
+                      </span>
+                      {isCompleted && (
+                        <span className="text-[9px] font-black text-emerald-700 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                          <CheckCircle size={9} /> Selesai
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Icon + Title */}
+                    <div className="flex items-start gap-3">
+                      <span className="text-4xl leading-none">{chapter.icon}</span>
+                      <div>
+                        <h3 className="text-base font-black text-slate-800 leading-tight uppercase">
+                          {chapter.title}
+                        </h3>
+                        <p className="text-[10px] font-bold text-slate-500 mt-0.5">
+                          {chapter.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Location tag */}
+                    <div className="flex items-center gap-1 text-[9px] font-black text-slate-400 uppercase">
+                      <span>{chapter.locationIcon}</span> {chapter.location}
+                    </div>
+
+                    {/* Progress bar */}
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 flex-1 bg-black/10 rounded-full overflow-hidden border border-black/10">
+                        <div
+                          className="h-full rounded-full transition-all duration-700"
+                          style={{ width: `${(completedCount / 3) * 100}%`, backgroundColor: chapter.color }}
+                        />
+                      </div>
+                      <span className="text-[8px] font-black text-slate-500">
+                        {completedCount}/3
+                      </span>
+                    </div>
+
+                    {/* Key points preview */}
+                    <ul className="space-y-1">
+                      {chapter.keyPoints.slice(0, 2).map((pt, i) => (
+                        <li key={i} className="text-[10px] font-bold text-slate-600 flex items-start gap-1.5">
+                          <span className="mt-0.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: chapter.color }} />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Action buttons */}
+                  <div className="px-5 pb-5 flex flex-col gap-2">
+                    <button
+                      onClick={() => { setShowBookModal(chapter); setShowAlgebraBook(true); }}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border-2 border-black font-black text-xs uppercase bg-white hover:bg-amber-50 transition-colors cursor-pointer shadow-[2px_2px_0px_#000]"
+                    >
+                      <BookOpen size={14} /> 📖 Baca Buku
+                    </button>
+                    <FunButton
+                      variant="green"
+                      onClick={() => onSelectWorld(chapter.worldId)}
+                      className="w-full"
+                    >
+                      🚀 Mulai Ekspedisi
+                    </FunButton>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+      ) : (
+        // ── FALLBACK: World Cards lama ────────────────────────────────────────
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full z-10 items-stretch">
+          {WORLDS.map((w, index) => {
+            const isUnlocked = finalUnlockedWorlds.includes(w.id);
+            const completedCount = getCompletedCount(w.id);
+            const isRecommended = classConfig.recommendedWorld === w.id;
+
+            return (
+              <PlayfulCard
+                key={w.id}
+                color={isUnlocked ? w.cardColor : 'white'}
+                className={`flex flex-col justify-between min-h-[350px] text-left relative overflow-hidden
+                  ${!isUnlocked ? 'opacity-60 grayscale border-dashed pointer-events-none' : ''}`}
+                delay={index * 0.08}
+              >
+                {!isUnlocked && (
+                  <div className="absolute inset-0 bg-slate-200/50 backdrop-blur-[1px] flex flex-col items-center justify-center z-10 p-6 text-center">
+                    <div className="w-12 h-12 bg-white border-3 border-black rounded-full flex items-center justify-center shadow-md mb-2 animate-bounce" style={{ animationDuration: '3s' }}>
+                      <Lock size={20} className="text-slate-400" />
+                    </div>
+                    <h4 className="font-black text-slate-700 text-xs uppercase">Dunia Terkunci</h4>
+                    <p className="text-[9px] text-slate-500 font-bold mt-1 uppercase max-w-[150px]">
+                      Selesaikan Dunia {w.id - 1} terlebih dahulu untuk membukanya!
+                    </p>
+                  </div>
+                )}
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="text-[9px] bg-white border-2 border-black rounded-full px-2.5 py-0.5 font-black uppercase shadow-sm">Dunia {w.id}</span>
+                    {isRecommended && (
+                      <span className="text-[9px] bg-amber-400 text-slate-900 border-2 border-black rounded-full px-2.5 py-0.5 font-black shadow-sm uppercase animate-pulse flex items-center gap-0.5">⭐ Rekomendasi</span>
+                    )}
+                    <span className="text-[9px] bg-white border-2 border-black rounded-full px-2.5 py-0.5 font-black shadow-sm uppercase">{w.gradeLevel}</span>
+                  </div>
+                  <h3 className="text-xl font-black text-slate-800 leading-tight mb-2 uppercase">{w.name}</h3>
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="h-1.5 flex-1 bg-black/10 rounded-full overflow-hidden p-0.5 border border-black/10">
+                      <div className="h-full bg-slate-800 rounded-full" style={{ width: `${(completedCount / 3) * 100}%` }} />
+                    </div>
+                    <span className="text-[8px] font-black uppercase text-slate-600 bg-white/60 px-2 py-0.5 border border-black/10 rounded-full">{completedCount} / 3 Misi Selesai</span>
+                  </div>
+                  <p className="text-xs text-slate-600 font-medium leading-relaxed mt-2">{w.description}</p>
+                </div>
+                <div className="mt-6">
+                  <FunButton variant="green" onClick={() => onSelectWorld(w.id)} className="w-full">
+                    🚀 Pilih Ekspedisi
+                  </FunButton>
+                </div>
+              </PlayfulCard>
+            );
+          })}
+        </div>
+      )}
+
+      {/* ── BACA BUKU MODAL — 10 Halaman Aljabar ────────────────────────────── */}
+      <AnimatePresence>
+        {showAlgebraBook && (
+          <AlgebraBookModal
+            chapter={showBookModal}
+            onClose={() => { setShowAlgebraBook(false); }}
+            onStartExpedition={() => {
+              setShowAlgebraBook(false);
+              if (showBookModal) onSelectWorld(showBookModal.worldId);
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       {/* GUIDE MODAL */}
       {showGuide && (
@@ -661,11 +775,43 @@ export const WorldMapScreen = ({
               </div>
 
               {/* Action */}
-              <div className="pt-2 border-t-3 border-dashed border-slate-300 flex justify-end">
+              <div className="pt-3 border-t-3 border-dashed border-slate-300 space-y-3">
+                {/* Settings row */}
+                <div className="flex gap-2">
+                  {selectedClass && (
+                    <button
+                      onClick={() => { setShowProfileModal(false); onResetClass(); }}
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-2xl border-2 border-black/20 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 transition-colors cursor-pointer font-black text-[10px] text-slate-600 uppercase"
+                    >
+                      ⚙️ Ganti Kelas
+                    </button>
+                  )}
+                  {onLogoutProfile && (
+                    <button
+                      onClick={() => { setShowProfileModal(false); onLogoutProfile(); }}
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-2xl border-2 border-black/20 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 transition-colors cursor-pointer font-black text-[10px] text-slate-600 uppercase"
+                    >
+                      👥 Ganti Profil
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      if (window.confirm('⚠️ Hapus seluruh progres? Semua bintang dan XP akan hilang!')) {
+                        setShowProfileModal(false);
+                        onResetProgress();
+                      }
+                    }}
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-2xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer font-black text-[10px] text-rose-600 uppercase"
+                  >
+                    🔄 Reset Progres
+                  </button>
+                </div>
+
+                {/* Close button */}
                 <FunButton
                   variant="yellow"
                   onClick={() => setShowProfileModal(false)}
-                  className="!px-6 !py-2.5 !text-xs font-black"
+                  className="w-full !py-2.5 !text-xs font-black"
                 >
                   Tutup Jurnal 📕
                 </FunButton>

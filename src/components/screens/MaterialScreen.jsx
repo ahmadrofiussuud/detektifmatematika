@@ -1,11 +1,12 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PlayfulCard } from '../ui/PlayfulCard';
 import { MascotDisplay } from '../ui/MascotDisplay';
 import { Sparkles, ArrowRight, BookOpen, Compass, ArrowLeft, Lightbulb } from 'lucide-react';
 import { FunButton } from '../ui/FunButton';
 import { WorldBackground } from '../ui/WorldBackground';
-import { LocationIllustration } from '../ui/LocationIllustration';
+import { AlgebraBookModal } from '../ui/AlgebraBookModal';
+import { CLASS_CHAPTERS } from '../../data/classChapters';
 
 export const MaterialScreen = ({ 
   mission, 
@@ -16,6 +17,8 @@ export const MaterialScreen = ({
   onBackToGame = null,
   isFromGame = false,
 }) => {
+  const [showAlgebraBook, setShowAlgebraBook] = useState(false);
+  const activeChapter = mission && CLASS_CHAPTERS[5]?.chapters.find(c => c.worldId === mission.worldId);
   const getRakaGreeting = () => {
     if (selectedClass === 1 || selectedClass === 2) {
       return "Halo adik kecil! Aku Raka si burung lucu! Yuk kita lihat gambar di samping biar belajarnya makin asyik! Semangat ya! 🐥";
@@ -356,8 +359,18 @@ export const MaterialScreen = ({
             <ArrowLeft size={16} /> Kembali
           </FunButton>
           
+          {selectedClass === 5 && (
+            <FunButton
+              variant="yellow"
+              onClick={() => setShowAlgebraBook(true)}
+              className="!py-2.5 !px-4 !text-xs flex items-center gap-1.5"
+            >
+              <BookOpen size={16} /> 📖 Baca Buku Aljabar (10 Hlm)
+            </FunButton>
+          )}
+          
           <FunButton
-            variant="yellow"
+            variant="green"
             onClick={onStartGame}
             className="w-full sm:w-auto px-8"
           >
@@ -377,8 +390,8 @@ export const MaterialScreen = ({
           {character === 'sena' ? (
             <svg viewBox="0 0 100 100" className="w-full h-full">
               <circle cx="50" cy="50" r="46" fill="#FFF9C4" stroke="black" strokeWidth="2.5" />
-              <circle cx="22" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2" />
-              <circle cx="78" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2" />
+              <circle cx="22" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2.5" />
+              <circle cx="78" cy="55" r="8" fill="#FFCC80" stroke="black" strokeWidth="2.5" />
               <circle cx="50" cy="55" r="30" fill="#FFE082" stroke="black" strokeWidth="2.5" />
               <path d="M 28,45 C 32,30 45,28 50,35 C 55,28 68,30 72,45 C 60,40 40,40 28,45 Z" fill="#5D4037" stroke="black" strokeWidth="2" />
               <path d="M 15,40 C 25,36 75,36 85,40 C 80,38 20,38 15,40 Z" fill="#81C784" stroke="black" strokeWidth="2.5" />
@@ -421,6 +434,20 @@ export const MaterialScreen = ({
           <span className="text-xs font-black text-slate-800 uppercase leading-normal">{character} 🗺️</span>
         </div>
       </motion.div>
+
+      {/* ── BACA BUKU MODAL — 10 Halaman Aljabar ────────────────────────────── */}
+      <AnimatePresence>
+        {showAlgebraBook && (
+          <AlgebraBookModal
+            chapter={activeChapter}
+            onClose={() => setShowAlgebraBook(false)}
+            onStartExpedition={() => {
+              setShowAlgebraBook(false);
+              onStartGame();
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

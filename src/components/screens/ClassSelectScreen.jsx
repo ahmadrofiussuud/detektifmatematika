@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlayfulCard } from '../ui/PlayfulCard';
 import { MascotDisplay } from '../ui/MascotDisplay';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Lock } from 'lucide-react';
 import { CLASS_CONFIG } from '../../data/classConfig';
 import { WorldBackground } from '../ui/WorldBackground';
 
@@ -12,12 +12,12 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
 
   // Interactive Grade Card list
   const grades = [
-    { id: 1, icon: '🌱', bg: 'bg-[#E8F5E9]', border: 'border-emerald-400', label: 'Kelas 1' },
-    { id: 2, icon: '🌿', bg: 'bg-[#C8E6C9]', border: 'border-green-400', label: 'Kelas 2' },
-    { id: 3, icon: '⭐', bg: 'bg-[#FFF9C4]', border: 'border-amber-400', label: 'Kelas 3' },
-    { id: 4, icon: '🌟', bg: 'bg-[#FFE0B2]', border: 'border-orange-400', label: 'Kelas 4' },
-    { id: 5, icon: '🚀', bg: 'bg-[#E1F5FE]', border: 'border-blue-400', label: 'Kelas 5' },
-    { id: 6, icon: '🏆', bg: 'bg-[#F3E5F5]', border: 'border-purple-400', label: 'Kelas 6' }
+    { id: 1, icon: '🌱', bg: 'bg-[#E8F5E9]', border: 'border-emerald-400', label: 'Kelas 1', locked: true },
+    { id: 2, icon: '🌿', bg: 'bg-[#C8E6C9]', border: 'border-green-400',   label: 'Kelas 2', locked: true },
+    { id: 3, icon: '⭐', bg: 'bg-[#FFF9C4]', border: 'border-amber-400',   label: 'Kelas 3', locked: true },
+    { id: 4, icon: '🌟', bg: 'bg-[#FFE0B2]', border: 'border-orange-400',  label: 'Kelas 4', locked: true },
+    { id: 5, icon: '🚀', bg: 'bg-[#E1F5FE]', border: 'border-blue-400',   label: 'Kelas 5', locked: false },
+    { id: 6, icon: '🏆', bg: 'bg-[#F3E5F5]', border: 'border-purple-400', label: 'Kelas 6', locked: true },
   ];
 
   // Web Audio chime on select
@@ -45,6 +45,8 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
   };
 
   const handleCardClick = (id) => {
+    const grade = grades.find(g => g.id === id);
+    if (grade?.locked) return; // Block locked classes
     if (selectedClassLocal) return; // Prevent double select
     setSelectedClassLocal(id);
     setRakaMood('happy');
@@ -102,16 +104,26 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
             return (
               <motion.button
                 key={g.id}
-                whileHover={!selectedClassLocal ? { scale: 1.05, y: -4 } : {}}
-                whileTap={!selectedClassLocal ? { scale: 0.95 } : {}}
+                whileHover={!selectedClassLocal && !g.locked ? { scale: 1.05, y: -4 } : {}}
+                whileTap={!selectedClassLocal && !g.locked ? { scale: 0.95 } : {}}
                 onClick={() => handleCardClick(g.id)}
-                disabled={selectedClassLocal !== null}
-                className={`p-4 border-3 rounded-3xl flex flex-col items-center justify-center gap-3 transition-all duration-200 shadow-[4px_4px_0px_#000] active:translate-y-1 relative min-h-[140px] cursor-pointer
-                  ${isChosen 
-                    ? 'border-black ring-4 ring-yellow-400 bg-yellow-100' 
-                    : `${g.bg} border-black hover:bg-white`}
+                disabled={selectedClassLocal !== null || g.locked}
+                className={`p-4 border-3 rounded-3xl flex flex-col items-center justify-center gap-3 transition-all duration-200 shadow-[4px_4px_0px_#000] relative min-h-[140px]
+                  ${g.locked
+                    ? 'bg-slate-100 border-slate-300 opacity-50 grayscale cursor-not-allowed'
+                    : isChosen
+                      ? 'border-black ring-4 ring-yellow-400 bg-yellow-100 cursor-pointer'
+                      : `${g.bg} border-black hover:bg-white cursor-pointer active:translate-y-1`}
                   ${selectedClassLocal && !isChosen ? 'opacity-40 grayscale' : ''}`}
               >
+                {/* Lock overlay for locked classes */}
+                {g.locked && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-3xl">
+                    <Lock size={20} className="text-slate-400" />
+                    <span className="text-[8px] font-black text-slate-400 uppercase tracking-wide">Segera Hadir</span>
+                  </div>
+                )}
+
                 {/* Large animated emoji */}
                 <span className="text-4xl select-none animate-bounce" style={{ animationDuration: isChosen ? '1.5s' : '4s' }}>
                   {g.icon}
@@ -121,7 +133,7 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
                 <div>
                   <h4 className="font-black text-sm text-slate-800">{g.label}</h4>
                   <span className="text-[8px] uppercase font-black bg-white/70 border border-black/10 text-slate-500 px-2 py-0.5 rounded-full mt-1 inline-block leading-none">
-                    Fase {config.phase} | {config.difficultyLabel}
+                    {g.locked ? '🔒 Terkunci' : `Fase ${config.phase} | ${config.difficultyLabel}`}
                   </span>
                 </div>
               </motion.button>
