@@ -18,7 +18,7 @@ export const MaterialScreen = ({
   isFromGame = false,
 }) => {
   const [showAlgebraBook, setShowAlgebraBook] = useState(false);
-  const activeChapter = mission && CLASS_CHAPTERS[5]?.chapters.find(c => c.worldId === mission.worldId);
+  const activeChapter = mission && CLASS_CHAPTERS[5]?.chapters.find(c => Number(c.worldId) === Number(mission.worldId));
   const getRakaGreeting = () => {
     if (selectedClass === 1 || selectedClass === 2) {
       return "Halo adik kecil! Aku Raka si burung lucu! Yuk kita lihat gambar di samping biar belajarnya makin asyik! Semangat ya! 🐥";

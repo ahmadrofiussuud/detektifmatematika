@@ -327,7 +327,7 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.88, opacity: 0, y: 40 }}
         transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl z-50 bg-white border-4 border-black rounded-3xl shadow-[8px_8px_0px_#000] overflow-hidden max-h-[92vh] flex flex-col"
+        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94%] sm:w-full max-w-xl z-50 bg-white border-4 border-black rounded-3xl shadow-[5px_5px_0px_#000] sm:shadow-[8px_8px_0px_#000] overflow-hidden max-h-[92vh] flex flex-col"
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
         
@@ -337,31 +337,31 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
             {/* Color header band */}
             <div className="h-2 w-full bg-indigo-500" />
 
-            <div className="flex items-center justify-between px-5 py-4 border-b-2 border-black/10 bg-slate-50">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b-2 border-black/10 bg-slate-50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-indigo-100 border-2 border-black shadow-[2px_2px_0px_#000]">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-lg sm:text-xl bg-indigo-100 border-2 border-black shadow-[2px_2px_0px_#000]">
                   📚
                 </div>
                 <div>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-indigo-500">
+                  <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-indigo-500">
                     Buku Belajar Siswa
                   </span>
-                  <h3 className="text-sm font-black text-slate-800 leading-tight">{chapterTitle}</h3>
+                  <h3 className="text-xs sm:text-sm font-black text-slate-800 leading-tight">{chapterTitle}</h3>
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-black/20 hover:bg-slate-100 cursor-pointer transition-colors"
+                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full border-2 border-black/20 hover:bg-slate-100 cursor-pointer transition-colors"
               >
-                <X size={15} />
+                <X size={14} />
               </button>
             </div>
 
             {/* Selection list */}
-            <div className="overflow-y-auto p-5 space-y-4 flex-1">
+            <div className="overflow-y-auto p-4 sm:p-5 space-y-3 sm:space-y-4 flex-1">
               <div className="text-center space-y-1 mb-2">
-                <h4 className="text-sm font-black text-slate-700">Pilih Pertemuan Pembelajaran</h4>
-                <p className="text-[11px] font-bold text-slate-400">Setiap pertemuan berdurasi 10 halaman komplit dengan contoh soal</p>
+                <h4 className="text-xs sm:text-sm font-black text-slate-700">Pilih Pertemuan Pembelajaran</h4>
+                <p className="text-[10px] sm:text-[11px] font-bold text-slate-400">Setiap pertemuan berdurasi 10 halaman komplit dengan contoh soal</p>
               </div>
 
               {Object.keys(currentMetadata).map((key, index) => {
@@ -374,23 +374,23 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
                     whileHover={{ scale: 1.01, y: -2 }}
                     whileTap={{ scale: 0.99 }}
                     onClick={() => handleSelectPertemuan(key)}
-                    className="w-full text-left p-4 border-2 border-black rounded-2xl shadow-[4px_4px_0px_#000] hover:shadow-[6px_6px_0px_#000] cursor-pointer bg-white transition-all flex items-start gap-4"
+                    className="w-full text-left p-3 sm:p-4 border-2 border-black rounded-2xl shadow-[4px_4px_0px_#000] hover:shadow-[5px_5px_0px_#000] cursor-pointer bg-white transition-all flex items-start gap-3 sm:gap-4"
                   >
                     <div 
-                      className="w-12 h-12 rounded-xl border-2 border-black flex items-center justify-center text-2xl shrink-0 shadow-[2px_2px_0px_#000]"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 border-black flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-[2px_2px_0px_#000]"
                       style={{ backgroundColor: `${itemColor}22` }}
                     >
                       {item.icon}
                     </div>
-                    <div className="space-y-1.5 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase tracking-wider" style={{ color: itemColor }}>
+                    <div className="space-y-1.5 flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider shrink-0" style={{ color: itemColor }}>
                           Pertemuan {index + 1}
                         </span>
-                        <span className="text-[9px] font-bold text-slate-400">10 Halaman</span>
+                        <span className="text-[8px] sm:text-[9px] font-bold text-slate-400 shrink-0">10 Halaman</span>
                       </div>
-                      <h4 className="text-sm font-black text-slate-800 leading-snug">{item.title}</h4>
-                      <p className="text-[11px] font-bold text-slate-500 leading-relaxed">{item.desc}</p>
+                      <h4 className="text-xs sm:text-sm font-black text-slate-800 leading-snug truncate">{item.title}</h4>
+                      <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 leading-relaxed break-words">{item.desc}</p>
                     </div>
                   </motion.button>
                 );
@@ -398,10 +398,10 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
             </div>
 
             {/* Selection Footer */}
-            <div className="px-5 py-3.5 border-t-2 border-black/10 bg-slate-50 flex justify-end">
+            <div className="px-4 sm:px-5 py-3 border-t-2 border-black/10 bg-slate-50 flex justify-end">
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-xl border-2 border-black font-black text-xs text-slate-700 bg-white hover:bg-slate-100 transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none"
+                className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl border-2 border-black font-black text-xs text-slate-700 bg-white hover:bg-slate-100 transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none"
               >
                 Tutup Buku
               </button>
@@ -414,48 +414,48 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
             {/* Color strip + header */}
             <div className="h-2 w-full" style={{ backgroundColor: page.color }} />
 
-            <div className="flex items-center justify-between px-5 py-3 border-b-2 border-black/10 bg-white">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between px-3 sm:px-5 py-2.5 sm:py-3 border-b-2 border-black/10 bg-white">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-xl border-2 border-black shadow-[2px_2px_0px_#000]"
+                  className="hidden xs:flex w-8 h-8 sm:w-10 sm:h-10 rounded-xl items-center justify-center text-lg sm:text-xl border-2 border-black shadow-[2px_2px_0px_#000] shrink-0"
                   style={{ backgroundColor: page.bgColor }}
                 >
                   {page.emoji}
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span
-                    className="text-[9px] font-black uppercase tracking-widest"
+                    className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest block truncate"
                     style={{ color: page.color }}
                   >
                     📚 {selectedPertemuan.toUpperCase().replace('-', ' ')} — Halaman {page.page} / {totalPages}
                   </span>
-                  <h3 className="text-sm font-black text-slate-800 leading-tight">{page.title}</h3>
+                  <h3 className="text-xs sm:text-sm font-black text-slate-800 leading-tight truncate">{page.title}</h3>
                 </div>
               </div>
               
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   onClick={() => setSelectedPertemuan(null)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-black/20 text-[10px] font-black text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                  className="flex items-center gap-1 px-2 py-1.5 rounded-xl border-2 border-black/20 text-[9px] sm:text-[10px] font-black text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
                 >
-                  <BookOpen size={12} /> Menu Buku
+                  <BookOpen size={11} /> <span className="hidden xs:inline">Menu Buku</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-black/20 hover:bg-slate-100 cursor-pointer transition-colors"
+                  className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full border-2 border-black/20 hover:bg-slate-100 cursor-pointer transition-colors"
                 >
-                  <X size={15} />
+                  <X size={14} />
                 </button>
               </div>
             </div>
 
             {/* Progress bar */}
-            <div className="px-5 pt-3 pb-1">
-              <div className="flex items-center justify-between text-[9px] font-black uppercase text-slate-400 mb-1">
+            <div className="px-3 sm:px-5 pt-3 pb-1">
+              <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-black uppercase text-slate-400 mb-1">
                 <span>Progress Membaca</span>
                 <span style={{ color: page.color }}>{readPages.size}/{totalPages} Halaman</span>
               </div>
-              <div className="h-2 bg-slate-100 rounded-full border border-black/10 overflow-hidden">
+              <div className="h-1.5 sm:h-2 bg-slate-100 rounded-full border border-black/10 overflow-hidden">
                 <motion.div
                   className="h-full rounded-full"
                   style={{ backgroundColor: page.color }}
@@ -466,7 +466,7 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
             </div>
 
             {/* Page dots */}
-            <div className="flex justify-center gap-1.5 px-5 py-2">
+            <div className="flex flex-wrap gap-1 sm:gap-1.5 justify-center px-3 sm:px-5 py-2">
               {pages.map((p, i) => (
                 <button
                   key={i}
@@ -476,17 +476,17 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
                 >
                   {readPages.has(i) ? (
                     <div
-                      className="w-4 h-4 rounded-full border-2 border-black flex items-center justify-center"
+                      className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 border-black flex items-center justify-center"
                       style={{ backgroundColor: i === currentPage ? p.color : '#d1fae5' }}
                     >
                       {i === currentPage
-                        ? <span className="text-[7px] font-black text-white">{i + 1}</span>
-                        : <CheckCircle size={9} className="text-green-600" />
+                        ? <span className="text-[6px] sm:text-[7px] font-black text-white">{i + 1}</span>
+                        : <CheckCircle size={8} className="text-green-600" />
                       }
                     </div>
                   ) : (
                     <div
-                      className="w-3.5 h-3.5 rounded-full border-2 border-black/20"
+                      className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 border-black/20"
                       style={{ backgroundColor: i === currentPage ? page.color : '#f1f5f9' }}
                     />
                   )}
@@ -495,7 +495,7 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
             </div>
 
             {/* Scrollable content with page animation */}
-            <div className="overflow-y-auto flex-1 px-5 pb-2">
+            <div className="overflow-y-auto flex-1 px-3 sm:px-5 pb-2">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={currentPage}
@@ -508,20 +508,20 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
                   className="space-y-3"
                 >
                   {/* Subtitle */}
-                  <p className="text-[10px] font-black uppercase tracking-widest" style={{ color: page.color }}>
+                  <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest" style={{ color: page.color }}>
                     {page.subtitle}
                   </p>
 
                   {/* Main content */}
                   <div
-                    className="p-4 rounded-2xl border-2 border-black/10 text-sm font-bold text-slate-700 leading-relaxed"
+                    className="p-3 sm:p-4 rounded-2xl border-2 border-black/10 text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"
                     style={{ backgroundColor: page.bgColor }}
                   >
                     {page.content}
                   </div>
 
                   {/* SVG Illustration */}
-                  <div className="p-3 bg-white border-2 border-dashed rounded-2xl flex flex-col items-center" style={{ borderColor: page.color + '55' }}>
+                  <div className="p-2 sm:p-3 bg-white border-2 border-dashed rounded-2xl flex flex-col items-center" style={{ borderColor: page.color + '55' }}>
                     <span className="text-[8px] font-black uppercase mb-1 flex items-center gap-1" style={{ color: page.color }}>
                       <Lightbulb size={9} /> Ilustrasi Konsep
                     </span>
@@ -529,37 +529,37 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
                   </div>
 
                   {/* Key Points */}
-                  <div className="rounded-2xl border-2 border-black/10 p-4 space-y-2" style={{ backgroundColor: page.bgColor }}>
-                    <h4 className="text-[10px] font-black text-slate-700 uppercase flex items-center gap-1.5">
+                  <div className="rounded-2xl border-2 border-black/10 p-3 sm:p-4 space-y-2" style={{ backgroundColor: page.bgColor }}>
+                    <h4 className="text-[9px] sm:text-[10px] font-black text-slate-700 uppercase flex items-center gap-1.5">
                       <BookOpen size={12} style={{ color: page.color }} /> Poin Penting
                     </h4>
                     {page.keyPoints.map((pt, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <span className="mt-1.5 w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: page.color }} />
-                        <p className="text-xs font-bold text-slate-700">{pt}</p>
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: page.color }} />
+                        <p className="text-[11px] sm:text-xs font-bold text-slate-700 leading-relaxed">{pt}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Example */}
-                  <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
-                    <h4 className="text-[10px] font-black text-amber-800 uppercase mb-2 flex items-center gap-1.5">
+                  <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-3 sm:p-4">
+                    <h4 className="text-[9px] sm:text-[10px] font-black text-amber-800 uppercase mb-2 flex items-center gap-1.5">
                       📝 Contoh Soal & Penyelesaian
                     </h4>
-                    <p className="text-xs font-bold text-slate-700 leading-relaxed mb-2">
+                    <p className="text-[11px] sm:text-xs font-bold text-slate-700 leading-relaxed mb-2">
                       {page.example.soal}
                     </p>
-                    <div className="bg-white rounded-xl border-2 border-amber-200 p-3 font-mono text-xs text-slate-800 font-bold whitespace-pre-line leading-relaxed">
+                    <div className="bg-white rounded-xl border-2 border-amber-200 p-2.5 sm:p-3 font-mono text-[11px] sm:text-xs text-slate-800 font-bold whitespace-pre-line leading-relaxed">
                       {page.example.penyelesaian}
                     </div>
                   </div>
 
                   {/* Raka hint */}
-                  <div className="rounded-2xl bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-amber-300 p-4 flex gap-3 items-start">
-                    <span className="text-2xl shrink-0">🐦</span>
-                    <div>
-                      <span className="text-[9px] font-black uppercase text-amber-700 block mb-0.5">Pesan Raka!</span>
-                      <p className="text-xs font-bold text-amber-900 italic leading-relaxed">{page.rakaHint}</p>
+                  <div className="rounded-2xl bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-amber-300 p-3 sm:p-4 flex gap-2.5 sm:gap-3 items-start">
+                    <span className="text-xl sm:text-2xl shrink-0">🐦</span>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[8px] sm:text-[9px] font-black uppercase text-amber-700 block mb-0.5">Pesan Raka!</span>
+                      <p className="text-[11px] sm:text-xs font-bold text-amber-900 italic leading-relaxed break-words">{page.rakaHint}</p>
                     </div>
                   </div>
 
@@ -570,26 +570,26 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
             </div>
 
             {/* Footer navigation */}
-            <div className="px-5 py-3 border-t-2 border-black/10 bg-slate-50 flex items-center justify-between gap-3">
+            <div className="px-3 sm:px-5 py-2.5 sm:py-3 border-t-2 border-black/10 bg-slate-50 flex items-center justify-between gap-3">
               <button
                 onClick={goPrev}
                 disabled={currentPage === 0}
-                className="flex items-center gap-1 px-4 py-2.5 rounded-xl border-2 border-black/20 font-black text-xs text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-black/20 font-black text-[10px] sm:text-xs text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
               >
-                <ChevronLeft size={16} /> Sebelumnya
+                <ChevronLeft size={14} /> Sebelumnya
               </button>
 
-              <span className="text-[10px] font-black text-slate-400">
+              <span className="text-[9px] sm:text-[10px] font-black text-slate-400">
                 {currentPage + 1} / {totalPages}
               </span>
 
               {currentPage < totalPages - 1 ? (
                 <button
                   onClick={goNext}
-                  className="flex items-center gap-1 px-4 py-2.5 rounded-xl border-2 border-black font-black text-xs text-white transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none"
+                  className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-black font-black text-[10px] sm:text-xs text-white transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none"
                   style={{ backgroundColor: page.color }}
                 >
-                  Lanjut <ChevronRight size={16} />
+                  Lanjut <ChevronRight size={14} />
                 </button>
               ) : (
                 <button
@@ -597,7 +597,7 @@ export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
                     onClose();
                     onStartExpedition && onStartExpedition();
                   }}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-black font-black text-xs text-white bg-green-500 transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none animate-pulse"
+                  className="flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-black font-black text-[10px] sm:text-xs text-white bg-green-500 transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none animate-pulse"
                 >
                   🚀 Mulai Ekspedisi!
                 </button>
