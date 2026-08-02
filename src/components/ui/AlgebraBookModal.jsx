@@ -22,7 +22,7 @@ const PERTEMUAN_METADATA = {
   }
 };
 
-const PageIllustration = ({ chapterId, pertemuan, pageNum, color }) => {
+const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => {
   const markerArrowId = `arrow-${chapterId}-${pertemuan}-${pageNum}`;
   
   // ==========================================
@@ -1521,7 +1521,13 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
                     <span className="text-[8px] font-black uppercase mb-1 flex items-center gap-1" style={{ color: page.color }}>
                       <Lightbulb size={9} /> Ilustrasi Konsep
                     </span>
-                    <PageIllustration chapterId={chapterId} svgType={page.svgType} color={page.color} />
+                    <PageIllustration 
+                      chapterId={chapterId} 
+                      pertemuan={selectedPertemuan} 
+                      pageNum={page.page} 
+                      svgType={page.svgType} 
+                      color={page.color} 
+                    />
                   </div>
 
                   {/* Key Points */}
