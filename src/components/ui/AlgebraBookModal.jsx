@@ -260,8 +260,8 @@ const PageIllustration = ({ svgType, color }) => {
 };
 
 /* ─── Main Modal Component ───────────────────────────────────────────────── */
-export const AlgebraBookModal = ({ chapter, onClose, onStartExpedition }) => {
-  const [selectedPertemuan, setSelectedPertemuan] = useState(null); // 'pertemuan-1', 'pertemuan-2', 'pertemuan-3', or null
+export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, onStartExpedition }) => {
+  const [selectedPertemuan, setSelectedPertemuan] = useState(initialPertemuan); // 'pertemuan-1', 'pertemuan-2', 'pertemuan-3', or null
   const [currentPage, setCurrentPage] = useState(0);
   const [direction, setDirection] = useState(1); // 1=forward, -1=backward
   const [readPages, setReadPages] = useState(new Set([0]));
