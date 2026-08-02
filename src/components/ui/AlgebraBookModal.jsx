@@ -22,342 +22,1116 @@ const PERTEMUAN_METADATA = {
   }
 };
 
-/* ─── Mini SVG Illustrations per page type ──────────────────────────────── */
-const PageIllustration = ({ chapterId, svgType, color }) => {
-  // If chapterId is c5-2 (KPK dan FPB)
-  if (chapterId === 'c5-2') {
-    switch (svgType) {
-      case 'intro': // Kelipatan frog jumps
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <defs>
-              <marker id="arrow-c5-2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={color} />
-              </marker>
-            </defs>
-            <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Kelipatan 3 (Loncat +3)</text>
-            <g transform="translate(15, 30)">
-              {[3, 6, 9, 12, 15].map((val, idx) => (
-                <g key={idx} transform={`translate(${idx * 50}, 0)`}>
-                  <circle cx="20" cy="30" r="14" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
-                  <text x="20" y="34" fontSize="11" fontWeight="black" fill="#c2410c" textAnchor="middle">{val}</text>
-                  {idx < 4 && (
-                    <path d="M 32,20 Q 45,5 58,20" fill="none" stroke="#c2410c" strokeWidth="1.5" markerEnd="url(#arrow-c5-2)" />
-                  )}
+const PageIllustration = ({ chapterId, pertemuan, pageNum, color }) => {
+  const markerArrowId = `arrow-${chapterId}-${pertemuan}-${pageNum}`;
+  
+  // ==========================================
+  // BAB 1: BILANGAN CACAH S.D. 100.000 (c5-1)
+  // ==========================================
+  if (chapterId === 'c5-1') {
+    if (pertemuan === 'pertemuan-1') {
+      // Pertemuan 1: Membaca & Nilai Tempat
+      switch (pageNum) {
+        case 1: // Selamat Datang
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="20" width="220" height="70" rx="10" fill="#e8eaf6" stroke="black" strokeWidth="2" />
+              <rect x="30" y="20" width="220" height="15" rx="4" fill="#3f51b5" stroke="black" strokeWidth="2" />
+              <text x="140" y="31" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">DESA PADI</text>
+              <text x="140" y="62" fontSize="20" fontWeight="black" fill="#1a237e" textAnchor="middle">85.420 kg Padi 🌾</text>
+              <text x="140" y="82" fontSize="8" fontWeight="bold" fill="#475569" textAnchor="middle">Selamat Datang di Dunia Angka Besar!</text>
+            </svg>
+          );
+        case 2: // Pemisah Ribuan (Titik)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="15" width="200" height="80" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="35" fontSize="14" fontWeight="black" fill="#b45309" textAnchor="middle">Pola Titik Ribuan:</text>
+              <text x="140" y="65" fontSize="22" fontWeight="black" fill="#78350f" textAnchor="middle">
+                85<tspan fill="#e11d48" fontSize="26">.</tspan>420
+              </text>
+              <text x="140" y="85" fontSize="8" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Titik memisahkan kelas Ribuan dengan Ratusan</text>
+            </svg>
+          );
+        case 3: // Membaca Puluh Ribuan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="20" width="220" height="70" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="42" fontSize="11" fontWeight="bold" fill="#166534" textAnchor="middle">Membaca Bilangan:</text>
+              <text x="140" y="65" fontSize="15" fontWeight="black" fill="#14532d" textAnchor="middle">93.500</text>
+              <text x="140" y="82" fontSize="9" fontWeight="bold" fill="#15803d" textAnchor="middle">"Sembilan puluh tiga ribu lima ratus"</text>
+            </svg>
+          );
+        case 4: // Menulis Bilangan besar
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#faf5ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="35" fontSize="9" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Tulis "enam puluh dua ribu delapan ratus":</text>
+              <path d="M 50,50 L 230,50" stroke="#a855f7" strokeWidth="2" strokeDasharray="3" />
+              <text x="140" y="75" fontSize="22" fontWeight="black" fill="#581c87" textAnchor="middle">62.800</text>
+            </svg>
+          );
+        case 5: // Konsep Nilai Tempat
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="20" width="240" height="70" rx="8" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="12" fontWeight="black" fill="#1e3a8a" textAnchor="middle">Apartemen Nilai Tempat</text>
+              <text x="140" y="60" fontSize="10" fontWeight="bold" fill="#2563eb" textAnchor="middle">Satuan → Puluhan → Ratusan → Ribuan → Puluh Ribuan</text>
+              <text x="140" y="78" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Semakin ke kiri nilainya ×10 kali lipat!</text>
+            </svg>
+          );
+        case 6: // Satuan dan Puluhan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              {/* Ones cube and Tens rod */}
+              <g transform="translate(60, 25)">
+                <rect x="0" y="10" width="40" height="40" rx="4" fill="#fee2e2" stroke="black" strokeWidth="1.5" />
+                <text x="20" y="34" fontSize="16" textAnchor="middle">📦</text>
+                <text x="20" y="62" fontSize="9" fontWeight="black" fill="#991b1b" textAnchor="middle">Satuan (5)</text>
+              </g>
+              <g transform="translate(140, 25)">
+                <rect x="0" y="10" width="40" height="40" rx="4" fill="#fee2e2" stroke="black" strokeWidth="1.5" />
+                <text x="20" y="34" fontSize="16" textAnchor="middle">📦📦</text>
+                <text x="20" y="62" fontSize="9" fontWeight="black" fill="#991b1b" textAnchor="middle">Puluhan (40)</text>
+              </g>
+            </svg>
+          );
+        case 7: // Ratusan dan Ribuan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <g transform="translate(60, 25)">
+                <rect x="0" y="10" width="50" height="42" rx="4" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+                <text x="25" y="36" fontSize="18" textAnchor="middle">🏦</text>
+                <text x="25" y="64" fontSize="9" fontWeight="black" fill="#0369a1" textAnchor="middle">Ratusan (200)</text>
+              </g>
+              <g transform="translate(150, 25)">
+                <rect x="0" y="10" width="50" height="42" rx="4" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+                <text x="25" y="36" fontSize="18" textAnchor="middle">🏰</text>
+                <text x="25" y="64" fontSize="9" fontWeight="black" fill="#0369a1" textAnchor="middle">Ribuan (7.000)</text>
+              </g>
+            </svg>
+          );
+        case 8: // Kamar Puluh Ribuan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="15" width="200" height="80" rx="8" fill="#eef2ff" stroke="black" strokeWidth="1.5" />
+              <rect x="40" y="15" width="200" height="15" rx="4" fill="#3f51b5" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="26" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">KAMAR RAJA</text>
+              <text x="140" y="52" fontSize="18" fontWeight="black" fill="#1e1b4b" textAnchor="middle">Puluh Ribuan 👑</text>
+              <text x="140" y="78" fontSize="10" fontWeight="bold" fill="#312e81" textAnchor="middle">Nilai digit × 10.000 (8 → 80.000)</text>
+            </svg>
+          );
+        case 9: // Mari Berlatih Nilai Tempat
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="15" y="10" width="250" height="90" rx="8" fill="#fdf8f5" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="30" fontSize="11" fontWeight="black" fill="#7c2d12" textAnchor="middle">Uraian 67.245:</text>
+              <text x="140" y="55" fontSize="12" fontWeight="bold" fill="#431407" textAnchor="middle">60.000 + 7.000 + 200 + 40 + 5</text>
+              <line x1="30" y1="65" x2="250" y2="65" stroke="black" strokeWidth="1" />
+              <text x="140" y="85" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Jumlah Pas = 67.245 ✅</text>
+            </svg>
+          );
+        case 10: // Rangkuman & Kuis Mini
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="10" width="240" height="90" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="32" fontSize="12" fontWeight="black" fill="#991b1b" textAnchor="middle">🎯 KUIS MINI 🎯</text>
+              <text x="140" y="55" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">Tulis "lima puluh empat ribu seratus delapan":</text>
+              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">54.108 🏆</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    if (pertemuan === 'pertemuan-2') {
+      // Pertemuan 2: Membandingkan & Mengurutkan
+      switch (pageNum) {
+        case 1: // Membandingkan Bilangan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="20" width="220" height="70" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="42" fontSize="11" fontWeight="bold" fill="#166534" textAnchor="middle">Membandingkan Hasil Panen:</text>
+              <text x="80" y="70" fontSize="13" fontWeight="black" fill="#15803d" textAnchor="middle">45.000 kg 🌾</text>
+              <text x="140" y="70" fontSize="16" fontWeight="black" fill="#166534" textAnchor="middle">&gt;</text>
+              <text x="200" y="70" fontSize="13" fontWeight="black" fill="#991b1b" textAnchor="middle">43.000 kg 🌾</text>
+            </svg>
+          );
+        case 2: // Simbol Perbandingan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="15" y="15" width="250" height="80" rx="8" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+              <text x="65" y="40" fontSize="10" fontWeight="bold" fill="#1e40af"> Lebih Besar</text>
+              <text x="65" y="68" fontSize="20" fontWeight="black" fill="#1d4ed8" textAnchor="middle">&gt;</text>
+              <text x="140" y="40" fontSize="10" fontWeight="bold" fill="#991b1b"> Lebih Kecil</text>
+              <text x="140" y="68" fontSize="20" fontWeight="black" fill="#b91c1c" textAnchor="middle">&lt;</text>
+              <text x="215" y="40" fontSize="10" fontWeight="bold" fill="#166534"> Sama Dengan</text>
+              <text x="215" y="68" fontSize="20" fontWeight="black" fill="#15803d" textAnchor="middle">=</text>
+            </svg>
+          );
+        case 3: // Mulai dari Digit Kiri
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#c2410c" textAnchor="middle">Bandingkan 85.000 dengan 79.000:</text>
+              <text x="75" y="65" fontSize="18" fontWeight="black" fill="#475569"><tspan fill="#ea580c">8</tspan>5.000</text>
+              <text x="140" y="65" fontSize="18" fontWeight="black" fill="#ea580c" textAnchor="middle">&gt;</text>
+              <text x="205" y="65" fontSize="18" fontWeight="black" fill="#475569"><tspan fill="#94a3b8">7</tspan>9.000</text>
+              <text x="140" y="88" fontSize="8" fontWeight="bold" fill="#7c2d12" textAnchor="middle">Lihat digit puluh ribuan: 8 &gt; 7. Otomatis menang!</text>
+            </svg>
+          );
+        case 4: // Jika Digit Pertama Sama
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#be185d" textAnchor="middle">Bandingkan 54.350 dengan 54.380:</text>
+              <text x="140" y="55" fontSize="11" fontWeight="bold" fill="#475569" textAnchor="middle">Puluh Ribu (5=5), Ribu (4=4), Ratus (3=3)</text>
+              <text x="140" y="78" fontSize="13" fontWeight="black" fill="#be185d" textAnchor="middle">Puluhan: 5 <tspan fill="#db2777">&lt;</tspan> 8  →  54.350 &lt; 54.380</text>
+            </svg>
+          );
+        case 5: // Mengurutkan dari Terkecil
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Mengurutkan Naik 📈</text>
+              <g transform="translate(40, 30)">
+                <rect x="0" y="40" width="50" height="20" rx="4" fill="#a5f3fc" stroke="black" strokeWidth="1.5" />
+                <text x="25" y="53" fontSize="9" fontWeight="black">12.000</text>
+                
+                <rect x="65" y="20" width="50" height="40" rx="4" fill="#67e8f9" stroke="black" strokeWidth="1.5" />
+                <text x="90" y="43" fontSize="9" fontWeight="black">24.000</text>
+                
+                <rect x="130" y="0" width="50" height="60" rx="4" fill="#22d3ee" stroke="black" strokeWidth="1.5" />
+                <text x="155" y="33" fontSize="9" fontWeight="black">35.000</text>
+              </g>
+            </svg>
+          );
+        case 6: // Mengurutkan dari Terbesar
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Mengurutkan Turun 📉</text>
+              <g transform="translate(40, 30)">
+                <rect x="0" y="0" width="50" height="60" rx="4" fill="#fbcfe8" stroke="black" strokeWidth="1.5" />
+                <text x="25" y="33" fontSize="9" fontWeight="black">90.000</text>
+                
+                <rect x="65" y="20" width="50" height="40" rx="4" fill="#f9a8d4" stroke="black" strokeWidth="1.5" />
+                <text x="90" y="43" fontSize="9" fontWeight="black">80.000</text>
+                
+                <rect x="130" y="40" width="50" height="20" rx="4" fill="#f472b6" stroke="black" strokeWidth="1.5" />
+                <text x="155" y="53" fontSize="9" fontWeight="black">70.000</text>
+              </g>
+            </svg>
+          );
+        case 7: // Garis Bilangan Besar
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <line x1="20" y1="55" x2="260" y2="55" stroke="black" strokeWidth="2" strokeLinecap="round" />
+              <polygon points="255,50 265,55 255,60" fill="black" />
+              {[30, 85, 140, 195, 250].map((cx, idx) => (
+                <g key={idx}>
+                  <line x1={cx} y1="50" x2={cx} y2="60" stroke="black" strokeWidth="1.5" />
+                  <circle cx={cx} cy="55" r="3.5" fill={idx === 2 ? '#3b82f6' : 'white'} stroke="black" />
+                  <text x={cx} y="75" fontSize="8" fontWeight="black" fill="#475569" textAnchor="middle">
+                    {idx * 5 + 25}.000
+                  </text>
                 </g>
               ))}
-            </g>
-          </svg>
-        );
-      case 'variable': // Factors of 12
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="50" y="15" width="180" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-            <text x="140" y="34" fontSize="12" fontWeight="black" fill="#1e293b" textAnchor="middle">Faktor dari 12:</text>
-            <line x1="80" y1="42" x2="200" y2="42" stroke="black" strokeWidth="1" />
-            <text x="100" y="60" fontSize="11" fontWeight="bold" fill="#475569">1 × 12 = 12</text>
-            <text x="100" y="75" fontSize="11" fontWeight="bold" fill="#475569">2 × 6 = 12</text>
-            <text x="100" y="90" fontSize="11" fontWeight="bold" fill="#475569">3 × 4 = 12</text>
-          </svg>
-        );
-      case 'equation': // Prime numbers cloud
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="20" y="10" width="240" height="90" rx="12" fill="#eff6ff" stroke="#bfdbfe" strokeWidth="2" />
-            <text x="140" y="30" fontSize="11" fontWeight="black" fill="#1e3a8a" textAnchor="middle">Bilangan Prima (Hanya 2 Faktor):</text>
-            <g transform="translate(30, 45)">
-              {[2, 3, 5, 7, 11, 13].map((val, idx) => (
-                <g key={idx} transform={`translate(${idx * 37}, 0)`}>
-                  <rect x="0" y="0" width="30" height="30" rx="8" fill="white" stroke="black" strokeWidth="1.5" />
-                  <text x="15" y="20" fontSize="12" fontWeight="black" fill="#2563eb" textAnchor="middle">{val}</text>
-                </g>
-              ))}
-            </g>
-            <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#60a5fa" textAnchor="middle">Hanya bisa dibagi 1 dan angka itu sendiri</text>
-          </svg>
-        );
-      case 'addition': // Factor Tree for 12
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            {/* Tree nodes */}
-            <circle cx="140" cy="22" r="14" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
-            <text x="140" y="26" fontSize="12" fontWeight="black" textAnchor="middle">12</text>
-            
-            <line x1="130" y1="34" x2="105" y2="52" stroke="black" strokeWidth="1.5" />
-            <circle cx="95" cy="62" r="14" fill="#dcfce7" stroke="black" strokeWidth="1.5" />
-            <text x="95" y="66" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
-            
-            <line x1="150" y1="34" x2="175" y2="52" stroke="black" strokeWidth="1.5" />
-            <circle cx="185" cy="62" r="14" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
-            <text x="185" y="66" fontSize="12" fontWeight="black" textAnchor="middle">6</text>
-            
-            <line x1="175" y1="74" x2="155" y2="90" stroke="black" strokeWidth="1.5" />
-            <circle cx="145" cy="98" r="10" fill="#dcfce7" stroke="black" strokeWidth="1.2" />
-            <text x="145" y="101" fontSize="9" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
-            
-            <line x1="195" y1="74" x2="215" y2="90" stroke="black" strokeWidth="1.5" />
-            <circle cx="225" cy="98" r="10" fill="#dcfce7" stroke="black" strokeWidth="1.2" />
-            <text x="225" y="101" fontSize="9" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
-          </svg>
-        );
-      case 'subtraction': // Prime factorization formula
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="30" y="20" width="220" height="70" rx="10" fill="#fcf6ff" stroke="#f3e8ff" strokeWidth="2" />
-            <text x="140" y="42" fontSize="12" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Faktorisasi Prima dari 12:</text>
-            <text x="140" y="70" fontSize="22" fontWeight="black" fill={color} textAnchor="middle">2² × 3</text>
-          </svg>
-        );
-      case 'multiplication': // KPK Listing comparison
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <text x="30" y="30" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 4:</text>
-            <text x="100" y="30" fontSize="10" fontWeight="black" fill="#4b5563">4, 8, <tspan fill="#ea580c" fontWeight="black">12</tspan>, 16, 20...</text>
-            <text x="30" y="55" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 6:</text>
-            <text x="100" y="55" fontSize="10" fontWeight="black" fill="#4b5563">6, <tspan fill="#ea580c" fontWeight="black">12</tspan>, 18, 24, 30...</text>
-            <rect x="20" y="72" width="240" height="26" rx="6" fill="#fff7ed" stroke="#fdba74" strokeWidth="1.5" />
-            <text x="140" y="88" fontSize="10" fontWeight="black" fill="#c2410c" textAnchor="middle">KPK (Terkecil & Sama) = 12 ⏰</text>
-          </svg>
-        );
-      case 'division': // Sengkedan division table
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="60" y="10" width="160" height="90" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-            {/* Vertical divider */}
-            <line x1="110" y1="10" x2="110" y2="100" stroke="black" strokeWidth="1.5" />
-            <line x1="165" y1="10" x2="165" y2="100" stroke="black" strokeWidth="1.5" />
-            {/* Horizontal rows */}
-            <line x1="60" y1="32" x2="220" y2="32" stroke="black" strokeWidth="1.5" />
-            <line x1="60" y1="55" x2="220" y2="55" stroke="black" strokeWidth="1" strokeDasharray="2" />
-            <line x1="60" y1="78" x2="220" y2="78" stroke="black" strokeWidth="1" strokeDasharray="2" />
-            {/* Titles */}
-            <text x="85" y="24" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">Bagi</text>
-            <text x="137.5" y="24" fontSize="10" fontWeight="black" textAnchor="middle">12</text>
-            <text x="192.5" y="24" fontSize="10" fontWeight="black" textAnchor="middle">18</text>
-            {/* Row 1 */}
-            <text x="85" y="47" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
-            <text x="137.5" y="47" fontSize="10" fontWeight="bold" textAnchor="middle">6</text>
-            <text x="192.5" y="47" fontSize="10" fontWeight="bold" textAnchor="middle">9</text>
-            {/* Row 2 */}
-            <text x="85" y="70" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
-            <text x="137.5" y="70" fontSize="10" fontWeight="bold" textAnchor="middle">2</text>
-            <text x="192.5" y="70" fontSize="10" fontWeight="bold" textAnchor="middle">3</text>
-            {/* Row 3 */}
-            <text x="85" y="93" fontSize="10" fontWeight="black" fill="#64748b" textAnchor="middle">Hasil</text>
-            <text x="137.5" y="93" fontSize="10" fontWeight="black" fill="#64748b" textAnchor="middle">1</text>
-            <text x="192.5" y="93" fontSize="10" fontWeight="black" fill="#64748b" textAnchor="middle">1</text>
-          </svg>
-        );
-      case 'two_step': // FPB listing
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <text x="30" y="30" fontSize="10" fontWeight="bold" fill="#374151">Faktor 12:</text>
-            <text x="100" y="30" fontSize="10" fontWeight="black" fill="#4b5563">1, 2, 3, 4, <tspan fill="#16a34a" fontWeight="black">6</tspan>, 12</text>
-            <text x="30" y="55" fontSize="10" fontWeight="bold" fill="#374151">Faktor 18:</text>
-            <text x="100" y="55" fontSize="10" fontWeight="black" fill="#4b5563">1, 2, 3, <tspan fill="#16a34a" fontWeight="black">6</tspan>, 9, 18</text>
-            <rect x="20" y="72" width="240" height="26" rx="6" fill="#f0fdf4" stroke="#86efac" strokeWidth="1.5" />
-            <text x="140" y="88" fontSize="10" fontWeight="black" fill="#166534" textAnchor="middle">FPB (Terbesar & Sama) = 6 ⚖️</text>
-          </svg>
-        );
-      case 'word_problem': // Division of items in bags
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            {/* Basket 1 */}
-            <rect x="40" y="25" width="80" height="55" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
-            <rect x="40" y="25" width="80" height="12" rx="4" fill="#fde047" stroke="black" strokeWidth="1.5" />
-            <text x="80" y="52" fontSize="16" textAnchor="middle">🍎🍎</text>
-            <text x="80" y="70" fontSize="9" fontWeight="black" fill="#713f12" textAnchor="middle">Keranjang 1</text>
-            
-            {/* Basket 2 */}
-            <rect x="160" y="25" width="80" height="55" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
-            <rect x="160" y="25" width="80" height="12" rx="4" fill="#fde047" stroke="black" strokeWidth="1.5" />
-            <text x="200" y="52" fontSize="16" textAnchor="middle">🍎🍎</text>
-            <text x="200" y="70" fontSize="9" fontWeight="black" fill="#713f12" textAnchor="middle">Keranjang 2</text>
-            <text x="140" y="98" fontSize="10" fontWeight="black" fill="#166534" textAnchor="middle">Jumlah apel dibagi rata!</text>
-          </svg>
-        );
-      case 'summary': // FPB vs KPK summary table
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="15" y="10" width="250" height="90" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-            <line x1="140" y1="10" x2="140" y2="100" stroke="black" strokeWidth="1.5" />
-            <line x1="15" y1="35" x2="265" y2="35" stroke="black" strokeWidth="1.5" />
-            {/* Column Titles */}
-            <text x="77.5" y="26" fontSize="11" fontWeight="black" fill="#c2410c" textAnchor="middle">KPK ⏰</text>
-            <text x="202.5" y="26" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">FPB ⚖️</text>
-            {/* KPK rows */}
-            <text x="77.5" y="52" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Pangkat Terbesar</text>
-            <text x="77.5" y="68" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Semua Faktor</text>
-            <text x="77.5" y="85" fontSize="9" fontWeight="black" fill="#1e293b" textAnchor="middle">Soal Waktu/Jadwal</text>
-            {/* FPB rows */}
-            <text x="202.5" y="52" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Pangkat Terkecil</text>
-            <text x="202.5" y="68" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Faktor Kembar Saja</text>
-            <text x="202.5" y="85" fontSize="9" fontWeight="black" fill="#1e293b" textAnchor="middle">Soal Membagi Rata</text>
-          </svg>
-        );
-      default:
-        return null;
+              <text x="140" y="94" fontSize="8" fontWeight="bold" fill="#3b82f6" textAnchor="middle">Titik biru berada di posisi 35.000</text>
+            </svg>
+          );
+        case 8: // Pola Bilangan (Deret)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <defs>
+                <marker id={`arrow-${markerArrowId}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3b82f6" />
+                </marker>
+              </defs>
+              <g transform="translate(15, 30)">
+                {[10, 15, 20, 25].map((val, idx) => (
+                  <g key={idx} transform={`translate(${idx * 65}, 0)`}>
+                    <circle cx="20" cy="30" r="14" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+                    <text x="20" y="34" fontSize="9" fontWeight="black" fill="#1e3a8a" textAnchor="middle">{val}.000</text>
+                    {idx < 3 && (
+                      <g>
+                        <path d="M 36,20 Q 52,5 68,20" fill="none" stroke="#2563eb" strokeWidth="1.5" markerEnd={`url(#arrow-${markerArrowId})`} />
+                        <text x="52" y="5" fontSize="7" fontWeight="black" fill="#2563eb" textAnchor="middle">+5.000</text>
+                      </g>
+                    )}
+                  </g>
+                ))}
+              </g>
+            </svg>
+          );
+        case 9: // Contoh Soal Mengurutkan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fafaf9" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="35" fontSize="9" fontWeight="bold" fill="#44403c" textAnchor="middle">Urutkan dari terkecil: 45.000, 54.000, 42.500</text>
+              <line x1="45" y1="46" x2="235" y2="46" stroke="black" strokeWidth="1" strokeDasharray="3" />
+              <text x="140" y="70" fontSize="12" fontWeight="black" fill="#16a34a" textAnchor="middle">42.500 &lt; 45.000 &lt; 54.000 ✅</text>
+            </svg>
+          );
+        case 10: // Rangkuman Pertemuan 2
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="10" width="240" height="90" rx="10" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="12" fontWeight="black" fill="#ca8a04" textAnchor="middle">🎯 TANTANGAN MINI 🎯</text>
+              <text x="140" y="55" fontSize="8" fontWeight="bold" fill="#374151" textAnchor="middle">Lengkapi deret: 95.000, 90.000, 85.000, ..., 75.000</text>
+              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">80.000 🏆</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    if (pertemuan === 'pertemuan-3') {
+      // Pertemuan 3: Hitung Campuran & Uang
+      switch (pageNum) {
+        case 1: // Penjumlahan Bersusun
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="80" y="15" width="120" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <text x="155" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">45.200</text>
+              <text x="155" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">38.400</text>
+              <text x="175" y="58" fontSize="14" fontWeight="black">+</text>
+              <line x1="95" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
+              <text x="155" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">83.600</text>
+            </svg>
+          );
+        case 2: // Pengurangan Bersusun
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="80" y="15" width="120" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <text x="155" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">75.000</text>
+              <text x="155" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">28.500</text>
+              <text x="175" y="58" fontSize="14" fontWeight="black">-</text>
+              <line x1="95" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
+              <text x="155" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#991b1b" textAnchor="end">46.500</text>
+            </svg>
+          );
+        case 3: // Perkalian Bersusun
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="15" width="200" height="80" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="12" fontWeight="bold" fill="#c2410c" textAnchor="middle">Trik Kali Cepat:</text>
+              <text x="140" y="60" fontSize="13" fontWeight="black" fill="#7c2d12" textAnchor="middle">15 × 6 = 90</text>
+              <text x="140" y="82" fontSize="11" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Tempel 3 nol di belakang → 90.000 🪙</text>
+            </svg>
+          );
+        case 4: // Pembagian Bersusun (Porogapit)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="65" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">8</text>
+              <path d="M 85,38 L 95,38 L 95,70" fill="none" stroke="black" strokeWidth="2" />
+              <line x1="95" y1="38" x2="175" y2="38" stroke="black" strokeWidth="2" />
+              <text x="105" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">72.000</text>
+              <text x="105" y="30" fontSize="16" fontWeight="black" fill="#166534" fontFamily="monospace">9.000</text>
+            </svg>
+          );
+        case 5: // Hitung Campuran (KABATAKU)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fdf4ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="10" fontWeight="bold" fill="#701a75" textAnchor="middle">Urutan KABATAKU: Kurung () → Kali/Bagi → Tambah/Kurang</text>
+              <text x="140" y="58" fontSize="12" fontWeight="black" fill="#4a044e" textAnchor="middle">50.000 - 3 × 12.000</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">50.000 - 36.000 = 14.000 🔄</text>
+            </svg>
+          );
+        case 6: // Uang Rupiah
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <g transform="translate(30, 20)">
+                <rect x="0" y="0" width="100" height="45" rx="4" fill="#e0e7ff" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="100" height="10" rx="2" fill="#818cf8" stroke="black" strokeWidth="1.5" />
+                <text x="50" y="30" fontSize="13" fontWeight="black" fill="#1e1b4b" textAnchor="middle">Rp50.000</text>
+              </g>
+              <g transform="translate(150, 20)">
+                <rect x="0" y="0" width="100" height="45" rx="4" fill="#fee2e2" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="100" height="10" rx="2" fill="#f87171" stroke="black" strokeWidth="1.5" />
+                <text x="50" y="30" fontSize="13" fontWeight="black" fill="#7f1d1d" textAnchor="middle">Rp100.000</text>
+              </g>
+              <text x="140" y="90" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">Lembaran Uang Rupiah Baru</text>
+            </svg>
+          );
+        case 7: // Menghitung Kembalian
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <text x="50" y="40" fontSize="11" fontWeight="bold" fill="#334155">Bayar:</text>
+              <text x="160" y="40" fontSize="11" fontWeight="black" fill="#0f172a">Rp100.000</text>
+              <text x="50" y="60" fontSize="11" fontWeight="bold" fill="#334155">Belanja:</text>
+              <text x="160" y="60" fontSize="11" fontWeight="black" fill="#991b1b">Rp75.000</text>
+              <line x1="45" y1="68" x2="235" y2="68" stroke="black" strokeWidth="1.5" />
+              <text x="50" y="85" fontSize="11" fontWeight="black" fill="#166534">Kembalian = Rp25.000 🛍️</text>
+            </svg>
+          );
+        case 8: // Soal Cerita Pertanian
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="40" y="40" fontSize="10" fontWeight="bold" fill="#166534">Total Panen:</text>
+              <text x="150" y="40" fontSize="10" fontWeight="black" fill="#14532d">20 karung × 50 kg = 1.000 kg</text>
+              <text x="40" y="60" fontSize="10" fontWeight="bold" fill="#166534">Bagi Warga:</text>
+              <text x="150" y="60" fontSize="10" fontWeight="black" fill="#991b1b">-300 kg</text>
+              <line x1="35" y1="68" x2="245" y2="68" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="85" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">Sisa Beras Pak Tani = 700 kg 🌾</text>
+            </svg>
+          );
+        case 9: // Cara Mengerjakan Soal Kompleks
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="35" fontSize="10" fontWeight="bold" fill="#713f12" textAnchor="middle">Belanja: (2 × Rp20.000) + Rp35.000 = Rp75.000</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#713f12" textAnchor="middle">Bayar: Rp100.000</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Kembalian = Rp25.000 ✅</text>
+            </svg>
+          );
+        case 10: // Rangkuman Bab 1
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">🎯 TANTANGAN AKHIR 🎯</text>
+              <text x="140" y="60" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">Belanja 5 kantong benih @Rp15.000, Bayar Rp80.000:</text>
+              <text x="140" y="85" fontSize="15" fontWeight="black" fill="#22c55e" textAnchor="middle">Kembalian = Rp5.000 🏆</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
     }
   }
 
-  // If chapterId is c5-3 (Operasi Hitung Pecahan)
-  if (chapterId === 'c5-3') {
-    switch (svgType) {
-      case 'intro': // Circle split 8, 3 shaded
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <circle cx="140" cy="55" r="40" fill="none" stroke="black" strokeWidth="2" />
-            {/* Shaded slices */}
-            <path d="M 140,55 L 140,15 A 40,40 0 0,1 180,55 Z" fill="#fae8ff" stroke="black" strokeWidth="1.5" />
-            <path d="M 140,55 L 180,55 A 40,40 0 0,1 140,95 Z" fill="#fae8ff" stroke="black" strokeWidth="1.5" />
-            <path d="M 140,55 L 140,95 A 40,40 0 0,1 100,55 Z" fill="#fae8ff" stroke="black" strokeWidth="1.5" />
-            
-            {/* Other lines to split circle into 8 */}
-            <line x1="100" y1="55" x2="180" y2="55" stroke="black" strokeWidth="1.5" />
-            <line x1="140" y1="15" x2="140" y2="95" stroke="black" strokeWidth="1.5" />
-            <line x1="111.7" y1="26.7" x2="168.3" y2="83.3" stroke="black" strokeWidth="1.5" />
-            <line x1="111.7" y1="83.3" x2="168.3" y2="26.7" stroke="black" strokeWidth="1.5" />
-            
-            <text x="60" y="60" fontSize="16" fontWeight="black" fill={color} textAnchor="middle">3/8</text>
-            <text x="220" y="52" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">3 Bagian Dimakan</text>
-            <text x="220" y="66" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">dari 8 Potongan Utuh</text>
-          </svg>
-        );
-      case 'variable': // Same denominator addition
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            {/* 2/7 block */}
-            <g transform="translate(20, 20)">
-              <rect x="0" y="0" width="70" height="20" rx="4" fill="white" stroke="black" strokeWidth="1.5" />
-              <rect x="0" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
-              <rect x="20" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
-              <text x="35" y="35" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">2/7</text>
-            </g>
-            <text x="105" y="35" fontSize="16" fontWeight="black">+</text>
-            {/* 3/7 block */}
-            <g transform="translate(120, 20)">
-              <rect x="0" y="0" width="70" height="20" rx="4" fill="white" stroke="black" strokeWidth="1.5" />
-              <rect x="0" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
-              <rect x="20" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
-              <rect x="40" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
-              <text x="35" y="35" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">3/7</text>
-            </g>
-            <text x="205" y="35" fontSize="16" fontWeight="black">=</text>
-            {/* 5/7 block */}
-            <g transform="translate(220, 20)">
-              <rect x="0" y="0" width="50" height="20" rx="4" fill="white" stroke="black" strokeWidth="1.5" />
-              <rect x="0" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
-              <rect x="10" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
-              <rect x="20" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
-              <rect x="30" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
-              <rect x="40" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
-              <text x="25" y="35" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">5/7</text>
-            </g>
-            <text x="140" y="85" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">2/7 + 3/7 = (2+3)/7 = 5/7 ✅</text>
-          </svg>
-        );
-      case 'equation': // Mixed fraction conversion
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="40" y="15" width="200" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-            <text x="140" y="42" fontSize="14" fontWeight="black" fill="#1e293b" textAnchor="middle">Pecahan Campuran:</text>
-            <text x="140" y="75" fontSize="22" fontWeight="black" fill={color} textAnchor="middle">5/2 = 2 ½</text>
-          </svg>
-        );
-      case 'addition': // Different denominators addition
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <text x="140" y="24" fontSize="13" fontWeight="black" textAnchor="middle">1/2 + 1/3</text>
-            <text x="140" y="52" fontSize="11" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Samakan Penyebut (KPK dari 2 & 3 adalah 6):</text>
-            <text x="140" y="76" fontSize="13" fontWeight="black" fill="#9333ea" textAnchor="middle">3/6 + 2/6 = 5/6</text>
-            <text x="140" y="98" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 5/6 ✅</text>
-          </svg>
-        );
-      case 'subtraction': // Fraction subtraction
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <text x="140" y="24" fontSize="13" fontWeight="black" textAnchor="middle">3/4 – 1/2</text>
-            <text x="140" y="52" fontSize="11" fontWeight="bold" fill="#0369a1" textAnchor="middle">Samakan Penyebut (KPK 4 & 2 adalah 4):</text>
-            <text x="140" y="76" fontSize="13" fontWeight="black" fill="#0284c7" textAnchor="middle">3/4 – 2/4 = 1/4</text>
-            <text x="140" y="98" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 1/4 ✅</text>
-          </svg>
-        );
-      case 'multiplication': // Fraction multiplication
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="30" y="15" width="220" height="80" rx="8" fill="#f0fdfa" stroke="#99f6e4" strokeWidth="2" />
-            <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#0d9488" textAnchor="middle">Atas × Atas, Bawah × Bawah:</text>
-            <text x="140" y="65" fontSize="18" fontWeight="black" fill={color} textAnchor="middle">2/3 × 4/5 = 8/15</text>
-            <text x="140" y="85" fontSize="9" fontWeight="bold" fill="#0d9488" textAnchor="middle">Tidak perlu menyamakan penyebut!</text>
-          </svg>
-        );
-      case 'division': // Fraction division flip rule
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <text x="140" y="26" fontSize="14" fontWeight="black" textAnchor="middle">2/3 ÷ 3/5</text>
-            <text x="140" y="52" fontSize="11" fontWeight="bold" fill="#be185d" textAnchor="middle">Ubah Tanda Bagi & Balik Pecahan Kedua:</text>
-            <text x="140" y="80" fontSize="18" fontWeight="black" fill="#db2777" textAnchor="middle">2/3 × 5/3 = 10/9</text>
-            <text x="140" y="98" fontSize="9" fontWeight="black" fill="#be185d" textAnchor="middle">Hasil = 1 1/9</text>
-          </svg>
-        );
-      case 'two_step': // Division word problem visual
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            {/* Juice bottle to 4 glasses */}
-            <rect x="50" y="20" width="30" height="60" rx="5" fill="#fef08a" stroke="black" strokeWidth="1.5" />
-            <rect x="58" y="10" width="14" height="10" rx="2" fill="#fef08a" stroke="black" strokeWidth="1.5" />
-            <text x="65" y="55" fontSize="11" fontWeight="black" fill="#a16207" textAnchor="middle">1/2 L</text>
-            
-            <text x="110" y="55" fontSize="22" fontWeight="black">÷ 4 =</text>
-            
-            {/* Glasses */}
-            {[160, 185, 210, 235].map((cx, idx) => (
-              <g key={idx} transform={`translate(${cx}, 35)`}>
-                <polygon points="0,0 20,0 16,30 4,30" fill="#fef9c3" stroke="black" strokeWidth="1" />
-                <text x="10" y="42" fontSize="8" fontWeight="bold" fill="#a16207" textAnchor="middle">1/8 L</text>
+  // ==========================================
+  // BAB 2: KPK DAN FPB (c5-2)
+  // ==========================================
+  if (chapterId === 'c5-2') {
+    if (pertemuan === 'pertemuan-1') {
+      // Pertemuan 1: Kelipatan & Faktor Bilangan
+      switch (pageNum) {
+        case 1: // Kelipatan Bilangan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <defs>
+                <marker id={`arrow-${markerArrowId}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c" />
+                </marker>
+              </defs>
+              <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Kelipatan 5 (Loncat +5)</text>
+              <g transform="translate(15, 30)">
+                {[5, 10, 15, 20, 25].map((val, idx) => (
+                  <g key={idx} transform={`translate(${idx * 50}, 0)`}>
+                    <circle cx="20" cy="30" r="14" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
+                    <text x="20" y="34" fontSize="11" fontWeight="black" fill="#c2410c" textAnchor="middle">{val}</text>
+                    {idx < 4 && (
+                      <path d="M 32,20 Q 45,5 58,20" fill="none" stroke="#c2410c" strokeWidth="1.5" markerEnd={`url(#arrow-${markerArrowId})`} />
+                    )}
+                  </g>
+                ))}
               </g>
-            ))}
-          </svg>
-        );
-      case 'word_problem': // Fractions calculation
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="30" y="20" width="220" height="70" rx="10" fill="#fffbeb" stroke="#fde047" strokeWidth="2" />
-            <text x="140" y="45" fontSize="11" fontWeight="bold" fill="#a16207" textAnchor="middle">Beras Raka: 1 ½ kg. Memasak: ¼ kg.</text>
-            <text x="140" y="70" fontSize="14" fontWeight="black" fill={color} textAnchor="middle">Sisa = 1 ½ – ¼ = 1 ²/4 – ¼ = 1 ¼ kg ✅</text>
-          </svg>
-        );
-      case 'summary': // Fractions cheat sheet
-        return (
-          <svg viewBox="0 0 280 110" className="w-full h-auto">
-            <rect x="15" y="10" width="250" height="90" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-            <line x1="140" y1="10" x2="140" y2="100" stroke="black" strokeWidth="1.5" />
-            <line x1="15" y1="55" x2="265" y2="55" stroke="black" strokeWidth="1.5" />
-            {/* Column Titles */}
-            <text x="77.5" y="28" fontSize="10" fontWeight="black" fill="#0d9488" textAnchor="middle">➕ / ➖ Samakan Penyebut</text>
-            <text x="77.5" y="45" fontSize="8" fontWeight="bold" fill="#64748b" textAnchor="middle">KPK dari Bawah</text>
-            
-            <text x="202.5" y="28" fontSize="10" fontWeight="black" fill="#b91c1c" textAnchor="middle">✖️ Kali Lurus Saja</text>
-            <text x="202.5" y="45" fontSize="8" fontWeight="bold" fill="#64748b" textAnchor="middle">Atas × Atas, Bawah × Bawah</text>
-            
-            <text x="77.5" y="73" fontSize="10" fontWeight="black" fill="#4f46e5" textAnchor="middle">➗ Balik & Kalikan</text>
-            <text x="77.5" y="90" fontSize="8" fontWeight="bold" fill="#64748b" textAnchor="middle">a/b ÷ c/d = a/b × d/c</text>
-            
-            <text x="202.5" y="73" fontSize="10" fontWeight="black" fill="#1e293b" textAnchor="middle">🍰 Hasil Sederhana</text>
-            <text x="202.5" y="90" fontSize="8" fontWeight="bold" fill="#64748b" textAnchor="middle">Bagi Pembilang & Penyebut</text>
-          </svg>
-        );
-      default:
-        return null;
+            </svg>
+          );
+        case 2: // Kelipatan Persekutuan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="30" y="30" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 3:</text>
+              <text x="100" y="30" fontSize="10" fontWeight="black" fill="#4b5563">3, 6, 9, <tspan fill="#ea580c" fontWeight="black">12</tspan>, 15, 18, 21, <tspan fill="#ea580c" fontWeight="black">24</tspan>...</text>
+              <text x="30" y="55" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 4:</text>
+              <text x="100" y="55" fontSize="10" fontWeight="black" fill="#4b5563">4, 8, <tspan fill="#ea580c" fontWeight="black">12</tspan>, 16, 20, <tspan fill="#ea580c" fontWeight="black">24</tspan>, 28...</text>
+              <rect x="20" y="72" width="240" height="26" rx="6" fill="#fff7ed" stroke="#fdba74" strokeWidth="1.5" />
+              <text x="140" y="88" fontSize="10" fontWeight="black" fill="#c2410c" textAnchor="middle">Kelipatan Persekutuan = 12, 24, 36... 🤝</text>
+            </svg>
+          );
+        case 3: // Faktor Bilangan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="50" y="15" width="180" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="12" fontWeight="black" fill="#1e293b" textAnchor="middle">Faktor dari 12:</text>
+              <line x1="80" y1="42" x2="200" y2="42" stroke="black" strokeWidth="1" />
+              <text x="100" y="60" fontSize="11" fontWeight="bold" fill="#475569">1 × 12 = 12</text>
+              <text x="100" y="75" fontSize="11" fontWeight="bold" fill="#475569">2 × 6 = 12</text>
+              <text x="100" y="90" fontSize="11" fontWeight="bold" fill="#475569">3 × 4 = 12</text>
+            </svg>
+          );
+        case 4: // Faktor Persekutuan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="30" y="30" fontSize="10" fontWeight="bold" fill="#374151">Faktor 12:</text>
+              <text x="100" y="30" fontSize="10" fontWeight="black" fill="#4b5563"><tspan fill="#16a34a">1</tspan>, <tspan fill="#16a34a">2</tspan>, <tspan fill="#16a34a">3</tspan>, 4, <tspan fill="#16a34a">6</tspan>, 12</text>
+              <text x="30" y="55" fontSize="10" fontWeight="bold" fill="#374151">Faktor 18:</text>
+              <text x="100" y="55" fontSize="10" fontWeight="black" fill="#4b5563"><tspan fill="#16a34a">1</tspan>, <tspan fill="#16a34a">2</tspan>, <tspan fill="#16a34a">3</tspan>, <tspan fill="#16a34a">6</tspan>, 9, 18</text>
+              <rect x="20" y="72" width="240" height="26" rx="6" fill="#f0fdf4" stroke="#86efac" strokeWidth="1.5" />
+              <text x="140" y="88" fontSize="10" fontWeight="black" fill="#166534" textAnchor="middle">Faktor Persekutuan = 1, 2, 3, 6 🤝</text>
+            </svg>
+          );
+        case 5: // Bilangan Prima
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="10" width="240" height="90" rx="12" fill="#eff6ff" stroke="#bfdbfe" strokeWidth="2" />
+              <text x="140" y="30" fontSize="11" fontWeight="black" fill="#1e3a8a" textAnchor="middle">Bilangan Prima (Hanya 2 Faktor):</text>
+              <g transform="translate(30, 45)">
+                {[2, 3, 5, 7, 11, 13].map((val, idx) => (
+                  <g key={idx} transform={`translate(${idx * 37}, 0)`}>
+                    <rect x="0" y="0" width="30" height="30" rx="8" fill="white" stroke="black" strokeWidth="1.5" />
+                    <text x="15" y="20" fontSize="12" fontWeight="black" fill="#2563eb" textAnchor="middle">{val}</text>
+                  </g>
+                ))}
+              </g>
+              <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#60a5fa" textAnchor="middle">Hanya bisa dibagi 1 dan angka itu sendiri</text>
+            </svg>
+          );
+        case 6: // Bilangan Komposit
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="10" width="240" height="90" rx="12" fill="#fff5f5" stroke="#fecaca" strokeWidth="2" />
+              <text x="140" y="30" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">Bilangan Komposit (Lebih dari 2 Faktor):</text>
+              <g transform="translate(30, 45)">
+                {[4, 6, 8, 9, 10, 12].map((val, idx) => (
+                  <g key={idx} transform={`translate(${idx * 37}, 0)`}>
+                    <rect x="0" y="0" width="30" height="30" rx="8" fill="white" stroke="black" strokeWidth="1.5" />
+                    <text x="15" y="20" fontSize="12" fontWeight="black" fill="#dc2626" textAnchor="middle">{val}</text>
+                  </g>
+                ))}
+              </g>
+              <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#f87171" textAnchor="middle">Memiliki pembagi selain 1 dan dirinya sendiri</text>
+            </svg>
+          );
+        case 7: // Pohon Faktor (12)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="22" r="14" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="26" fontSize="12" fontWeight="black" textAnchor="middle">12</text>
+              <line x1="130" y1="34" x2="105" y2="52" stroke="black" strokeWidth="1.5" />
+              <circle cx="95" cy="62" r="14" fill="#dcfce7" stroke="black" strokeWidth="1.5" />
+              <text x="95" y="66" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
+              <line x1="150" y1="34" x2="175" y2="52" stroke="black" strokeWidth="1.5" />
+              <circle cx="185" cy="62" r="14" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="185" y="66" fontSize="12" fontWeight="black" textAnchor="middle">6</text>
+              <line x1="175" y1="74" x2="155" y2="90" stroke="black" strokeWidth="1.5" />
+              <circle cx="145" cy="98" r="10" fill="#dcfce7" stroke="black" strokeWidth="1.2" />
+              <text x="145" y="101" fontSize="9" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
+              <line x1="195" y1="74" x2="215" y2="90" stroke="black" strokeWidth="1.5" />
+              <circle cx="225" cy="98" r="10" fill="#dcfce7" stroke="black" strokeWidth="1.2" />
+              <text x="225" y="101" fontSize="9" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
+            </svg>
+          );
+        case 8: // Pohon Faktor (18)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="22" r="14" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="26" fontSize="12" fontWeight="black" textAnchor="middle">18</text>
+              <line x1="130" y1="34" x2="105" y2="52" stroke="black" strokeWidth="1.5" />
+              <circle cx="95" cy="62" r="14" fill="#dcfce7" stroke="black" strokeWidth="1.5" />
+              <text x="95" y="66" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
+              <line x1="150" y1="34" x2="175" y2="52" stroke="black" strokeWidth="1.5" />
+              <circle cx="185" cy="62" r="14" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="185" y="66" fontSize="12" fontWeight="black" textAnchor="middle">9</text>
+              <line x1="175" y1="74" x2="155" y2="90" stroke="black" strokeWidth="1.5" />
+              <circle cx="145" cy="98" r="10" fill="#dcfce7" stroke="black" strokeWidth="1.2" />
+              <text x="145" y="101" fontSize="9" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
+              <line x1="195" y1="74" x2="215" y2="90" stroke="black" strokeWidth="1.5" />
+              <circle cx="225" cy="98" r="10" fill="#dcfce7" stroke="black" strokeWidth="1.2" />
+              <text x="225" y="101" fontSize="9" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
+            </svg>
+          );
+        case 9: // Faktorisasi Prima
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#faf5ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Menulis Faktorisasi Prima:</text>
+              <text x="140" y="62" fontSize="14" fontWeight="black" fill="#4c1d95" textAnchor="middle">12 = 2 × 2 × 3  →  2² × 3</text>
+              <text x="140" y="84" fontSize="14" fontWeight="black" fill="#4c1d95" textAnchor="middle">18 = 2 × 3 × 3  →  2 × 3²</text>
+            </svg>
+          );
+        case 10: // Rangkuman kelipatan & faktor
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="10" width="220" height="90" rx="10" fill="#f6ffed" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="32" fontSize="12" fontWeight="black" fill="#389e0d" textAnchor="middle">🎯 KUIS MINI 🎯</text>
+              <text x="140" y="55" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">Tulis faktorisasi prima dari 30:</text>
+              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">2 × 3 × 5 🏆</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    if (pertemuan === 'pertemuan-2') {
+      // Pertemuan 2: Kelipatan Terkecil (KPK)
+      switch (pageNum) {
+        case 1: // Mengenal KPK
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="20" width="200" height="70" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="42" fontSize="12" fontWeight="black" fill="#15803d" textAnchor="middle">Kelipatan Terkecil (KPK) ⏰</text>
+              <text x="140" y="65" fontSize="10" fontWeight="bold" fill="#166534" textAnchor="middle">Kapan bus jadwalnya bersamaan?</text>
+              <text x="140" y="80" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Digunakan untuk urusan waktu & jadwal</text>
+            </svg>
+          );
+        case 2: // Mendaftar Kelipatan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="30" y="30" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 4:</text>
+              <text x="100" y="30" fontSize="10" fontWeight="black" fill="#4b5563">4, 8, <tspan fill="#ea580c" fontWeight="black">12</tspan>, 16, 20...</text>
+              <text x="30" y="55" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 6:</text>
+              <text x="100" y="55" fontSize="10" fontWeight="black" fill="#4b5563">6, <tspan fill="#ea580c" fontWeight="black">12</tspan>, 18, 24...</text>
+              <rect x="20" y="72" width="240" height="26" rx="6" fill="#fff7ed" stroke="#fdba74" strokeWidth="1.5" />
+              <text x="140" y="88" fontSize="10" fontWeight="black" fill="#c2410c" textAnchor="middle">KPK (Terkecil & Sama) = 12 ⏰</text>
+            </svg>
+          );
+        case 3: // KPK dengan Pohon Faktor
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fff8e1" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="10" fontWeight="bold" fill="#b78103" textAnchor="middle">12 = 2² × 3  |  18 = 2 × 3²</text>
+              <text x="140" y="55" fontSize="11" fontWeight="black" fill="#78350f" textAnchor="middle">Aturan KPK: Ambil pangkat terbesar</text>
+              <text x="140" y="82" fontSize="18" fontWeight="black" fill="#ea580c" textAnchor="middle">2² × 3² = 4 × 9 = 36 🌳</text>
+            </svg>
+          );
+        case 4: // Metode Sengkedan (Tabel)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="60" y="10" width="160" height="90" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <line x1="110" y1="10" x2="110" y2="100" stroke="black" strokeWidth="1.5" />
+              <line x1="165" y1="10" x2="165" y2="100" stroke="black" strokeWidth="1.5" />
+              <line x1="60" y1="32" x2="220" y2="32" stroke="black" strokeWidth="1.5" />
+              <line x1="60" y1="55" x2="220" y2="55" stroke="black" strokeWidth="1" strokeDasharray="2" />
+              <line x1="60" y1="78" x2="220" y2="78" stroke="black" strokeWidth="1" strokeDasharray="2" />
+              <text x="85" y="24" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">Bagi</text>
+              <text x="137.5" y="24" fontSize="10" fontWeight="black" textAnchor="middle">12</text>
+              <text x="192.5" y="24" fontSize="10" fontWeight="black" textAnchor="middle">18</text>
+              <text x="85" y="47" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
+              <text x="137.5" y="47" fontSize="10" fontWeight="bold" textAnchor="middle">6</text>
+              <text x="192.5" y="47" fontSize="10" fontWeight="bold" textAnchor="middle">9</text>
+              <text x="85" y="70" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
+              <text x="137.5" y="70" fontSize="10" fontWeight="bold" textAnchor="middle">2</text>
+              <text x="192.5" y="70" fontSize="10" fontWeight="bold" textAnchor="middle">3</text>
+              <text x="85" y="93" fontSize="10" fontWeight="black" fill="#64748b" textAnchor="middle">Hasil</text>
+              <text x="137.5" y="93" fontSize="10" fontWeight="black" fill="#64748b" textAnchor="middle">1</text>
+              <text x="192.5" y="93" fontSize="10" fontWeight="black" fill="#64748b" textAnchor="middle">1</text>
+            </svg>
+          );
+        case 5: // Soal Cerita Lampu Hias
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffdfa" stroke="black" strokeWidth="1.5" />
+              <text x="80" y="45" fontSize="18" textAnchor="middle">💡 4s</text>
+              <text x="200" y="45" fontSize="18" textAnchor="middle">💡 6s</text>
+              <text x="140" y="80" fontSize="12" fontWeight="black" fill="#ea580c" textAnchor="middle">KPK(4, 6) = 12 detik bersama! ⏰</text>
+            </svg>
+          );
+        case 6: // Soal Cerita Bus Kota
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+              <text x="80" y="45" fontSize="16" textAnchor="middle">🚌 15m</text>
+              <text x="200" y="45" fontSize="16" textAnchor="middle">🚌 20m</text>
+              <text x="140" y="80" fontSize="12" fontWeight="black" fill="#1d4ed8" textAnchor="middle">KPK(15, 20) = 60 menit bersama! ⏰</text>
+            </svg>
+          );
+        case 7: // Soal Cerita Renang
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="80" y="45" fontSize="16" textAnchor="middle">🏊 3 hari</text>
+              <text x="200" y="45" fontSize="16" textAnchor="middle">🏊 4 hari</text>
+              <text x="140" y="80" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">KPK(3, 4) = 12 hari bersama! 🏊</text>
+            </svg>
+          );
+        case 8: // KPK 3 Bilangan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fafaf9" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="36" fontSize="11" fontWeight="black" fill="#44403c" textAnchor="middle">KPK dari 6, 8, dan 12:</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#78716c" textAnchor="middle">6 = 2×3 | 8 = 2³ | 12 = 2²×3</text>
+              <text x="140" y="84" fontSize="16" fontWeight="black" fill="#ea580c" textAnchor="middle">KPK = 2³ × 3 = 24 ⏰</text>
+            </svg>
+          );
+        case 9: // Contoh Soal Evaluasi
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="10" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Kuis KPK dari 15 dan 20:</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#7c2d12" textAnchor="middle">15 = 3 × 5  |  20 = 2² × 5</text>
+              <text x="140" y="82" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">KPK = 2² × 3 × 5 = 60 🏆</text>
+            </svg>
+          );
+        case 10: // KPK winner cup
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="55" r="35" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2.5" />
+              <text x="140" y="65" fontSize="36" textAnchor="middle">🏆</text>
+              <text x="140" y="103" fontSize="9" fontWeight="black" fill="#b45309" textAnchor="middle">KAMU MENGUASAI KPK!</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    if (pertemuan === 'pertemuan-3') {
+      // Pertemuan 3: Faktor Terbesar (FPB)
+      switch (pageNum) {
+        case 1: // Mengenal FPB
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="20" width="200" height="70" rx="8" fill="#f5f3ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="42" fontSize="12" fontWeight="black" fill="#6b21a8" textAnchor="middle">Faktor Terbesar (FPB) ⚖️</text>
+              <text x="140" y="65" fontSize="10" fontWeight="bold" fill="#7c3aed" textAnchor="middle">Membagi barang secara adil</text>
+              <text x="140" y="80" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Digunakan untuk urusan pembagian merata</text>
+            </svg>
+          );
+        case 2: // Mendaftar Faktor
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="30" y="30" fontSize="10" fontWeight="bold" fill="#374151">Faktor 12:</text>
+              <text x="100" y="30" fontSize="10" fontWeight="black" fill="#4b5563">1, 2, 3, 4, <tspan fill="#16a34a" fontWeight="black">6</tspan>, 12</text>
+              <text x="30" y="55" fontSize="10" fontWeight="bold" fill="#374151">Faktor 18:</text>
+              <text x="100" y="55" fontSize="10" fontWeight="black" fill="#4b5563">1, 2, 3, <tspan fill="#16a34a" fontWeight="black">6</tspan>, 9, 18</text>
+              <rect x="20" y="72" width="240" height="26" rx="6" fill="#f0fdf4" stroke="#86efac" strokeWidth="1.5" />
+              <text x="140" y="88" fontSize="10" fontWeight="black" fill="#166534" textAnchor="middle">FPB (Terbesar & Sama) = 6 ⚖️</text>
+            </svg>
+          );
+        case 3: // FPB Pohon Faktor
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fcf6ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="10" fontWeight="bold" fill="#6b21a8" textAnchor="middle">12 = 2² × 3  |  18 = 2 × 3²</text>
+              <text x="140" y="55" fontSize="11" fontWeight="black" fill="#701a75" textAnchor="middle">Aturan FPB: Ambil pangkat terkecil yang kembar</text>
+              <text x="140" y="82" fontSize="18" fontWeight="black" fill="#9333ea" textAnchor="middle">2 × 3 = 6 🌳</text>
+            </svg>
+          );
+        case 4: // FPB Sengkedan (Circled)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="60" y="10" width="160" height="90" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <line x1="110" y1="10" x2="110" y2="100" stroke="black" strokeWidth="1.5" />
+              <line x1="165" y1="10" x2="165" y2="100" stroke="black" strokeWidth="1.5" />
+              <line x1="60" y1="32" x2="220" y2="32" stroke="black" strokeWidth="1.5" />
+              <line x1="60" y1="55" x2="220" y2="55" stroke="black" strokeWidth="1" strokeDasharray="2" />
+              <line x1="60" y1="78" x2="220" y2="78" stroke="black" strokeWidth="1" strokeDasharray="2" />
+              <text x="85" y="24" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">Bagi</text>
+              <text x="137.5" y="24" fontSize="10" fontWeight="black" textAnchor="middle">12</text>
+              <text x="192.5" y="24" fontSize="10" fontWeight="black" textAnchor="middle">18</text>
+              <circle cx="85" cy="44" r="8" fill="none" stroke="#22c55e" strokeWidth="1.5" />
+              <text x="85" y="47" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">2</text>
+              <text x="137.5" y="47" fontSize="10" fontWeight="bold" textAnchor="middle">6</text>
+              <text x="192.5" y="47" fontSize="10" fontWeight="bold" textAnchor="middle">9</text>
+              <circle cx="85" cy="67" r="8" fill="none" stroke="#22c55e" strokeWidth="1.5" />
+              <text x="85" y="70" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">3</text>
+              <text x="137.5" y="70" fontSize="10" fontWeight="bold" textAnchor="middle">2</text>
+              <text x="192.5" y="70" fontSize="10" fontWeight="bold" textAnchor="middle">3</text>
+              <text x="140" y="93" fontSize="8" fontWeight="black" fill="#166534" textAnchor="middle">FPB = 2 × 3 = 6 ✅</text>
+            </svg>
+          );
+        case 5: // Soal Cerita Paket Makanan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="70" y="45" fontSize="16" textAnchor="middle">🍪 12 Kue</text>
+              <text x="210" y="45" fontSize="16" textAnchor="middle">🍬 18 Permen</text>
+              <text x="140" y="80" fontSize="12" fontWeight="black" fill="#b45309" textAnchor="middle">Dibagi ke 6 anak terbanyak! ⚖️</text>
+            </svg>
+          );
+        case 6: // Soal Cerita Kelompok Siswa
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
+              <text x="70" y="45" fontSize="16" textAnchor="middle">👦 24 Putra</text>
+              <text x="210" y="45" fontSize="16" textAnchor="middle">👧 36 Putri</text>
+              <text x="140" y="80" fontSize="11" fontWeight="black" fill="#be185d" textAnchor="middle">FPB(24, 36) = 12 kelompok rata! 👥</text>
+            </svg>
+          );
+        case 7: // Soal Cerita Rangkaian Bunga
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#f5f3ff" stroke="black" strokeWidth="1.5" />
+              <text x="70" y="45" fontSize="16" textAnchor="middle">🌹 15 Mawar</text>
+              <text x="210" y="45" fontSize="16" textAnchor="middle">🌻 20 Melati</text>
+              <text x="140" y="80" fontSize="11" fontWeight="black" fill="#6b21a8" textAnchor="middle">FPB(15, 20) = 5 vas bunga rata! 💐</text>
+            </svg>
+          );
+        case 8: // FPB vs KPK comparison checklist
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="15" y="10" width="250" height="90" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="30" fontSize="11" fontWeight="black" textAnchor="middle">Kata Kunci Soal Cerita:</text>
+              <line x1="20" y1="36" x2="260" y2="36" stroke="black" strokeWidth="1.5" />
+              <text x="25" y="55" fontSize="9" fontWeight="bold" fill="#ea580c">⏰ KPK: "Bersama lagi", "Bersamaan"</text>
+              <text x="25" y="75" fontSize="9" fontWeight="bold" fill="#16a34a">⚖️ FPB: "Paling banyak", "Membagi rata"</text>
+              <text x="25" y="92" fontSize="8" fontWeight="bold" fill="#64748b">Selalu baca teliti kata kuncinya!</text>
+            </svg>
+          );
+        case 9: // FPB 24 dan 36
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="10" fontWeight="bold" fill="#991b1b" textAnchor="middle">Kuis FPB dari 24 dan 36:</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#4b5563">24 = 2³ × 3  |  36 = 2² × 3²</text>
+              <text x="140" y="82" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">FPB = 2² × 3 = 12 🏆</text>
+            </svg>
+          );
+        case 10: // FPB crown
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="55" r="35" fill="#fdf4ff" stroke="#d946ef" strokeWidth="2.5" />
+              <text x="140" y="65" fontSize="36" textAnchor="middle">👑</text>
+              <text x="140" y="103" fontSize="9" fontWeight="black" fill="#a21caf" textAnchor="middle">KAMU MENGUASAI FPB!</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+  }
+
+  // ==========================================
+  // BAB 3: OPERASI HITUNG PECAHAN (c5-3)
+  // ==========================================
+  if (chapterId === 'c5-3') {
+    if (pertemuan === 'pertemuan-1') {
+      // Pertemuan 1: Tambah & Kurang Pecahan
+      switch (pageNum) {
+        case 1: // Mengingat Pecahan Circle
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="55" r="40" fill="none" stroke="black" strokeWidth="2" />
+              <path d="M 140,55 L 140,15 A 40,40 0 0,1 180,55 Z" fill="#fae8ff" stroke="black" strokeWidth="1.5" />
+              <path d="M 140,55 L 180,55 A 40,40 0 0,1 140,95 Z" fill="#fae8ff" stroke="black" strokeWidth="1.5" />
+              <path d="M 140,55 L 140,95 A 40,40 0 0,1 100,55 Z" fill="#fae8ff" stroke="black" strokeWidth="1.5" />
+              <line x1="100" y1="55" x2="180" y2="55" stroke="black" strokeWidth="1.5" />
+              <line x1="140" y1="15" x2="140" y2="95" stroke="black" strokeWidth="1.5" />
+              <line x1="111.7" y1="26.7" x2="168.3" y2="83.3" stroke="black" strokeWidth="1.5" />
+              <line x1="111.7" y1="83.3" x2="168.3" y2="26.7" stroke="black" strokeWidth="1.5" />
+              <text x="60" y="60" fontSize="16" fontWeight="black" fill={color} textAnchor="middle">3/8</text>
+              <text x="220" y="52" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">3 Bagian Dimakan</text>
+              <text x="220" y="66" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">dari 8 Potongan Utuh</text>
+            </svg>
+          );
+        case 2: // Penyebut yang Sama
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <g transform="translate(20, 20)">
+                <rect x="0" y="0" width="70" height="20" rx="4" fill="white" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
+                <rect x="20" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
+                <text x="35" y="35" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">2/7</text>
+              </g>
+              <text x="105" y="35" fontSize="16" fontWeight="black">+</text>
+              <g transform="translate(120, 20)">
+                <rect x="0" y="0" width="70" height="20" rx="4" fill="white" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
+                <rect x="20" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
+                <rect x="40" y="0" width="20" height="20" rx="4" fill="#dbeafe" stroke="black" strokeWidth="1.5" />
+                <text x="35" y="35" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">3/7</text>
+              </g>
+              <text x="205" y="35" fontSize="16" fontWeight="black">=</text>
+              <g transform="translate(220, 20)">
+                <rect x="0" y="0" width="50" height="20" rx="4" fill="white" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
+                <rect x="10" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
+                <rect x="20" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
+                <rect x="30" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
+                <rect x="40" y="0" width="10" height="20" rx="2" fill="#bfdbfe" stroke="black" strokeWidth="1.2" />
+                <text x="25" y="35" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">5/7</text>
+              </g>
+              <text x="140" y="85" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">2/7 + 3/7 = (2+3)/7 = 5/7 ✅</text>
+            </svg>
+          );
+        case 3: // Konsep KPK untuk Pecahan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="10" fontWeight="bold" fill="#b78103" textAnchor="middle">Pecahan 1/2 + 1/3:</text>
+              <text x="140" y="56" fontSize="11" fontWeight="black" fill="#78350f" textAnchor="middle">Penyebut berbeda! KPK dari 2 dan 3 adalah 6.</text>
+              <text x="140" y="80" fontSize="14" fontWeight="black" fill="#ea580c" textAnchor="middle">Penyebut Baru = 6 🔑</text>
+            </svg>
+          );
+        case 4: // Penyebut yang Berbeda
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="140" y="24" fontSize="13" fontWeight="black" textAnchor="middle">1/2 + 1/3</text>
+              <text x="140" y="52" fontSize="11" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Ubah pecahan senilai dengan penyebut 6:</text>
+              <text x="140" y="76" fontSize="13" fontWeight="black" fill="#9333ea" textAnchor="middle">3/6 + 2/6 = 5/6</text>
+              <text x="140" y="98" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 5/6 ➕</text>
+            </svg>
+          );
+        case 5: // Pengurangan Pecahan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <text x="140" y="24" fontSize="13" fontWeight="black" textAnchor="middle">3/4 – 1/2</text>
+              <text x="140" y="52" fontSize="11" fontWeight="bold" fill="#0369a1" textAnchor="middle">Ubah pecahan senilai dengan penyebut 4:</text>
+              <text x="140" y="76" fontSize="13" fontWeight="black" fill="#0284c7" textAnchor="middle">3/4 – 2/4 = 1/4</text>
+              <text x="140" y="98" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 1/4 ➖</text>
+            </svg>
+          );
+        case 6: // Mengenal Pecahan Campuran
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="60" cy="45" r="20" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+              <text x="60" y="85" fontSize="10" fontWeight="bold" textAnchor="middle">1 Utuh</text>
+              <circle cx="120" cy="45" r="20" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+              <text x="120" y="85" fontSize="10" fontWeight="bold" textAnchor="middle">1 Utuh</text>
+              <circle cx="180" cy="45" r="20" fill="none" stroke="black" strokeWidth="1.5" />
+              <path d="M 180,45 L 180,25 A 20,20 0 0,1 197.3,35 Z" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+              <text x="180" y="85" fontSize="10" fontWeight="bold" textAnchor="middle">1/3 Bagian</text>
+              <text x="235" y="50" fontSize="18" fontWeight="black" fill="#0369a1">2 ⅓</text>
+            </svg>
+          );
+        case 7: // Menjumlahkan Pecahan Campuran
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#faf5ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#6b21a8" textAnchor="middle">1 ½ + 2 ⅓</text>
+              <text x="140" y="58" fontSize="11" fontWeight="bold" fill="#701a75" textAnchor="middle">Jumlahkan bulat: 1 + 2 = 3</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Jumlahkan pecahan: 3/6 + 2/6 = 5/6  →  3 5/6 ✅</text>
+            </svg>
+          );
+        case 8: // Mengurangkan Pecahan Campuran
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#be185d" textAnchor="middle">3 ¾ – 1 ½</text>
+              <text x="140" y="58" fontSize="11" fontWeight="bold" fill="#9d174d" textAnchor="middle">Samakan: 3 ¾ – 1 ²/4</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 2 ¼ ✅</text>
+            </svg>
+          );
+        case 9: // Contoh Tambah Kurang Lanjutan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="10" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Kuis: Hitung 3/5 - 1/10</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#7c2d12" textAnchor="middle">Samakan penyebut 10: 6/10 - 1/10</text>
+              <text x="140" y="82" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 5/10 = 1/2 🏆</text>
+            </svg>
+          );
+        case 10: // Rangkuman tambah kurang
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="55" r="35" fill="#fdf4ff" stroke="#d946ef" strokeWidth="2.5" />
+              <text x="140" y="65" fontSize="36" textAnchor="middle">🍰</text>
+              <text x="140" y="103" fontSize="9" fontWeight="black" fill="#a21caf" textAnchor="middle">KAMU BISA TAMBAH KURANG PECAHAN!</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    if (pertemuan === 'pertemuan-2') {
+      // Pertemuan 2: Perkalian Pecahan
+      switch (pageNum) {
+        case 1: // Konsep Perkalian Pecahan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="20" width="200" height="70" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="42" fontSize="12" fontWeight="black" fill="#0d9488" textAnchor="middle">Perkalian Pecahan ✖️</text>
+              <text x="140" y="65" fontSize="10" fontWeight="bold" fill="#0f766e" textAnchor="middle">Lebih mudah! Atas × Atas, Bawah × Bawah</text>
+              <text x="140" y="80" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Tidak perlu menyamakan penyebut!</text>
+            </svg>
+          );
+        case 2: // Atas Kali Atas, Bawah Kali Bawah
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="8" fill="#f0fdf4" stroke="#99f6e4" strokeWidth="2" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#0d9488" textAnchor="middle">Atas × Atas, Bawah × Bawah:</text>
+              <text x="140" y="65" fontSize="18" fontWeight="black" fill={color} textAnchor="middle">2/3 × 4/5 = 8/15</text>
+            </svg>
+          );
+        case 3: // Metode Sederhana (Coret-Coret)
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fff8e1" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="34" fontSize="11" fontWeight="black" fill="#78350f" textAnchor="middle">Metode Coret Silang:</text>
+              <text x="140" y="58" fontSize="14" fontWeight="black" fill="#ea580c" textAnchor="middle">
+                2/<tspan fill="#ef4444">3</tspan> × <tspan fill="#ef4444">3</tspan>/4  →  2/4
+              </text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Sederhanakan = 1/2 ✅</text>
+            </svg>
+          );
+        case 4: // Perkalian Pecahan dengan Bilangan Bulat
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fcf6ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Bulat × Pecahan:</text>
+              <text x="140" y="60" fontSize="15" fontWeight="black" fill="#4c1d95" textAnchor="middle">3 × 1/4 = 3/1 × 1/4</text>
+              <text x="140" y="82" fontSize="15" fontWeight="black" fill="#166534" textAnchor="middle">Hasil = 3/4 ✅</text>
+            </svg>
+          );
+        case 5: // Bilangan Bulat dengan Pecahan Lanjutan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#1e40af" textAnchor="middle">Pecahan × Bulat dengan Coret:</text>
+              <text x="140" y="60" fontSize="15" fontWeight="black" fill="#1e3a8a" textAnchor="middle">2/5 × 10 = 2 × (10÷5)</text>
+              <text x="140" y="82" fontSize="15" fontWeight="black" fill="#166534" textAnchor="middle">Hasil = 2 × 2 = 4 ✅</text>
+            </svg>
+          );
+        case 6: // Mengalikan Pecahan Campuran
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#be185d" textAnchor="middle">Ubah ke Pecahan Biasa Dulu!</text>
+              <text x="140" y="55" fontSize="12" fontWeight="black" fill="#475569" textAnchor="middle">1 ½ × 2 ⅓  →  3/2 × 7/3</text>
+              <text x="140" y="78" fontSize="13" fontWeight="black" fill="#be185d" textAnchor="middle">Coret 3  →  7/2 = 3 ½ ✅</text>
+            </svg>
+          );
+        case 7: // Soal Cerita Luas Tanah
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="60" y="20" width="160" height="60" rx="4" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="40" fontSize="10" fontWeight="bold" fill="#166534" textAnchor="middle">Panjang: 1/2 m  |  Lebar: 2/3 m</text>
+              <text x="140" y="65" fontSize="12" fontWeight="black" fill="#15803d" textAnchor="middle">Luas = 1/2 × 2/3 = 1/3 m² 🌾</text>
+            </svg>
+          );
+        case 8: // Soal Cerita Resep Masakan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="25" y="15" width="230" height="80" rx="8" fill="#fffdfa" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="36" fontSize="11" fontWeight="black" fill="#b45309" textAnchor="middle">Membuat 3 porsi kue:</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#78350f" textAnchor="middle">Setiap porsi butuh 1/4 kg gula</text>
+              <text x="140" y="84" fontSize="14" fontWeight="black" fill="#ea580c" textAnchor="middle">Total Gula = 3 × 1/4 = 3/4 kg 🍰</text>
+            </svg>
+          );
+        case 9: // Contoh Soal Evaluasi Mandiri
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="10" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Kuis: Hitung 4/9 × 3/8</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#7c2d12" textAnchor="middle">Coret silang: 4 & 8 (jadi 1 & 2), 3 & 9 (jadi 1 & 3)</text>
+              <text x="140" y="82" fontSize="14" fontWeight="black" fill="#22c55e" textAnchor="middle">Hasil = 1/3 × 1/2 = 1/6 🏆</text>
+            </svg>
+          );
+        case 10: // Perkalian crown
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="55" r="35" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2.5" />
+              <text x="140" y="65" fontSize="36" textAnchor="middle">🏆</text>
+              <text x="140" y="103" fontSize="9" fontWeight="black" fill="#b45309" textAnchor="middle">KAMU MENGUASAI PERKALIAN PECAHAN!</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    if (pertemuan === 'pertemuan-3') {
+      // Pertemuan 3: Pembagian Pecahan
+      switch (pageNum) {
+        case 1: // Mengenal Pembagian Pecahan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="40" y="20" width="200" height="70" rx="8" fill="#f5f3ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="42" fontSize="12" fontWeight="black" fill="#6b21a8" textAnchor="middle">Pembagian Pecahan ➗</text>
+              <text x="140" y="65" fontSize="10" fontWeight="bold" fill="#7c3aed" textAnchor="middle">Berapa banyak potongan setengah kue?</text>
+              <text x="140" y="80" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Balik pecahan pembagi lalu kalikan!</text>
+            </svg>
+          );
+        case 2: // Balik Lalu Kalikan!
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="8" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="black" textAnchor="middle">2/3 ÷ 3/5</text>
+              <text x="140" y="65" fontSize="15" fontWeight="black" fill="#db2777" textAnchor="middle">
+                = 2/3 <tspan fill="#ef4444">×</tspan> <tspan fill="#ef4444">5/3</tspan> = 10/9
+              </text>
+              <text x="140" y="85" fontSize="11" fontWeight="bold" fill="#c084fc" textAnchor="middle">Hasil = 1 1/9 🔁</text>
+            </svg>
+          );
+        case 3: // Pembagian Pecahan dengan Bilangan Bulat
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="60" cy="45" r="20" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+              <path d="M 60,45 L 60,25 A 20,20 0 0,1 60,65 Z" fill="white" stroke="black" opacity="0.4" />
+              <text x="60" y="85" fontSize="9" fontWeight="bold" textAnchor="middle">1/2 Kue</text>
+              
+              <text x="110" y="50" fontSize="16" fontWeight="black">÷ 3 =</text>
+              
+              {/* Three 1/6 slices */}
+              <circle cx="180" cy="45" r="20" fill="none" stroke="black" strokeWidth="1.5" />
+              <path d="M 180,45 L 180,25 A 20,20 0 0,1 197.3,35 Z" fill="#e0f2fe" stroke="black" strokeWidth="1.5" />
+              <text x="180" y="85" fontSize="9" fontWeight="bold" textAnchor="middle">1/6 Bagian</text>
+              <text x="235" y="50" fontSize="14" fontWeight="black" fill="#0369a1">1/6 🍰</text>
+            </svg>
+          );
+        case 4: // Pembagian Bilangan Bulat dengan Pecahan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="bold" fill="#166534" textAnchor="middle">Bagi Pecahan:</text>
+              <text x="140" y="60" fontSize="15" fontWeight="black" fill="#14532d" textAnchor="middle">4 ÷ 1/3 = 4/1 × 3/1</text>
+              <text x="140" y="82" fontSize="15" fontWeight="black" fill="#16a34a" textAnchor="middle">Hasil = 12 ✅</text>
+            </svg>
+          );
+        case 5: // Membagi Pecahan Campuran
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#991b1b" textAnchor="middle">Ubah ke Pecahan Biasa Dulu!</text>
+              <text x="140" y="55" fontSize="12" fontWeight="black" fill="#475569" textAnchor="middle">1 ½ ÷ 3/4  →  3/2 ÷ 3/4</text>
+              <text x="140" y="78" fontSize="13" fontWeight="black" fill="#991b1b" textAnchor="middle">3/2 × 4/3 = 12/6 = 2 ✅</text>
+            </svg>
+          );
+        case 6: // Soal Cerita Memotong Tali
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <line x1="30" y1="40" x2="250" y2="40" stroke="#78350f" strokeWidth="4" strokeLinecap="round" />
+              <line x1="85" y1="30" x2="85" y2="50" stroke="black" strokeWidth="1.5" strokeDasharray="2" />
+              <line x1="140" y1="30" x2="140" y2="50" stroke="black" strokeWidth="1.5" strokeDasharray="2" />
+              <line x1="195" y1="30" x2="195" y2="50" stroke="black" strokeWidth="1.5" strokeDasharray="2" />
+              <text x="140" y="24" fontSize="9" fontWeight="bold" fill="#78350f" textAnchor="middle">Tali panjang 3 meter:</text>
+              <text x="140" y="78" fontSize="11" fontWeight="black" fill="#ca8a04" textAnchor="middle">Potongan 1/2 m  →  3 ÷ 1/2 = 3 × 2 = 6 bagian ✂️</text>
+            </svg>
+          );
+        case 7: // Soal Cerita Membagikan Cokelat
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#fdf4ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="11" fontWeight="black" fill="#701a75" textAnchor="middle">2/3 bagian cokelat dibagikan rata:</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#78350f" textAnchor="middle">Dibagi ke 4 orang anak</text>
+              <text x="140" y="84" fontSize="14" fontWeight="black" fill="#4a044e" textAnchor="middle">Bagian = 2/3 ÷ 4 = 2/3 × 1/4 = 2/12 = 1/6 🍫</text>
+            </svg>
+          );
+        case 8: // Soal Cerita Takaran Air
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="30" y="15" width="220" height="80" rx="10" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="38" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">Susu 1 ½ Liter ditakar ke gelas ¼ Liter:</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#1e3a8a" textAnchor="middle">1 ½ ÷ ¼  →  3/2 × 4/1 = 12/2</text>
+              <text x="140" y="84" fontSize="14" fontWeight="black" fill="#2563eb" textAnchor="middle">Total = 6 Gelas Susu 🥛</text>
+            </svg>
+          );
+        case 9: // Operasi Perkalian-Pembagian Gabungan
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <rect x="20" y="15" width="240" height="80" rx="8" fill="#f6ffed" stroke="black" strokeWidth="1.5" />
+              <text x="140" y="35" fontSize="10" fontWeight="bold" fill="#389e0d" textAnchor="middle">Hitung: 1/2 × 2/3 ÷ 1/4</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Perkalian dulu: 1/2 × 2/3 = 1/3</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Pembagian: 1/3 ÷ 1/4 = 1/3 × 4 = 1 ⅓ 🏆</text>
+            </svg>
+          );
+        case 10: // Rangkuman Bab 3
+          return (
+            <svg viewBox="0 0 280 110" className="w-full h-auto">
+              <circle cx="140" cy="55" r="35" fill="#f5f5f5" stroke="#d9d9d9" strokeWidth="2.5" />
+              <text x="140" y="65" fontSize="36" textAnchor="middle">🍕</text>
+              <text x="140" y="103" fontSize="9" fontWeight="black" fill="#595959" textAnchor="middle">KAMU SELESAI BELAJAR PECAHAN!</text>
+            </svg>
+          );
+        default:
+          return null;
+      }
     }
   }
 
   // DEFAULT: If chapterId is c5-1 (Bilangan Cacah s.d. 100.000)
+  // or fallback to generic types (compatible with generic fallback)
   switch (svgType) {
     case 'intro': // Welcome to Desa Padi, showing big number 85.420
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
-          {/* Billboard */}
           <rect x="40" y="25" width="200" height="50" rx="8" fill="#e8eaf6" stroke="black" strokeWidth="2.5" />
           <rect x="40" y="25" width="200" height="15" rx="4" fill="#3f51b5" stroke="black" strokeWidth="2" />
           <text x="140" y="36" fontSize="9" fontWeight="black" fill="white" textAnchor="middle">NILAI BILANGAN</text>
@@ -365,7 +1139,6 @@ const PageIllustration = ({ chapterId, svgType, color }) => {
           <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Dibaca: Delapan puluh lima ribu empat ratus dua puluh</text>
         </svg>
       );
-
     case 'variable': // Place value blocks
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
@@ -382,7 +1155,6 @@ const PageIllustration = ({ chapterId, svgType, color }) => {
           <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#64748b" textAnchor="middle">PR: Puluh Ribu, R: Ribu, Ra: Ratus, P: Puluh, S: Satuan</text>
         </svg>
       );
-
     case 'equation': // Place value chart detail
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
@@ -395,32 +1167,26 @@ const PageIllustration = ({ chapterId, svgType, color }) => {
           <text x="170" y="82" fontSize="10" fontWeight="bold" fill="#475569">2 Puluhan = 20</text>
         </svg>
       );
-
     case 'addition': // Comparison scale 75.200 > 75.100
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <path d="M 120,95 L 140,65 L 160,95 Z" fill="#94a3b8" stroke="black" strokeWidth="2" />
           <line x1="140" y1="95" x2="140" y2="65" stroke="black" strokeWidth="3" />
           <line x1="50" y1="65" x2="230" y2="65" stroke="black" strokeWidth="4" strokeLinecap="round" />
-          
           <line x1="75" y1="65" x2="75" y2="45" stroke="black" strokeWidth="2" />
           <rect x="45" y="20" width="60" height="25" rx="6" fill="#dcfce7" stroke="black" strokeWidth="2" />
           <text x="75" y="37" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">75.200</text>
-          
           <line x1="205" y1="65" x2="205" y2="45" stroke="black" strokeWidth="2" />
           <rect x="175" y="20" width="60" height="25" rx="6" fill="#fee2e2" stroke="black" strokeWidth="2" />
           <text x="205" y="37" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">75.100</text>
-          
           <text x="140" y="42" fontSize="20" fontWeight="black" fill={color} textAnchor="middle">&gt;</text>
         </svg>
       );
-
     case 'subtraction': // Number line
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <line x1="20" y1="60" x2="260" y2="60" stroke="black" strokeWidth="2" strokeLinecap="round" />
           <path d="M 255,55 L 265,60 L 255,65 Z" fill="black" stroke="black" />
-          
           {[30, 85, 140, 195, 250].map((cx, idx) => (
             <g key={idx}>
               <line x1={cx} y1="55" x2={cx} y2="65" stroke="black" strokeWidth="2" />
@@ -432,7 +1198,6 @@ const PageIllustration = ({ chapterId, svgType, color }) => {
           <text x="140" y="25" fontSize="10" fontWeight="bold" fill="#64748b" textAnchor="middle">Garis Bilangan Puluh Ribuan</text>
         </svg>
       );
-
     case 'multiplication': // Addition bersusun
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
@@ -444,7 +1209,6 @@ const PageIllustration = ({ chapterId, svgType, color }) => {
           <text x="150" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">83.600</text>
         </svg>
       );
-
     case 'division': // Subtraction bersusun
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
@@ -456,44 +1220,36 @@ const PageIllustration = ({ chapterId, svgType, color }) => {
           <text x="150" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#991b1b" textAnchor="end">46.500</text>
         </svg>
       );
-
     case 'two_step': // Porogapit division
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
-          {/* Porogapit symbol and numbers */}
           <text x="65" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">8</text>
           <path d="M 85,38 L 95,38 L 95,70" fill="none" stroke="black" strokeWidth="2" />
           <line x1="95" y1="38" x2="175" y2="38" stroke="black" strokeWidth="2" />
           <text x="105" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">72.000</text>
-          {/* Answer on top */}
           <text x="105" y="30" fontSize="16" fontWeight="black" fill="#166534" fontFamily="monospace">9.000</text>
         </svg>
       );
-
     case 'word_problem': // Calculating cangkul prices
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffbeb" stroke="#fde047" strokeWidth="2" />
           <text x="45" y="42" fontSize="10" fontWeight="bold" fill="#713f12">Harga 3 cangkul:</text>
           <text x="155" y="42" fontSize="10" fontWeight="black" fill="#1e293b">3 × Rp25.000 = Rp75.000</text>
-          
           <text x="45" y="65" fontSize="10" fontWeight="bold" fill="#713f12">Kembalian Uang:</text>
           <text x="155" y="65" fontSize="10" fontWeight="black" fill="#166534">Rp100.000 - Rp75.000 = Rp25.000</text>
           <text x="140" y="88" fontSize="9" fontWeight="bold" fill="#ca8a04" textAnchor="middle">💵 Dahulukan operasi perkalian!</text>
         </svg>
       );
-
     case 'summary': // Certificate of place values
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
-          <rect x="20" y="10" width="240" height="90" rx="10" fill="#f8fafc" stroke="black" strokeWidth="2" />
-          <text x="140" y="36" fontSize="13" fontWeight="black" fill="#1e293b" textAnchor="middle">Rangkuman Bab 1 🏆</text>
+          <rect x="20" y="10" width="240" height="90" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="36" fontSize="13" fontWeight="black" fill="#991b1b" textAnchor="middle">Rangkuman Bab 1 🏆</text>
           <text x="40" y="58" fontSize="9" fontWeight="bold" fill="#475569">⭐ Membaca & Menulis s.d 100.000</text>
           <text x="40" y="74" fontSize="9" fontWeight="bold" fill="#475569">⭐ Menguasai Nilai Tempat (PR, R, Ra, P, S)</text>
-          <text x="40" y="90" fontSize="9" fontWeight="bold" fill="#475569">⭐ Mengerjakan Hitung Campuran (KABATAKU)</text>
         </svg>
       );
-
     default:
       return null;
   }
