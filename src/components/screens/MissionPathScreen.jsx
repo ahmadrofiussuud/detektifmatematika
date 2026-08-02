@@ -245,7 +245,7 @@ export const MissionPathScreen = ({ worldId, selectedCharacter, savedPath, onSel
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDE7] flex flex-col items-center justify-center p-4 md:p-8 relative overflow-hidden">
+    <div className="min-h-screen bg-[#FFFDE7] flex flex-col items-center justify-start md:justify-center p-4 md:p-8 relative overflow-y-auto">
       {/* Decorative bg dots */}
       <div className="absolute inset-0 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] pointer-events-none z-0"/>
 

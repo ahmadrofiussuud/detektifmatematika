@@ -61,7 +61,7 @@ export const BossFightIntroScreen = ({ mission, character, onEnterGame }) => {
   const worldName = WORLD_NAMES[mission.worldId] || 'Nusantara';
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden"
+    <div className="min-h-screen flex flex-col items-center justify-start md:justify-center relative overflow-y-auto"
       style={{
         background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #1e3a5f 100%)',
       }}

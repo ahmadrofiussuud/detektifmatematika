@@ -92,7 +92,7 @@ export const LoginProfileScreen = ({
   };
 
   return (
-    <div className="min-h-screen text-[#1A1A2E] font-sans p-6 md:p-12 flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50">
+    <div className="min-h-screen text-[#1A1A2E] font-sans p-6 md:p-12 flex flex-col items-center justify-start md:justify-center relative overflow-y-auto bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50">
       
       {/* Cartoon Background Elements */}
       <div className="absolute inset-0 pointer-events-none opacity-20 z-0">

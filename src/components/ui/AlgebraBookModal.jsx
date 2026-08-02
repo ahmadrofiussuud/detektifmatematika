@@ -196,13 +196,13 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Mengurutkan Naik 📈</text>
               <g transform="translate(40, 30)">
                 <rect x="0" y="40" width="50" height="20" rx="4" fill="#a5f3fc" stroke="black" strokeWidth="1.5" />
-                <text x="25" y="53" fontSize="9" fontWeight="black">12.000</text>
+                <text x="25" y="53" fontSize="9" fontWeight="black" textAnchor="middle">12.000</text>
                 
                 <rect x="65" y="20" width="50" height="40" rx="4" fill="#67e8f9" stroke="black" strokeWidth="1.5" />
-                <text x="90" y="43" fontSize="9" fontWeight="black">24.000</text>
+                <text x="90" y="43" fontSize="9" fontWeight="black" textAnchor="middle">24.000</text>
                 
                 <rect x="130" y="0" width="50" height="60" rx="4" fill="#22d3ee" stroke="black" strokeWidth="1.5" />
-                <text x="155" y="33" fontSize="9" fontWeight="black">35.000</text>
+                <text x="155" y="33" fontSize="9" fontWeight="black" textAnchor="middle">35.000</text>
               </g>
             </svg>
           );
@@ -212,13 +212,13 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Mengurutkan Turun 📉</text>
               <g transform="translate(40, 30)">
                 <rect x="0" y="0" width="50" height="60" rx="4" fill="#fbcfe8" stroke="black" strokeWidth="1.5" />
-                <text x="25" y="33" fontSize="9" fontWeight="black">90.000</text>
+                <text x="25" y="33" fontSize="9" fontWeight="black" textAnchor="middle">90.000</text>
                 
                 <rect x="65" y="20" width="50" height="40" rx="4" fill="#f9a8d4" stroke="black" strokeWidth="1.5" />
-                <text x="90" y="43" fontSize="9" fontWeight="black">80.000</text>
+                <text x="90" y="43" fontSize="9" fontWeight="black" textAnchor="middle">80.000</text>
                 
                 <rect x="130" y="40" width="50" height="20" rx="4" fill="#f472b6" stroke="black" strokeWidth="1.5" />
-                <text x="155" y="53" fontSize="9" fontWeight="black">70.000</text>
+                <text x="155" y="53" fontSize="9" fontWeight="black" textAnchor="middle">70.000</text>
               </g>
             </svg>
           );

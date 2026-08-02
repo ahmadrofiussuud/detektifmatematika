@@ -397,7 +397,7 @@ export const GameScreen = ({
                 <form onSubmit={onSubmitLocal} className="p-6 space-y-6 overflow-y-auto flex-1 scrollbar-hide">
                   
                   {/* Comic Book Panel Question Card */}
-                  <div className="relative border-4 border-black rounded-3xl bg-white playful-shadow overflow-hidden flex flex-col md:flex-row min-h-[160px]">
+                  <div className="relative border-4 border-black rounded-3xl bg-white playful-shadow overflow-hidden flex flex-row min-h-[160px]">
                     {/* Thick color strip on left based on world */}
                     <div 
                       className="w-4 md:w-6 shrink-0 border-r-3 border-black" 

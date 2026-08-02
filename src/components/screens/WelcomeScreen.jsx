@@ -42,7 +42,7 @@ export const WelcomeScreen = ({
   }, [fullText]);
 
   return (
-    <div className="min-h-screen text-[#1A1A2E] font-sans p-6 flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen text-[#1A1A2E] font-sans p-6 flex flex-col items-center justify-start md:justify-center relative overflow-y-auto">
       <WorldBackground worldId={1} />
 
       <div className="max-w-xl w-full text-center space-y-6 relative z-10">

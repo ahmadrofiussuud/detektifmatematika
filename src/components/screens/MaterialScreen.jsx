@@ -461,7 +461,7 @@ export const MaterialScreen = ({
   };
 
   return (
-    <div className="min-h-screen text-[#1A1A2E] font-sans p-6 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen text-[#1A1A2E] font-sans p-6 md:p-12 flex flex-col items-center justify-start md:justify-center relative overflow-y-auto">
       <WorldBackground worldId={mission.worldId} />
       
       {/* Top-Right Small Button for Reread / Back to Game */}

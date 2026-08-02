@@ -50,7 +50,7 @@ export const GameOverScreen = ({
   }, []);
 
   return (
-    <div className="min-h-screen font-sans flex flex-col items-center justify-center p-6 relative overflow-hidden"
+    <div className="min-h-screen font-sans flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto"
       style={{ background: 'linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 60%, #FFFDE7 100%)' }}
     >
       {/* Soft background blobs — warm, not scary */}

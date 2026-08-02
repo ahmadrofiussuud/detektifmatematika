@@ -91,7 +91,7 @@ export const WorldMapScreen = ({
   const badgesEarned = getPlayerBadgesList();
 
   return (
-    <div className="min-h-screen text-[#1A1A2E] font-sans p-4 md:p-8 flex flex-col items-center relative overflow-hidden">
+    <div className="min-h-screen text-[#1A1A2E] font-sans p-4 md:p-8 flex flex-col items-center relative overflow-y-auto">
       <WorldBackground worldId={selectedClass ? CLASS_CONFIG[selectedClass].recommendedWorld : 1} />
       
       {/* Cartoon Clouds Background */}

@@ -111,7 +111,7 @@ export const VictoryScreen = ({
   }, [isBossFight]);
 
   return (
-    <div className={`min-h-screen text-slate-800 font-sans flex flex-col items-center justify-center p-6 relative overflow-hidden
+    <div className={`min-h-screen text-slate-800 font-sans flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto
       ${isBossFight ? 'bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50' : 'bg-[#ecfdf5]'}`}
     >
       
