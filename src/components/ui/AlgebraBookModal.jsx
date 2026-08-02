@@ -2,9 +2,26 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, BookOpen, Lightbulb, CheckCircle } from 'lucide-react';
 import { MATHEMATICS_BOOKS } from '../../data/algebraBook';
+import { CLASS_4_BOOKS } from '../../data/class4Book';
 
 /* ─── PERTEMUAN METADATA FOR SELECTION SCREEN ───────────────────────────── */
 const PERTEMUAN_METADATA = {
+  "c4-1": {
+    "pertemuan-1": { title: "Membaca & Nilai Tempat", desc: "Membaca dan menulis bilangan ribuan, serta memahami nilai tempat dari satuan sampai ribuan.", icon: "🔢" },
+    "pertemuan-2": { title: "Membandingkan & Pola", desc: "Menggunakan simbol >, <, =, mengurutkan angka ribuan, dan melengkapi deret pola bilangan.", icon: "⚖️" },
+    "pertemuan-3": { title: "Perkalian & Pembagian", desc: "Perkalian dan pembagian bilangan cacah sampai 100 dengan trik dan visualisasi menarik.", icon: "✖️" },
+    "pertemuan-4": { title: "Hitung Campuran & Uang", desc: "Aturan urutan pengerjaan KABATAKU, nilai rupiah, dan memecahkan soal cerita uang kembalian.", icon: "🪙" },
+  },
+  "c4-2": {
+    "pertemuan-1": { title: "Pecahan Senilai", desc: "Konsep dasar pecahan senilai, menyederhanakan pecahan, dan pecahan campuran.", icon: "🍰" },
+    "pertemuan-2": { title: "Bandingkan & Bentuk", desc: "Membandingkan pecahan berpenyebut beda, mengurutkan pecahan, dan mengubah bentuk pecahan.", icon: "⚖️" },
+    "pertemuan-3": { title: "Tambah & Kurang", desc: "Operasi penjumlahan dan pengurangan pecahan dengan penyebut sama, serta soal cerita.", icon: "🍎" },
+  },
+  "c4-3": {
+    "pertemuan-1": { title: "Mengenal Segi Banyak", desc: "Membedakan segi banyak beraturan (sisi/sudut sama) dan segi banyak tidak beraturan.", icon: "📐" },
+    "pertemuan-2": { title: "Keliling Bangun Datar", desc: "Menghitung keliling persegi, persegi panjang, dan segitiga menggunakan sisi-sisinya.", icon: "📏" },
+    "pertemuan-3": { title: "Luas Bangun Datar", desc: "Menghitung luas daerah persegi, persegi panjang, dan segitiga menggunakan rumus luas.", icon: "🟩" }
+  },
   "c5-1": {
     "pertemuan-1": { title: "Membaca & Nilai Tempat", desc: "Membaca dan menulis bilangan besar, serta memahami nilai tempat dari satuan sampai puluh ribuan.", icon: "🔢" },
     "pertemuan-2": { title: "Membandingkan & Mengurutkan", desc: "Menggunakan simbol >, <, =, mengurutkan angka besar, dan melengkapi deret pola bilangan.", icon: "⚖️" },
@@ -22,14 +39,208 @@ const PERTEMUAN_METADATA = {
   }
 };
 
-const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => {
-  const markerArrowId = `arrow-${chapterId}-${pertemuan}-${pageNum}`;
+const PageIllustration = ({ chapterId: initialChapterId, pertemuan: initialPertemuan, pageNum, svgType, color }) => {
+  const isClass4 = initialChapterId.startsWith('c4-');
   
+  let pertemuan = initialPertemuan;
+  if (initialChapterId === 'c4-1') {
+    if (initialPertemuan === 'pertemuan-4') {
+      pertemuan = 'pertemuan-3'; // maps c4-1 pertemuan-4 to c5-1 pertemuan-3 illustrations
+    }
+  }
+  
+  const chapterId = initialChapterId === 'c4-1' ? 'c5-1' : initialChapterId === 'c4-2' ? 'c5-3' : initialChapterId === 'c4-3' ? 'c5-2' : initialChapterId;
+  const markerArrowId = `arrow-${chapterId}-${pertemuan}-${pageNum}`;
+
+  if (initialChapterId === 'c4-1' && initialPertemuan === 'pertemuan-3') {
+    // Custom illustrations for Perkalian & Pembagian s.d. 100
+    if (pageNum === 1) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#b45309" textAnchor="middle">Konsep Perkalian (Penjumlahan Berulang) ✖️</text>
+          <g transform="translate(60, 42)">
+            <rect x="0" y="0" width="40" height="30" rx="4" fill="#fef3c7" stroke="#b45309" strokeWidth="1.5" />
+            <text x="20" y="20" fontSize="12" textAnchor="middle">⭐⭐⭐⭐</text>
+            <rect x="60" y="0" width="40" height="30" rx="4" fill="#fef3c7" stroke="#b45309" strokeWidth="1.5" />
+            <text x="80" y="20" fontSize="12" textAnchor="middle">⭐⭐⭐⭐</text>
+            <rect x="120" y="0" width="40" height="30" rx="4" fill="#fef3c7" stroke="#b45309" strokeWidth="1.5" />
+            <text x="140" y="20" fontSize="12" textAnchor="middle">⭐⭐⭐⭐</text>
+          </g>
+          <text x="140" y="92" fontSize="10" fontWeight="bold" fill="#78350f" textAnchor="middle">3 Kelompok × 4 = 4 + 4 + 4 = 12</text>
+        </svg>
+      );
+    } else if (pageNum === 2) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#f0f9ff" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#0369a1" textAnchor="middle">Tabel Perkalian Dasar (Kunci Hitung Cepat) ⚡</text>
+          <g transform="translate(40, 38)">
+            <rect x="0" y="0" width="60" height="20" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1" />
+            <text x="30" y="13" fontSize="8" fontWeight="bold" fill="#0369a1" textAnchor="middle">7 × 5 = 35</text>
+            <rect x="70" y="0" width="60" height="20" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1" />
+            <text x="100" y="13" fontSize="8" fontWeight="bold" fill="#0369a1" textAnchor="middle">8 × 6 = 48</text>
+            <rect x="140" y="0" width="60" height="20" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1" />
+            <text x="170" y="13" fontSize="8" fontWeight="bold" fill="#0369a1" textAnchor="middle">9 × 9 = 81</text>
+            <rect x="0" y="25" width="60" height="20" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1" />
+            <text x="30" y="38" fontSize="8" fontWeight="bold" fill="#0369a1" textAnchor="middle">6 × 4 = 24</text>
+            <rect x="70" y="25" width="60" height="20" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1" />
+            <text x="100" y="38" fontSize="8" fontWeight="bold" fill="#0369a1" textAnchor="middle">7 × 8 = 56</text>
+            <rect x="140" y="25" width="60" height="20" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1" />
+            <text x="170" y="38" fontSize="8" fontWeight="bold" fill="#0369a1" textAnchor="middle">9 × 6 = 54</text>
+          </g>
+        </svg>
+      );
+    } else if (pageNum === 3) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#be185d" textAnchor="middle">Sifat Komutatif (Pertukaran) ⚖️</text>
+          <g transform="translate(30, 42)">
+            <text x="40" y="20" fontSize="14" fontWeight="bold" fill="#be185d">3 × 8 = 24</text>
+            <text x="110" y="20" fontSize="14" fontWeight="bold" fill="#475569">sama dengan</text>
+            <text x="180" y="20" fontSize="14" fontWeight="bold" fill="#be185d">8 × 3 = 24</text>
+          </g>
+          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#db2777" textAnchor="middle">Posisi dibalik, hasilnya tetap sama besar!</text>
+        </svg>
+      );
+    } else if (pageNum === 4) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="70" y="15" width="140" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="42" fontSize="16" fontWeight="black" fontFamily="monospace" textAnchor="end">12</text>
+          <text x="140" y="60" fontSize="16" fontWeight="black" fontFamily="monospace" textAnchor="end">4</text>
+          <text x="155" y="60" fontSize="16" fontWeight="black">×</text>
+          <line x1="85" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
+          <text x="140" y="86" fontSize="16" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">48</text>
+        </svg>
+      );
+    } else if (pageNum === 5) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#f5f3ff" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#6b21a8" textAnchor="middle">Trik Perkalian 10 & 100 🚀</text>
+          <text x="60" y="55" fontSize="12" fontWeight="black" fill="#6b21a8">15 × 10 = 150</text>
+          <text x="60" y="75" fontSize="12" fontWeight="black" fill="#6b21a8">15 × 100 = 1.500</text>
+          <text x="150" y="65" fontSize="9" fontWeight="bold" fill="#7c3aed" textAnchor="start">Cukup tambahkan angka 0 di belakang!</text>
+        </svg>
+      );
+    } else if (pageNum === 6) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">Konsep Pembagian (Pengurangan Berulang) ➗</text>
+          <g transform="translate(45, 42)">
+            <rect x="0" y="0" width="190" height="30" rx="4" fill="#dcfce7" stroke="#166534" strokeWidth="1.5" />
+            <text x="95" y="20" fontSize="12" textAnchor="middle">🍊🍊🍊🍊 │ 🍊🍊🍊🍊 │ 🍊🍊🍊🍊</text>
+          </g>
+          <text x="140" y="92" fontSize="10" fontWeight="bold" fill="#14532d" textAnchor="middle">12 Jeruk dibagi ke 3 piring = 4 jeruk per piring (12 ÷ 3 = 4)</text>
+        </svg>
+      );
+    } else if (pageNum === 7) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">Pembagian Habis Dibagi (Sisa 0) 🍰</text>
+          <text x="140" y="55" fontSize="14" fontWeight="bold" fill="#15803d" textAnchor="middle">24 ÷ 6 = 4</text>
+          <text x="140" y="80" fontSize="9" fontWeight="bold" fill="#166534" textAnchor="middle">Dikurangi 6 sebanyak 4 kali pas menyentuh angka 0!</text>
+        </svg>
+      );
+    } else if (pageNum === 8) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#c2410c" textAnchor="middle">Pembagian Bersisa (Ada Sisa) 🍎</text>
+          <text x="140" y="55" fontSize="14" fontWeight="bold" fill="#c2410c" textAnchor="middle">22 ÷ 5 = 4 sisa 2</text>
+          <text x="140" y="80" fontSize="9" fontWeight="bold" fill="#ea580c" textAnchor="middle">Karena 5 × 4 = 20, dan masih tersisa 2 buah apel!</text>
+        </svg>
+      );
+    } else if (pageNum === 9) {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="28" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">Hubungan Perkalian & Pembagian 🔄</text>
+          <g transform="translate(40, 42)">
+            <text x="30" y="20" fontSize="12" fontWeight="bold" fill="#991b1b" textAnchor="middle">7 × 8 = 56</text>
+            <text x="100" y="20" fontSize="12" fontWeight="bold" fill="#991b1b" textAnchor="middle">56 ÷ 8 = 7</text>
+          </g>
+          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#b91c1c" textAnchor="middle">Pembagian adalah kebalikan dari perkalian!</text>
+        </svg>
+      );
+    } else {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="32" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">Rangkuman Kasus Distribusi 📦</text>
+          <text x="40" y="55" fontSize="8" fontWeight="bold" fill="#475569">⭐ Perkalian: Menghitung gabungan kelompok barang</text>
+          <text x="40" y="70" fontSize="8" fontWeight="bold" fill="#475569">⭐ Pembagian: Membagi rata barang secara adil</text>
+          <text x="40" y="85" fontSize="8" fontWeight="bold" fill="#475569">⭐ Sisa: Menemukan kelebihan logistik yang tertinggal</text>
+        </svg>
+      );
+    }
+  }
+
+  if (initialChapterId === 'c4-1' && initialPertemuan === 'pertemuan-4') {
+    // Show money and mixed operation dynamic overlays for Class 4!
+    // Since it calls chapterId === c5-1, let's map these cases dynamically below by setting isClass4 = true
+  }
+
+  if (initialChapterId === 'c4-3') {
+    if (pertemuan === 'pertemuan-1') {
+      if (pageNum <= 5) {
+        return (
+          <svg viewBox="0 0 280 110" className="w-full h-auto">
+            <rect x="20" y="10" width="240" height="90" rx="8" fill="#f5f3ff" stroke="black" strokeWidth="1.5" />
+            <text x="140" y="28" fontSize="11" fontWeight="black" fill="#6b21a8" textAnchor="middle">Segi Banyak Beraturan ⭐</text>
+            <polygon points="140,35 160,50 160,75 140,90 120,75 120,50" fill="#d8b4fe" stroke="#6b21a8" strokeWidth="2" />
+            <text x="140" y="67" fontSize="8" fontWeight="bold" fill="#581c87" textAnchor="middle">Hexagon</text>
+          </svg>
+        );
+      } else {
+        return (
+          <svg viewBox="0 0 280 110" className="w-full h-auto">
+            <rect x="20" y="10" width="240" height="90" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
+            <text x="140" y="28" fontSize="11" fontWeight="black" fill="#c2410c" textAnchor="middle">Segi Banyak Tidak Beraturan 📐</text>
+            <polygon points="110,45 170,45 190,85 90,85" fill="#ffedd5" stroke="#ea580c" strokeWidth="2" />
+            <text x="140" y="70" fontSize="8" fontWeight="bold" fill="#7c2d12" textAnchor="middle">Trapesium</text>
+          </svg>
+        );
+      }
+    }
+    
+    if (pertemuan === 'pertemuan-2') {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="26" fontSize="10" fontWeight="black" fill="#1e40af" textAnchor="middle">Keliling Persegi Panjang 📏</text>
+          <rect x="100" y="38" width="80" height="40" fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
+          <text x="140" y="34" fontSize="8" fontWeight="black" fill="#1e3a8a" textAnchor="middle">panjang = 10 cm</text>
+          <text x="188" y="62" fontSize="8" fontWeight="black" fill="#1e3a8a">lebar = 5 cm</text>
+          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#1d4ed8" textAnchor="middle">Keliling = 2 × (10 + 5) = 30 cm</text>
+        </svg>
+      );
+    }
+    
+    if (pertemuan === 'pertemuan-3') {
+      return (
+        <svg viewBox="0 0 280 110" className="w-full h-auto">
+          <rect x="20" y="10" width="240" height="90" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+          <text x="140" y="26" fontSize="10" fontWeight="black" fill="#166534" textAnchor="middle">Luas Segitiga 🔺</text>
+          <polygon points="140,38 180,78 100,78" fill="#dcfce7" stroke="#16a34a" strokeWidth="2" />
+          <line x1="140" y1="38" x2="140" y2="78" stroke="#16a34a" strokeWidth="1.5" strokeDasharray="3" />
+          <text x="140" y="88" fontSize="8" fontWeight="black" fill="#14532d" textAnchor="middle">alas = 8 cm, tinggi = 6 cm</text>
+          <text x="140" y="98" fontSize="9" fontWeight="bold" fill="#15803d" textAnchor="middle">Luas = 1/2 × 8 × 6 = 24 cm²</text>
+        </svg>
+      );
+    }
+  }
+
   // ==========================================
   // BAB 1: BILANGAN CACAH S.D. 100.000 (c5-1)
   // ==========================================
   if (chapterId === 'c5-1') {
     if (pertemuan === 'pertemuan-1') {
+      // Pertemuan 1: Membaca & Nilai Tempat
       // Pertemuan 1: Membaca & Nilai Tempat
       switch (pageNum) {
         case 1: // Selamat Datang
@@ -38,8 +249,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <rect x="30" y="20" width="220" height="70" rx="10" fill="#e8eaf6" stroke="black" strokeWidth="2" />
               <rect x="30" y="20" width="220" height="15" rx="4" fill="#3f51b5" stroke="black" strokeWidth="2" />
               <text x="140" y="31" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">DESA PADI</text>
-              <text x="140" y="62" fontSize="20" fontWeight="black" fill="#1a237e" textAnchor="middle">85.420 kg Padi 🌾</text>
-              <text x="140" y="82" fontSize="8" fontWeight="bold" fill="#475569" textAnchor="middle">Selamat Datang di Dunia Angka Besar!</text>
+              <text x="140" y="62" fontSize="20" fontWeight="black" fill="#1a237e" textAnchor="middle">{isClass4 ? "8.542 kg Padi 🌾" : "85.420 kg Padi 🌾"}</text>
+              <text x="140" y="82" fontSize="8" fontWeight="bold" fill="#475569" textAnchor="middle">{isClass4 ? "Selamat Datang di Dunia Bilangan s.d 10.000!" : "Selamat Datang di Dunia Angka Besar!"}</text>
             </svg>
           );
         case 2: // Pemisah Ribuan (Titik)
@@ -48,7 +259,7 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <rect x="40" y="15" width="200" height="80" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
               <text x="140" y="35" fontSize="14" fontWeight="black" fill="#b45309" textAnchor="middle">Pola Titik Ribuan:</text>
               <text x="140" y="65" fontSize="22" fontWeight="black" fill="#78350f" textAnchor="middle">
-                85<tspan fill="#e11d48" fontSize="26">.</tspan>420
+                {isClass4 ? <>8<tspan fill="#e11d48" fontSize="26">.</tspan>542</> : <>85<tspan fill="#e11d48" fontSize="26">.</tspan>420</>}
               </text>
               <text x="140" y="85" fontSize="8" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Titik memisahkan kelas Ribuan dengan Ratusan</text>
             </svg>
@@ -58,17 +269,17 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="30" y="20" width="220" height="70" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
               <text x="140" y="42" fontSize="11" fontWeight="bold" fill="#166534" textAnchor="middle">Membaca Bilangan:</text>
-              <text x="140" y="65" fontSize="15" fontWeight="black" fill="#14532d" textAnchor="middle">93.500</text>
-              <text x="140" y="82" fontSize="9" fontWeight="bold" fill="#15803d" textAnchor="middle">"Sembilan puluh tiga ribu lima ratus"</text>
+              <text x="140" y="65" fontSize="15" fontWeight="black" fill="#14532d" textAnchor="middle">{isClass4 ? "9.350" : "93.500"}</text>
+              <text x="140" y="82" fontSize="9" fontWeight="bold" fill="#15803d" textAnchor="middle">{isClass4 ? '"Sembilan ribu tiga ratus lima puluh"' : '"Sembilan puluh tiga ribu lima ratus"'}</text>
             </svg>
           );
         case 4: // Menulis Bilangan besar
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="25" y="15" width="230" height="80" rx="8" fill="#faf5ff" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="35" fontSize="9" fontWeight="bold" fill="#6b21a8" textAnchor="middle">Tulis "enam puluh dua ribu delapan ratus":</text>
+              <text x="140" y="35" fontSize="9" fontWeight="bold" fill="#6b21a8" textAnchor="middle">{isClass4 ? "Tulis 'enam ribu dua ratus delapan puluh':" : "Tulis 'enam puluh dua ribu delapan ratus':"}</text>
               <path d="M 50,50 L 230,50" stroke="#a855f7" strokeWidth="2" strokeDasharray="3" />
-              <text x="140" y="75" fontSize="22" fontWeight="black" fill="#581c87" textAnchor="middle">62.800</text>
+              <text x="140" y="75" fontSize="22" fontWeight="black" fill="#581c87" textAnchor="middle">{isClass4 ? "6.280" : "62.800"}</text>
             </svg>
           );
         case 5: // Konsep Nilai Tempat
@@ -117,18 +328,18 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <rect x="40" y="15" width="200" height="80" rx="8" fill="#eef2ff" stroke="black" strokeWidth="1.5" />
               <rect x="40" y="15" width="200" height="15" rx="4" fill="#3f51b5" stroke="black" strokeWidth="1.5" />
               <text x="140" y="26" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">KAMAR RAJA</text>
-              <text x="140" y="52" fontSize="18" fontWeight="black" fill="#1e1b4b" textAnchor="middle">Puluh Ribuan 👑</text>
-              <text x="140" y="78" fontSize="10" fontWeight="bold" fill="#312e81" textAnchor="middle">Nilai digit × 10.000 (8 → 80.000)</text>
+              <text x="140" y="52" fontSize="18" fontWeight="black" fill="#1e1b4b" textAnchor="middle">{isClass4 ? "Ribuan 👑" : "Puluh Ribuan 👑"}</text>
+              <text x="140" y="78" fontSize="10" fontWeight="bold" fill="#312e81" textAnchor="middle">{isClass4 ? "Nilai digit × 1.000 (8 → 8.000)" : "Nilai digit × 10.000 (8 → 80.000)"}</text>
             </svg>
           );
         case 9: // Mari Berlatih Nilai Tempat
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="15" y="10" width="250" height="90" rx="8" fill="#fdf8f5" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="30" fontSize="11" fontWeight="black" fill="#7c2d12" textAnchor="middle">Uraian 67.245:</text>
-              <text x="140" y="55" fontSize="12" fontWeight="bold" fill="#431407" textAnchor="middle">60.000 + 7.000 + 200 + 40 + 5</text>
+              <text x="140" y="30" fontSize="11" fontWeight="black" fill="#7c2d12" textAnchor="middle">{isClass4 ? "Uraian 6.745:" : "Uraian 67.245:"}</text>
+              <text x="140" y="55" fontSize="12" fontWeight="bold" fill="#431407" textAnchor="middle">{isClass4 ? "6.000 + 700 + 40 + 5" : "60.000 + 7.000 + 200 + 40 + 5"}</text>
               <line x1="30" y1="65" x2="250" y2="65" stroke="black" strokeWidth="1" />
-              <text x="140" y="85" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Jumlah Pas = 67.245 ✅</text>
+              <text x="140" y="85" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">{isClass4 ? "Jumlah Pas = 6.745 ✅" : "Jumlah Pas = 67.245 ✅"}</text>
             </svg>
           );
         case 10: // Rangkuman & Kuis Mini
@@ -136,8 +347,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="20" y="10" width="240" height="90" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
               <text x="140" y="32" fontSize="12" fontWeight="black" fill="#991b1b" textAnchor="middle">🎯 KUIS MINI 🎯</text>
-              <text x="140" y="55" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">Tulis "lima puluh empat ribu seratus delapan":</text>
-              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">54.108 🏆</text>
+              <text x="140" y="55" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">{isClass4 ? "Tulis 'lima ribu empat ratus delapan':" : "Tulis 'lima puluh empat ribu seratus delapan':"}</text>
+              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">{isClass4 ? "5.408 🏆" : "54.108 🏆"}</text>
             </svg>
           );
         default:
@@ -174,20 +385,20 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="25" y="15" width="230" height="80" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#c2410c" textAnchor="middle">Bandingkan 85.000 dengan 79.000:</text>
-              <text x="75" y="65" fontSize="18" fontWeight="black" fill="#475569"><tspan fill="#ea580c">8</tspan>5.000</text>
+              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#c2410c" textAnchor="middle">{isClass4 ? "Bandingkan 8.500 dengan 7.900:" : "Bandingkan 85.000 dengan 79.000:"}</text>
+              <text x="75" y="65" fontSize="18" fontWeight="black" fill="#475569">{isClass4 ? <><tspan fill="#ea580c">8</tspan>.500</> : <><tspan fill="#ea580c">8</tspan>5.000</>}</text>
               <text x="140" y="65" fontSize="18" fontWeight="black" fill="#ea580c" textAnchor="middle">&gt;</text>
-              <text x="205" y="65" fontSize="18" fontWeight="black" fill="#475569"><tspan fill="#94a3b8">7</tspan>9.000</text>
-              <text x="140" y="88" fontSize="8" fontWeight="bold" fill="#7c2d12" textAnchor="middle">Lihat digit puluh ribuan: 8 &gt; 7. Otomatis menang!</text>
+              <text x="205" y="65" fontSize="18" fontWeight="black" fill="#475569">{isClass4 ? <><tspan fill="#94a3b8">7</tspan>.900</> : <><tspan fill="#94a3b8">7</tspan>9.000</>}</text>
+              <text x="140" y="88" fontSize="8" fontWeight="bold" fill="#7c2d12" textAnchor="middle">{isClass4 ? "Lihat digit ribuan: 8 > 7. Otomatis menang!" : "Lihat digit puluh ribuan: 8 > 7. Otomatis menang!"}</text>
             </svg>
           );
         case 4: // Jika Digit Pertama Sama
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="20" y="15" width="240" height="80" rx="8" fill="#fdf2f8" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#be185d" textAnchor="middle">Bandingkan 54.350 dengan 54.380:</text>
-              <text x="140" y="55" fontSize="11" fontWeight="bold" fill="#475569" textAnchor="middle">Puluh Ribu (5=5), Ribu (4=4), Ratus (3=3)</text>
-              <text x="140" y="78" fontSize="13" fontWeight="black" fill="#be185d" textAnchor="middle">Puluhan: 5 <tspan fill="#db2777">&lt;</tspan> 8  →  54.350 &lt; 54.380</text>
+              <text x="140" y="32" fontSize="9" fontWeight="bold" fill="#be185d" textAnchor="middle">{isClass4 ? "Bandingkan 5.435 dengan 5.438:" : "Bandingkan 54.350 dengan 54.380:"}</text>
+              <text x="140" y="55" fontSize="11" fontWeight="bold" fill="#475569" textAnchor="middle">{isClass4 ? "Ribu (5=5), Ratus (4=4), Puluh (3=3)" : "Puluh Ribu (5=5), Ribu (4=4), Ratus (3=3)"}</text>
+              <text x="140" y="78" fontSize="13" fontWeight="black" fill="#be185d" textAnchor="middle">{isClass4 ? <>Satuan: 5 <tspan fill="#db2777">&lt;</tspan> 8  →  5.435 &lt; 5.438</> : <>Puluhan: 5 <tspan fill="#db2777">&lt;</tspan> 8  →  54.350 &lt; 54.380</>}</text>
             </svg>
           );
         case 5: // Mengurutkan dari Terkecil
@@ -196,13 +407,13 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Mengurutkan Naik 📈</text>
               <g transform="translate(40, 30)">
                 <rect x="0" y="40" width="50" height="20" rx="4" fill="#a5f3fc" stroke="black" strokeWidth="1.5" />
-                <text x="25" y="53" fontSize="9" fontWeight="black" textAnchor="middle">12.000</text>
+                <text x="25" y="53" fontSize="9" fontWeight="black" textAnchor="middle">{isClass4 ? "1.200" : "12.000"}</text>
                 
                 <rect x="65" y="20" width="50" height="40" rx="4" fill="#67e8f9" stroke="black" strokeWidth="1.5" />
-                <text x="90" y="43" fontSize="9" fontWeight="black" textAnchor="middle">24.000</text>
+                <text x="90" y="43" fontSize="9" fontWeight="black" textAnchor="middle">{isClass4 ? "2.400" : "24.000"}</text>
                 
                 <rect x="130" y="0" width="50" height="60" rx="4" fill="#22d3ee" stroke="black" strokeWidth="1.5" />
-                <text x="155" y="33" fontSize="9" fontWeight="black" textAnchor="middle">35.000</text>
+                <text x="155" y="33" fontSize="9" fontWeight="black" textAnchor="middle">{isClass4 ? "3.500" : "35.000"}</text>
               </g>
             </svg>
           );
@@ -212,13 +423,13 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <text x="140" y="20" fontSize="10" fontWeight="bold" fill="#475569" textAnchor="middle">Mengurutkan Turun 📉</text>
               <g transform="translate(40, 30)">
                 <rect x="0" y="0" width="50" height="60" rx="4" fill="#fbcfe8" stroke="black" strokeWidth="1.5" />
-                <text x="25" y="33" fontSize="9" fontWeight="black" textAnchor="middle">90.000</text>
+                <text x="25" y="33" fontSize="9" fontWeight="black" textAnchor="middle">{isClass4 ? "9.000" : "90.000"}</text>
                 
                 <rect x="65" y="20" width="50" height="40" rx="4" fill="#f9a8d4" stroke="black" strokeWidth="1.5" />
-                <text x="90" y="43" fontSize="9" fontWeight="black" textAnchor="middle">80.000</text>
+                <text x="90" y="43" fontSize="9" fontWeight="black" textAnchor="middle">{isClass4 ? "8.000" : "80.000"}</text>
                 
                 <rect x="130" y="40" width="50" height="20" rx="4" fill="#f472b6" stroke="black" strokeWidth="1.5" />
-                <text x="155" y="53" fontSize="9" fontWeight="black" textAnchor="middle">70.000</text>
+                <text x="155" y="53" fontSize="9" fontWeight="black" textAnchor="middle">{isClass4 ? "7.000" : "70.000"}</text>
               </g>
             </svg>
           );
@@ -232,11 +443,11 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
                   <line x1={cx} y1="50" x2={cx} y2="60" stroke="black" strokeWidth="1.5" />
                   <circle cx={cx} cy="55" r="3.5" fill={idx === 2 ? '#3b82f6' : 'white'} stroke="black" />
                   <text x={cx} y="75" fontSize="8" fontWeight="black" fill="#475569" textAnchor="middle">
-                    {idx * 5 + 25}.000
+                    {isClass4 ? (idx * 500 + 2500).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") : (idx * 5 + 25) + ".000"}
                   </text>
                 </g>
               ))}
-              <text x="140" y="94" fontSize="8" fontWeight="bold" fill="#3b82f6" textAnchor="middle">Titik biru berada di posisi 35.000</text>
+              <text x="140" y="94" fontSize="8" fontWeight="bold" fill="#3b82f6" textAnchor="middle">{isClass4 ? "Titik biru berada di posisi 3.500" : "Titik biru berada di posisi 35.000"}</text>
             </svg>
           );
         case 8: // Pola Bilangan (Deret)
@@ -251,11 +462,15 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
                 {[10, 15, 20, 25].map((val, idx) => (
                   <g key={idx} transform={`translate(${idx * 65}, 0)`}>
                     <circle cx="20" cy="30" r="14" fill="#eff6ff" stroke="black" strokeWidth="1.5" />
-                    <text x="20" y="34" fontSize="9" fontWeight="black" fill="#1e3a8a" textAnchor="middle">{val}.000</text>
+                    <text x="20" y="34" fontSize="9" fontWeight="black" fill="#1e3a8a" textAnchor="middle">
+                      {isClass4 ? (val * 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") : val + ".000"}
+                    </text>
                     {idx < 3 && (
                       <g>
                         <path d="M 36,20 Q 52,5 68,20" fill="none" stroke="#2563eb" strokeWidth="1.5" markerEnd={`url(#arrow-${markerArrowId})`} />
-                        <text x="52" y="5" fontSize="7" fontWeight="black" fill="#2563eb" textAnchor="middle">+5.000</text>
+                        <text x="52" y="5" fontSize="7" fontWeight="black" fill="#2563eb" textAnchor="middle">
+                          {isClass4 ? "+500" : "+5.000"}
+                        </text>
                       </g>
                     )}
                   </g>
@@ -267,9 +482,9 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="25" y="15" width="230" height="80" rx="8" fill="#fafaf9" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="35" fontSize="9" fontWeight="bold" fill="#44403c" textAnchor="middle">Urutkan dari terkecil: 45.000, 54.000, 42.500</text>
+              <text x="140" y="35" fontSize="9" fontWeight="bold" fill="#44403c" textAnchor="middle">{isClass4 ? "Urutkan dari terkecil: 4.250, 4.500, 5.400" : "Urutkan dari terkecil: 45.000, 54.000, 42.500"}</text>
               <line x1="45" y1="46" x2="235" y2="46" stroke="black" strokeWidth="1" strokeDasharray="3" />
-              <text x="140" y="70" fontSize="12" fontWeight="black" fill="#16a34a" textAnchor="middle">42.500 &lt; 45.000 &lt; 54.000 ✅</text>
+              <text x="140" y="70" fontSize="12" fontWeight="black" fill="#16a34a" textAnchor="middle">{isClass4 ? "4.250 < 4.500 < 5.400 ✅" : "42.500 < 45.000 < 54.000 ✅"}</text>
             </svg>
           );
         case 10: // Rangkuman Pertemuan 2
@@ -277,8 +492,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="20" y="10" width="240" height="90" rx="10" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
               <text x="140" y="34" fontSize="12" fontWeight="black" fill="#ca8a04" textAnchor="middle">🎯 TANTANGAN MINI 🎯</text>
-              <text x="140" y="55" fontSize="8" fontWeight="bold" fill="#374151" textAnchor="middle">Lengkapi deret: 95.000, 90.000, 85.000, ..., 75.000</text>
-              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">80.000 🏆</text>
+              <text x="140" y="55" fontSize="8" fontWeight="bold" fill="#374151" textAnchor="middle">{isClass4 ? "Lengkapi deret: 9.500, 9.000, 8.500, ..., 7.500" : "Lengkapi deret: 95.000, 90.000, 85.000, ..., 75.000"}</text>
+              <text x="140" y="85" fontSize="22" fontWeight="black" fill="#22c55e" textAnchor="middle">{isClass4 ? "8.000 🏆" : "80.000 🏆"}</text>
             </svg>
           );
         default:
@@ -293,22 +508,22 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="80" y="15" width="120" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-              <text x="155" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">45.200</text>
-              <text x="155" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">38.400</text>
+              <text x="155" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "4.520" : "45.200"}</text>
+              <text x="155" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "3.840" : "38.400"}</text>
               <text x="175" y="58" fontSize="14" fontWeight="black">+</text>
               <line x1="95" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
-              <text x="155" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">83.600</text>
+              <text x="155" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">{isClass4 ? "8.360" : "83.600"}</text>
             </svg>
           );
         case 2: // Pengurangan Bersusun
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="80" y="15" width="120" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-              <text x="155" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">75.000</text>
-              <text x="155" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">28.500</text>
+              <text x="155" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "7.500" : "75.000"}</text>
+              <text x="155" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "2.850" : "28.500"}</text>
               <text x="175" y="58" fontSize="14" fontWeight="black">-</text>
               <line x1="95" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
-              <text x="155" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#991b1b" textAnchor="end">46.500</text>
+              <text x="155" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#991b1b" textAnchor="end">{isClass4 ? "4.650" : "46.500"}</text>
             </svg>
           );
         case 3: // Perkalian Bersusun
@@ -317,7 +532,7 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <rect x="40" y="15" width="200" height="80" rx="8" fill="#fff7ed" stroke="black" strokeWidth="1.5" />
               <text x="140" y="38" fontSize="12" fontWeight="bold" fill="#c2410c" textAnchor="middle">Trik Kali Cepat:</text>
               <text x="140" y="60" fontSize="13" fontWeight="black" fill="#7c2d12" textAnchor="middle">15 × 6 = 90</text>
-              <text x="140" y="82" fontSize="11" fontWeight="bold" fill="#ca8a04" textAnchor="middle">Tempel 3 nol di belakang → 90.000 🪙</text>
+              <text x="140" y="82" fontSize="11" fontWeight="bold" fill="#ca8a04" textAnchor="middle">{isClass4 ? "Tempel 2 nol di belakang → 9.000 🪙" : "Tempel 3 nol di belakang → 90.000 🪙"}</text>
             </svg>
           );
         case 4: // Pembagian Bersusun (Porogapit)
@@ -326,8 +541,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <text x="65" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">8</text>
               <path d="M 85,38 L 95,38 L 95,70" fill="none" stroke="black" strokeWidth="2" />
               <line x1="95" y1="38" x2="175" y2="38" stroke="black" strokeWidth="2" />
-              <text x="105" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">72.000</text>
-              <text x="105" y="30" fontSize="16" fontWeight="black" fill="#166534" fontFamily="monospace">9.000</text>
+              <text x="105" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">{isClass4 ? "7.200" : "72.000"}</text>
+              <text x="105" y="30" fontSize="16" fontWeight="black" fill="#166534" fontFamily="monospace">{isClass4 ? "900" : "9.000"}</text>
             </svg>
           );
         case 5: // Hitung Campuran (KABATAKU)
@@ -335,8 +550,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="20" y="15" width="240" height="80" rx="8" fill="#fdf4ff" stroke="black" strokeWidth="1.5" />
               <text x="140" y="34" fontSize="10" fontWeight="bold" fill="#701a75" textAnchor="middle">Urutan KABATAKU: Kurung () → Kali/Bagi → Tambah/Kurang</text>
-              <text x="140" y="58" fontSize="12" fontWeight="black" fill="#4a044e" textAnchor="middle">50.000 - 3 × 12.000</text>
-              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">50.000 - 36.000 = 14.000 🔄</text>
+              <text x="140" y="58" fontSize="12" fontWeight="black" fill="#4a044e" textAnchor="middle">{isClass4 ? "5.000 - 3 × 1.200" : "50.000 - 3 × 12.000"}</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#166534" textAnchor="middle">{isClass4 ? "5.000 - 3.600 = 1.400 🔄" : "50.000 - 36.000 = 14.000 🔄"}</text>
             </svg>
           );
         case 6: // Uang Rupiah
@@ -345,12 +560,12 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
               <g transform="translate(30, 20)">
                 <rect x="0" y="0" width="100" height="45" rx="4" fill="#e0e7ff" stroke="black" strokeWidth="1.5" />
                 <rect x="0" y="0" width="100" height="10" rx="2" fill="#818cf8" stroke="black" strokeWidth="1.5" />
-                <text x="50" y="30" fontSize="13" fontWeight="black" fill="#1e1b4b" textAnchor="middle">Rp50.000</text>
+                <text x="50" y="30" fontSize="13" fontWeight="black" fill="#1e1b4b" textAnchor="middle">{isClass4 ? "Rp2.000" : "Rp50.000"}</text>
               </g>
               <g transform="translate(150, 20)">
                 <rect x="0" y="0" width="100" height="45" rx="4" fill="#fee2e2" stroke="black" strokeWidth="1.5" />
                 <rect x="0" y="0" width="100" height="10" rx="2" fill="#f87171" stroke="black" strokeWidth="1.5" />
-                <text x="50" y="30" fontSize="13" fontWeight="black" fill="#7f1d1d" textAnchor="middle">Rp100.000</text>
+                <text x="50" y="30" fontSize="13" fontWeight="black" fill="#7f1d1d" textAnchor="middle">{isClass4 ? "Rp10.000" : "Rp100.000"}</text>
               </g>
               <text x="140" y="90" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">Lembaran Uang Rupiah Baru</text>
             </svg>
@@ -360,11 +575,11 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="30" y="15" width="220" height="80" rx="10" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
               <text x="50" y="40" fontSize="11" fontWeight="bold" fill="#334155">Bayar:</text>
-              <text x="160" y="40" fontSize="11" fontWeight="black" fill="#0f172a">Rp100.000</text>
+              <text x="160" y="40" fontSize="11" fontWeight="black" fill="#0f172a">{isClass4 ? "Rp10.000" : "Rp100.000"}</text>
               <text x="50" y="60" fontSize="11" fontWeight="bold" fill="#334155">Belanja:</text>
-              <text x="160" y="60" fontSize="11" fontWeight="black" fill="#991b1b">Rp75.000</text>
+              <text x="160" y="60" fontSize="11" fontWeight="black" fill="#991b1b">{isClass4 ? "Rp7.500" : "Rp75.000"}</text>
               <line x1="45" y1="68" x2="235" y2="68" stroke="black" strokeWidth="1.5" />
-              <text x="50" y="85" fontSize="11" fontWeight="black" fill="#166534">Kembalian = Rp25.000 🛍️</text>
+              <text x="50" y="85" fontSize="11" fontWeight="black" fill="#166534">{isClass4 ? "Kembalian = Rp2.500 🛍️" : "Kembalian = Rp25.000 🛍️"}</text>
             </svg>
           );
         case 8: // Soal Cerita Pertanian
@@ -372,20 +587,20 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="25" y="15" width="230" height="80" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
               <text x="40" y="40" fontSize="10" fontWeight="bold" fill="#166534">Total Panen:</text>
-              <text x="150" y="40" fontSize="10" fontWeight="black" fill="#14532d">20 karung × 50 kg = 1.000 kg</text>
+              <text x="150" y="40" fontSize="10" fontWeight="black" fill="#14532d">{isClass4 ? "20 karung × 5 kg = 100 kg" : "20 karung × 50 kg = 1.000 kg"}</text>
               <text x="40" y="60" fontSize="10" fontWeight="bold" fill="#166534">Bagi Warga:</text>
-              <text x="150" y="60" fontSize="10" fontWeight="black" fill="#991b1b">-300 kg</text>
+              <text x="150" y="60" fontSize="10" fontWeight="black" fill="#991b1b">{isClass4 ? "-30 kg" : "-300 kg"}</text>
               <line x1="35" y1="68" x2="245" y2="68" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="85" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">Sisa Beras Pak Tani = 700 kg 🌾</text>
+              <text x="140" y="85" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">{isClass4 ? "Sisa Beras Pak Tani = 70 kg 🌾" : "Sisa Beras Pak Tani = 700 kg 🌾"}</text>
             </svg>
           );
         case 9: // Cara Mengerjakan Soal Kompleks
           return (
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="20" y="15" width="240" height="80" rx="8" fill="#fffbeb" stroke="black" strokeWidth="1.5" />
-              <text x="140" y="35" fontSize="10" fontWeight="bold" fill="#713f12" textAnchor="middle">Belanja: (2 × Rp20.000) + Rp35.000 = Rp75.000</text>
-              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#713f12" textAnchor="middle">Bayar: Rp100.000</text>
-              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">Kembalian = Rp25.000 ✅</text>
+              <text x="140" y="35" fontSize="10" fontWeight="bold" fill="#713f12" textAnchor="middle">{isClass4 ? "Belanja: (2 × Rp2.000) + Rp3.500 = Rp7.500" : "Belanja: (2 × Rp20.000) + Rp35.000 = Rp75.000"}</text>
+              <text x="140" y="58" fontSize="10" fontWeight="bold" fill="#713f12" textAnchor="middle">{isClass4 ? "Bayar: Rp10.000" : "Bayar: Rp100.000"}</text>
+              <text x="140" y="82" fontSize="12" fontWeight="black" fill="#22c55e" textAnchor="middle">{isClass4 ? "Kembalian = Rp2.500 ✅" : "Kembalian = Rp25.000 ✅"}</text>
             </svg>
           );
         case 10: // Rangkuman Bab 1
@@ -393,8 +608,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
             <svg viewBox="0 0 280 110" className="w-full h-auto">
               <rect x="30" y="15" width="220" height="80" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
               <text x="140" y="38" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">🎯 TANTANGAN AKHIR 🎯</text>
-              <text x="140" y="60" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">Belanja 5 kantong benih @Rp15.000, Bayar Rp80.000:</text>
-              <text x="140" y="85" fontSize="15" fontWeight="black" fill="#22c55e" textAnchor="middle">Kembalian = Rp5.000 🏆</text>
+              <text x="140" y="60" fontSize="9" fontWeight="bold" fill="#374151" textAnchor="middle">{isClass4 ? "Belanja 5 kantong benih @Rp1.500, Bayar Rp8.000:" : "Belanja 5 kantong benih @Rp15.000, Bayar Rp80.000:"}</text>
+              <text x="140" y="85" fontSize="15" fontWeight="black" fill="#22c55e" textAnchor="middle">{isClass4 ? "Kembalian = Rp500 🏆" : "Kembalian = Rp5.000 🏆"}</text>
             </svg>
           );
         default:
@@ -1129,45 +1344,75 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
   // DEFAULT: If chapterId is c5-1 (Bilangan Cacah s.d. 100.000)
   // or fallback to generic types (compatible with generic fallback)
   switch (svgType) {
-    case 'intro': // Welcome to Desa Padi, showing big number 85.420
+    case 'intro': // Welcome to Desa Padi, showing big number 8.542 / 85.420
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="40" y="25" width="200" height="50" rx="8" fill="#e8eaf6" stroke="black" strokeWidth="2.5" />
           <rect x="40" y="25" width="200" height="15" rx="4" fill="#3f51b5" stroke="black" strokeWidth="2" />
           <text x="140" y="36" fontSize="9" fontWeight="black" fill="white" textAnchor="middle">NILAI BILANGAN</text>
-          <text x="140" y="65" fontSize="22" fontWeight="black" fill="#1a237e" textAnchor="middle">85.420</text>
-          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">Dibaca: Delapan puluh lima ribu empat ratus dua puluh</text>
+          <text x="140" y="65" fontSize="22" fontWeight="black" fill="#1a237e" textAnchor="middle">{isClass4 ? "8.542" : "85.420"}</text>
+          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#475569" textAnchor="middle">
+            {isClass4 ? "Dibaca: Delapan ribu lima ratus empat puluh dua" : "Dibaca: Delapan puluh lima ribu empat ratus dua puluh"}
+          </text>
         </svg>
       );
     case 'variable': // Place value blocks
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
-          {['PR', 'R', 'Ra', 'P', 'S'].map((val, idx) => (
-            <g key={idx} transform={`translate(${idx * 52 + 12}, 25)`}>
-              <rect x="0" y="0" width="46" height="46" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
-              <rect x="0" y="0" width="46" height="12" rx="4" fill="#22c55e" stroke="black" strokeWidth="1.5" />
-              <text x="23" y="9" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">{val}</text>
-              <text x="23" y="32" fontSize="16" fontWeight="black" fill="#166534" textAnchor="middle">
-                {idx === 0 ? '8' : idx === 1 ? '5' : idx === 2 ? '4' : idx === 3 ? '2' : '0'}
-              </text>
-            </g>
-          ))}
-          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#64748b" textAnchor="middle">PR: Puluh Ribu, R: Ribu, Ra: Ratus, P: Puluh, S: Satuan</text>
+          {isClass4 ? (
+            ['R', 'Ra', 'P', 'S'].map((val, idx) => (
+              <g key={idx} transform={`translate(${idx * 60 + 26}, 25)`}>
+                <rect x="0" y="0" width="46" height="46" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="46" height="12" rx="4" fill="#22c55e" stroke="black" strokeWidth="1.5" />
+                <text x="23" y="9" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">{val}</text>
+                <text x="23" y="32" fontSize="16" fontWeight="black" fill="#166534" textAnchor="middle">
+                  {idx === 0 ? '8' : idx === 1 ? '5' : idx === 2 ? '4' : '2'}
+                </text>
+              </g>
+            ))
+          ) : (
+            ['PR', 'R', 'Ra', 'P', 'S'].map((val, idx) => (
+              <g key={idx} transform={`translate(${idx * 52 + 12}, 25)`}>
+                <rect x="0" y="0" width="46" height="46" rx="8" fill="#f0fdf4" stroke="black" strokeWidth="1.5" />
+                <rect x="0" y="0" width="46" height="12" rx="4" fill="#22c55e" stroke="black" strokeWidth="1.5" />
+                <text x="23" y="9" fontSize="8" fontWeight="black" fill="white" textAnchor="middle">{val}</text>
+                <text x="23" y="32" fontSize="16" fontWeight="black" fill="#166534" textAnchor="middle">
+                  {idx === 0 ? '8' : idx === 1 ? '5' : idx === 2 ? '4' : idx === 3 ? '2' : '0'}
+                </text>
+              </g>
+            ))
+          )}
+          <text x="140" y="92" fontSize="9" fontWeight="bold" fill="#64748b" textAnchor="middle">
+            {isClass4 ? "R: Ribu, Ra: Ratus, P: Puluh, S: Satuan" : "PR: Puluh Ribu, R: Ribu, Ra: Ratus, P: Puluh, S: Satuan"}
+          </text>
         </svg>
       );
     case 'equation': // Place value chart detail
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="30" y="15" width="220" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-          <text x="140" y="38" fontSize="11" fontWeight="black" fill="#1e293b" textAnchor="middle">Uraian Nilai Tempat 85.420:</text>
+          <text x="140" y="38" fontSize="11" fontWeight="black" fill="#1e293b" textAnchor="middle">
+            {isClass4 ? "Uraian Nilai Tempat 8.542:" : "Uraian Nilai Tempat 85.420:"}
+          </text>
           <line x1="50" y1="46" x2="230" y2="46" stroke="black" strokeWidth="1" />
-          <text x="50" y="65" fontSize="10" fontWeight="bold" fill="#475569">8 Puluh Ribuan = 80.000</text>
-          <text x="50" y="82" fontSize="10" fontWeight="bold" fill="#475569">5 Ribuan = 5.000</text>
-          <text x="170" y="65" fontSize="10" fontWeight="bold" fill="#475569">4 Ratusan = 400</text>
-          <text x="170" y="82" fontSize="10" fontWeight="bold" fill="#475569">2 Puluhan = 20</text>
+          {isClass4 ? (
+            <>
+              <text x="50" y="65" fontSize="10" fontWeight="bold" fill="#475569">8 Ribuan = 8.000</text>
+              <text x="50" y="82" fontSize="10" fontWeight="bold" fill="#475569">5 Ratusan = 500</text>
+              <text x="170" y="65" fontSize="10" fontWeight="bold" fill="#475569">4 Puluhan = 40</text>
+              <text x="170" y="82" fontSize="10" fontWeight="bold" fill="#475569">2 Satuan = 2</text>
+            </>
+          ) : (
+            <>
+              <text x="50" y="65" fontSize="10" fontWeight="bold" fill="#475569">8 Puluh Ribuan = 80.000</text>
+              <text x="50" y="82" fontSize="10" fontWeight="bold" fill="#475569">5 Ribuan = 5.000</text>
+              <text x="170" y="65" fontSize="10" fontWeight="bold" fill="#475569">4 Ratusan = 400</text>
+              <text x="170" y="82" fontSize="10" fontWeight="bold" fill="#475569">2 Puluhan = 20</text>
+            </>
+          )}
         </svg>
       );
-    case 'addition': // Comparison scale 75.200 > 75.100
+    case 'addition': // Comparison scale 7.520 > 7.100 / 75.200 > 75.100
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <path d="M 120,95 L 140,65 L 160,95 Z" fill="#94a3b8" stroke="black" strokeWidth="2" />
@@ -1175,10 +1420,10 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
           <line x1="50" y1="65" x2="230" y2="65" stroke="black" strokeWidth="4" strokeLinecap="round" />
           <line x1="75" y1="65" x2="75" y2="45" stroke="black" strokeWidth="2" />
           <rect x="45" y="20" width="60" height="25" rx="6" fill="#dcfce7" stroke="black" strokeWidth="2" />
-          <text x="75" y="37" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">75.200</text>
+          <text x="75" y="37" fontSize="11" fontWeight="black" fill="#166534" textAnchor="middle">{isClass4 ? "7.520" : "75.200"}</text>
           <line x1="205" y1="65" x2="205" y2="45" stroke="black" strokeWidth="2" />
           <rect x="175" y="20" width="60" height="25" rx="6" fill="#fee2e2" stroke="black" strokeWidth="2" />
-          <text x="205" y="37" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">75.100</text>
+          <text x="205" y="37" fontSize="11" fontWeight="black" fill="#991b1b" textAnchor="middle">{isClass4 ? "7.100" : "75.100"}</text>
           <text x="140" y="42" fontSize="20" fontWeight="black" fill={color} textAnchor="middle">&gt;</text>
         </svg>
       );
@@ -1187,37 +1432,50 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <line x1="20" y1="60" x2="260" y2="60" stroke="black" strokeWidth="2" strokeLinecap="round" />
           <path d="M 255,55 L 265,60 L 255,65 Z" fill="black" stroke="black" />
-          {[30, 85, 140, 195, 250].map((cx, idx) => (
-            <g key={idx}>
-              <line x1={cx} y1="55" x2={cx} y2="65" stroke="black" strokeWidth="2" />
-              <text x={cx} y="80" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">
-                {idx * 20 + 10}.000
-              </text>
-            </g>
-          ))}
-          <text x="140" y="25" fontSize="10" fontWeight="bold" fill="#64748b" textAnchor="middle">Garis Bilangan Puluh Ribuan</text>
+          {isClass4 ? (
+            [30, 85, 140, 195, 250].map((cx, idx) => (
+              <g key={idx}>
+                <line x1={cx} y1="55" x2={cx} y2="65" stroke="black" strokeWidth="2" />
+                <text x={cx} y="80" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">
+                  {(idx * 2 + 1) + ".000"}
+                </text>
+              </g>
+            ))
+          ) : (
+            [30, 85, 140, 195, 250].map((cx, idx) => (
+              <g key={idx}>
+                <line x1={cx} y1="55" x2={cx} y2="65" stroke="black" strokeWidth="2" />
+                <text x={cx} y="80" fontSize="9" fontWeight="black" fill="#475569" textAnchor="middle">
+                  {idx * 20 + 10}.000
+                </text>
+              </g>
+            ))
+          )}
+          <text x="140" y="25" fontSize="10" fontWeight="bold" fill="#64748b" textAnchor="middle">
+            {isClass4 ? "Garis Bilangan Ribuan" : "Garis Bilangan Puluh Ribuan"}
+          </text>
         </svg>
       );
     case 'multiplication': // Addition bersusun
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="70" y="15" width="140" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-          <text x="150" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">45.200</text>
-          <text x="150" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">38.400</text>
+          <text x="150" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "4.520" : "45.200"}</text>
+          <text x="150" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "3.840" : "38.400"}</text>
           <text x="170" y="58" fontSize="14" fontWeight="black">+</text>
           <line x1="85" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
-          <text x="150" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">83.600</text>
+          <text x="150" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#166534" textAnchor="end">{isClass4 ? "8.360" : "83.600"}</text>
         </svg>
       );
     case 'division': // Subtraction bersusun
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="70" y="15" width="140" height="80" rx="8" fill="#f8fafc" stroke="black" strokeWidth="1.5" />
-          <text x="150" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">75.000</text>
-          <text x="150" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">28.500</text>
+          <text x="150" y="40" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "7.500" : "75.000"}</text>
+          <text x="150" y="58" fontSize="14" fontWeight="black" fontFamily="monospace" textAnchor="end">{isClass4 ? "2.850" : "28.500"}</text>
           <text x="170" y="58" fontSize="14" fontWeight="black">-</text>
           <line x1="85" y1="68" x2="185" y2="68" stroke="black" strokeWidth="2" />
-          <text x="150" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#991b1b" textAnchor="end">46.500</text>
+          <text x="150" y="86" fontSize="14" fontWeight="black" fontFamily="monospace" fill="#991b1b" textAnchor="end">{isClass4 ? "4.650" : "46.500"}</text>
         </svg>
       );
     case 'two_step': // Porogapit division
@@ -1226,8 +1484,8 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
           <text x="65" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">8</text>
           <path d="M 85,38 L 95,38 L 95,70" fill="none" stroke="black" strokeWidth="2" />
           <line x1="95" y1="38" x2="175" y2="38" stroke="black" strokeWidth="2" />
-          <text x="105" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">72.000</text>
-          <text x="105" y="30" fontSize="16" fontWeight="black" fill="#166534" fontFamily="monospace">9.000</text>
+          <text x="105" y="58" fontSize="16" fontWeight="black" fontFamily="monospace">{isClass4 ? "7.200" : "72.000"}</text>
+          <text x="105" y="30" fontSize="16" fontWeight="black" fill="#166534" fontFamily="monospace">{isClass4 ? "900" : "9.000"}</text>
         </svg>
       );
     case 'word_problem': // Calculating cangkul prices
@@ -1235,9 +1493,9 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="30" y="15" width="220" height="80" rx="10" fill="#fffbeb" stroke="#fde047" strokeWidth="2" />
           <text x="45" y="42" fontSize="10" fontWeight="bold" fill="#713f12">Harga 3 cangkul:</text>
-          <text x="155" y="42" fontSize="10" fontWeight="black" fill="#1e293b">3 × Rp25.000 = Rp75.000</text>
+          <text x="155" y="42" fontSize="10" fontWeight="black" fill="#1e293b">{isClass4 ? "3 × Rp2.500 = Rp7.500" : "3 × Rp25.000 = Rp75.000"}</text>
           <text x="45" y="65" fontSize="10" fontWeight="bold" fill="#713f12">Kembalian Uang:</text>
-          <text x="155" y="65" fontSize="10" fontWeight="black" fill="#166534">Rp100.000 - Rp75.000 = Rp25.000</text>
+          <text x="155" y="65" fontSize="10" fontWeight="black" fill="#166534">{isClass4 ? "Rp10.000 - Rp7.500 = Rp2.500" : "Rp100.000 - Rp75.000 = Rp25.000"}</text>
           <text x="140" y="88" fontSize="9" fontWeight="bold" fill="#ca8a04" textAnchor="middle">💵 Dahulukan operasi perkalian!</text>
         </svg>
       );
@@ -1245,9 +1503,9 @@ const PageIllustration = ({ chapterId, pertemuan, pageNum, svgType, color }) => 
       return (
         <svg viewBox="0 0 280 110" className="w-full h-auto">
           <rect x="20" y="10" width="240" height="90" rx="10" fill="#fff5f5" stroke="black" strokeWidth="1.5" />
-          <text x="140" y="36" fontSize="13" fontWeight="black" fill="#991b1b" textAnchor="middle">Rangkuman Bab 1 🏆</text>
-          <text x="40" y="58" fontSize="9" fontWeight="bold" fill="#475569">⭐ Membaca & Menulis s.d 100.000</text>
-          <text x="40" y="74" fontSize="9" fontWeight="bold" fill="#475569">⭐ Menguasai Nilai Tempat (PR, R, Ra, P, S)</text>
+          <text x="140" y="36" fontSize="13" fontWeight="black" fill="#991b1b" textAnchor="middle">{isClass4 ? "Rangkuman Bab 1 🏆" : "Rangkuman Bab 1 🏆"}</text>
+          <text x="40" y="58" fontSize="9" fontWeight="bold" fill="#475569">{isClass4 ? "⭐ Membaca & Menulis s.d 10.000" : "⭐ Membaca & Menulis s.d 100.000"}</text>
+          <text x="40" y="74" fontSize="9" fontWeight="bold" fill="#475569">{isClass4 ? "⭐ Menguasai Nilai Tempat (R, Ra, P, S)" : "⭐ Menguasai Nilai Tempat (PR, R, Ra, P, S)"}</text>
         </svg>
       );
     default:
@@ -1264,7 +1522,9 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
 
   const chapterId = (chapter && chapter.id) || 'c5-1';
   const chapterTitle = (chapter && chapter.title) || 'Matematika Kelas V';
-  const bookData = MATHEMATICS_BOOKS[chapterId] || MATHEMATICS_BOOKS['c5-1'];
+  const bookData = chapterId.startsWith('c4-') 
+    ? (CLASS_4_BOOKS[chapterId] || CLASS_4_BOOKS['c4-1'])
+    : (MATHEMATICS_BOOKS[chapterId] || MATHEMATICS_BOOKS['c5-1']);
   
   // Reset book variables when switching meetings
   const handleSelectPertemuan = (key) => {
@@ -1362,7 +1622,8 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
 
               {Object.keys(currentMetadata).map((key, index) => {
                 const item = currentMetadata[key];
-                const itemColor = index === 0 ? '#4CAF50' : index === 1 ? '#FF9800' : '#E91E63';
+                const colors = ['#4CAF50', '#2196F3', '#FF9800', '#E91E63'];
+                const itemColor = colors[index % colors.length];
                 
                 return (
                   <motion.button
@@ -1509,15 +1770,12 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
                   </p>
 
                   {/* Main content */}
-                  <div
-                    className="p-3 sm:p-4 rounded-2xl border-2 border-black/10 text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"
-                    style={{ backgroundColor: page.bgColor }}
-                  >
+                  <div className="p-3 sm:p-4 rounded-2xl border border-indigo-500/30 text-xs sm:text-sm font-bold text-slate-200 leading-relaxed bg-slate-950/60">
                     {page.content}
                   </div>
 
                   {/* SVG Illustration */}
-                  <div className="p-2 sm:p-3 bg-white border-2 border-dashed rounded-2xl flex flex-col items-center" style={{ borderColor: page.color + '55' }}>
+                  <div className="p-2 sm:p-3 bg-slate-900/50 border border-dashed rounded-2xl flex flex-col items-center" style={{ borderColor: page.color + '77' }}>
                     <span className="text-[8px] font-black uppercase mb-1 flex items-center gap-1" style={{ color: page.color }}>
                       <Lightbulb size={9} /> Ilustrasi Konsep
                     </span>
@@ -1531,37 +1789,37 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
                   </div>
 
                   {/* Key Points */}
-                  <div className="rounded-2xl border-2 border-black/10 p-3 sm:p-4 space-y-2" style={{ backgroundColor: page.bgColor }}>
-                    <h4 className="text-[9px] sm:text-[10px] font-black text-slate-700 uppercase flex items-center gap-1.5">
+                  <div className="rounded-2xl border border-slate-700/40 p-3 sm:p-4 space-y-2 bg-slate-900/40">
+                    <h4 className="text-[9px] sm:text-[10px] font-black text-slate-200 uppercase flex items-center gap-1.5">
                       <BookOpen size={12} style={{ color: page.color }} /> Poin Penting
                     </h4>
                     {page.keyPoints.map((pt, i) => (
                       <div key={i} className="flex items-start gap-2">
                         <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: page.color }} />
-                        <p className="text-[11px] sm:text-xs font-bold text-slate-700 leading-relaxed">{pt}</p>
+                        <p className="text-[11px] sm:text-xs font-bold text-slate-200 leading-relaxed">{pt}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Example */}
-                  <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-3 sm:p-4">
-                    <h4 className="text-[9px] sm:text-[10px] font-black text-amber-800 uppercase mb-2 flex items-center gap-1.5">
+                  <div className="rounded-2xl border border-amber-500/30 bg-amber-950/30 p-3 sm:p-4">
+                    <h4 className="text-[9px] sm:text-[10px] font-black text-amber-400 uppercase mb-2 flex items-center gap-1.5">
                       📝 Contoh Soal & Penyelesaian
                     </h4>
-                    <p className="text-[11px] sm:text-xs font-bold text-slate-700 leading-relaxed mb-2">
+                    <p className="text-[11px] sm:text-xs font-bold text-slate-200 leading-relaxed mb-2">
                       {page.example.soal}
                     </p>
-                    <div className="bg-white rounded-xl border-2 border-amber-200 p-2.5 sm:p-3 font-mono text-[11px] sm:text-xs text-slate-800 font-bold whitespace-pre-line leading-relaxed">
+                    <div className="bg-slate-950/80 rounded-xl border border-amber-500/20 p-2.5 sm:p-3 font-mono text-[11px] sm:text-xs text-slate-200 font-bold whitespace-pre-line leading-relaxed">
                       {page.example.penyelesaian}
                     </div>
                   </div>
 
                   {/* Raka hint */}
-                  <div className="rounded-2xl bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-amber-300 p-3 sm:p-4 flex gap-2.5 sm:gap-3 items-start">
+                  <div className="rounded-2xl bg-slate-900/50 border border-yellow-500/30 p-3 sm:p-4 flex gap-2.5 sm:gap-3 items-start">
                     <span className="text-xl sm:text-2xl shrink-0">🐦</span>
                     <div className="min-w-0 flex-1">
-                      <span className="text-[8px] sm:text-[9px] font-black uppercase text-amber-700 block mb-0.5">Pesan Raka!</span>
-                      <p className="text-[11px] sm:text-xs font-bold text-amber-900 italic leading-relaxed break-words">{page.rakaHint}</p>
+                      <span className="text-[8px] sm:text-[9px] font-black uppercase text-yellow-400 block mb-0.5">Pesan Raka!</span>
+                      <p className="text-[11px] sm:text-xs font-bold text-slate-200 italic leading-relaxed break-words">{page.rakaHint}</p>
                     </div>
                   </div>
 
@@ -1572,23 +1830,23 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
             </div>
 
             {/* Footer navigation */}
-            <div className="px-3 sm:px-5 py-2.5 sm:py-3 border-t-2 border-black/10 bg-slate-50 flex items-center justify-between gap-3">
+            <div className="px-3 sm:px-5 py-2.5 sm:py-3 border-t border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
               <button
                 onClick={goPrev}
                 disabled={currentPage === 0}
-                className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-black/20 font-black text-[10px] sm:text-xs text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-700/50 font-black text-[10px] sm:text-xs text-slate-200 bg-slate-800/80 hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <ChevronLeft size={14} /> Sebelumnya
               </button>
 
-              <span className="text-[9px] sm:text-[10px] font-black text-slate-400">
+              <span className="text-[9px] sm:text-[10px] font-black text-slate-300">
                 {currentPage + 1} / {totalPages}
               </span>
 
               {currentPage < totalPages - 1 ? (
                 <button
                   onClick={goNext}
-                  className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-black font-black text-[10px] sm:text-xs text-white transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none"
+                  className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-transparent font-black text-[10px] sm:text-xs text-white transition-all cursor-pointer active:translate-y-[1px]"
                   style={{ backgroundColor: page.color }}
                 >
                   Lanjut <ChevronRight size={14} />
@@ -1599,9 +1857,9 @@ export const AlgebraBookModal = ({ chapter, initialPertemuan = null, onClose, on
                     onClose();
                     onStartExpedition && onStartExpedition();
                   }}
-                  className="flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-black font-black text-[10px] sm:text-xs text-white bg-green-500 transition-all cursor-pointer shadow-[2px_2px_0px_#000] active:translate-y-[1px] active:shadow-none animate-pulse"
+                  className="flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-transparent font-black text-[10px] sm:text-xs text-white bg-emerald-600 hover:bg-emerald-500 transition-all cursor-pointer active:translate-y-[1px] animate-pulse"
                 >
-                  🚀 Mulai Ekspedisi!
+                  🕵️ Mulai Penyelidikan!
                 </button>
               )}
             </div>

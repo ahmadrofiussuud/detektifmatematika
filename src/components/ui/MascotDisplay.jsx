@@ -164,8 +164,13 @@ export const MascotDisplay = ({
           fill="none" 
         />
 
-        {/* Head Crest Feathers (Yellow Crown) */}
-        <path d="M 40,25 Q 45,10 50,22 Q 55,8 60,25 Q 45,20 40,25 Z" fill="#FFE082" stroke="black" strokeWidth="2.5" />
+        {/* Detective Sherlock Hat */}
+        <path d="M 26,32 C 26,12 74,12 74,32 Z" fill="#8D6E63" stroke="black" strokeWidth="2.5" />
+        {/* Visor / Brim */}
+        <path d="M 20,32 Q 50,26 80,32 Q 82,36 80,36 Q 50,30 20,36 Q 18,36 20,32 Z" fill="#5D4037" stroke="black" strokeWidth="2" />
+        {/* Ribbon Bow on top */}
+        <circle cx="50" cy="14" r="3" fill="#D7CCC8" stroke="black" strokeWidth="1.5" />
+        <path d="M 46,14 C 44,11 48,9 50,14 C 52,9 56,11 54,14 C 54,17 50,17 50,14 Z" fill="#5D4037" stroke="black" strokeWidth="1.5" />
 
         {/* Main Body (Golden Yellow Circle) */}
         <circle cx="50" cy="55" r="32" fill="#FFD54F" stroke="black" strokeWidth="3" />
@@ -214,6 +219,16 @@ export const MascotDisplay = ({
             <circle cx="66" cy="50" r="3" fill="#FF8A80" opacity="0.6" />
           </>
         )}
+
+        {/* Detective Magnifying Glass */}
+        {/* Glass Handle */}
+        <line x1="20" y1="70" x2="10" y2="85" stroke="#5D4037" strokeWidth="4.5" strokeLinecap="round" />
+        <line x1="20" y1="70" x2="10" y2="85" stroke="black" strokeWidth="1.5" strokeLinecap="round" />
+        {/* Glass Ring (Frame) */}
+        <circle cx="28" cy="62" r="11" fill="none" stroke="black" strokeWidth="3" />
+        <circle cx="28" cy="62" r="9.5" fill="#E0F7FA" opacity="0.4" stroke="#80DEEA" strokeWidth="1" />
+        {/* Glass highlight */}
+        <path d="M 23,59 A 7 7 0 0 1 31,55" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
 
       {/* Decorative stars under celebrating mood */}

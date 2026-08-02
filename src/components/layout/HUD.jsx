@@ -43,10 +43,10 @@ export const HUD = ({ mission, timeLeft, formatTime }) => {
         animate={isUrgent ? { scale: [1, 1.05, 1] } : {}}
         transition={{ duration: 0.5, repeat: Infinity }}
         className={`flex items-center justify-center gap-3 px-6 py-2 border-3 border-black rounded-2xl shadow-[3px_3px_0px_#000]
-          ${isUrgent ? 'bg-rose-200 text-rose-700 animate-pulse' : 'bg-yellow-100 text-slate-800'}`}
+          ${isUrgent ? 'bg-rose-200 text-rose-700 animate-pulse' : 'bg-yellow-100 text-[#0b1329]'}`}
       >
-        <Timer size={24} className={isUrgent ? 'animate-spin-slow' : 'text-slate-600'} />
-        <span className="text-xl md:text-2xl font-black tracking-wider tabular-nums">
+        <Timer size={24} className={isUrgent ? 'animate-spin-slow' : 'text-[#0b1329]'} />
+        <span className="text-xl md:text-2xl font-black tracking-wider tabular-nums text-[#0b1329]">
           Waktu: {formatMinutesSeconds(timeLeft)}
         </span>
       </motion.div>

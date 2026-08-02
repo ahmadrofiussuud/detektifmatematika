@@ -227,7 +227,7 @@ export const MissionPathScreen = ({ worldId, selectedCharacter, savedPath, onSel
   const [chosenPath, setChosenPath] = useState(null);
 
   const paths = PATH_CONFIG[worldId];
-  const worldNames = { 1: 'Jelajah Jawa', 2: 'Petualangan Kalimantan', 3: 'Ekspedisi Timur Indonesia' };
+  const worldNames = { 1: 'Misteri Lumbung Padi Jawa', 2: 'Kasus Pasar Terapung Kalimantan', 3: 'Misteri Kaldera Timur Indonesia' };
   const worldEmojis = { 1: '🏝️', 2: '🌳', 3: '🌟' };
 
   const handlePick = (pathKey) => {

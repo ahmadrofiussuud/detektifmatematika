@@ -7,6 +7,9 @@ import { FunButton } from '../ui/FunButton';
 import { WorldBackground } from '../ui/WorldBackground';
 import { AlgebraBookModal } from '../ui/AlgebraBookModal';
 import { CLASS_CHAPTERS } from '../../data/classChapters';
+import { LocationIllustration } from '../ui/LocationIllustration';
+
+
 
 const CLASS_5_MATERIALS = {
   "1-0": {
@@ -56,6 +59,54 @@ const CLASS_5_MATERIALS = {
   }
 };
 
+const CLASS_4_MATERIALS = {
+  "1-0": {
+    concept: "Nilai Tempat s.d. 10.000",
+    explanation: "Setiap digit pada bilangan bulat memiliki nilai tempat tergantung posisinya. Untuk bilangan sampai 10.000, nilai tempatnya adalah Satuan, Puluhan, Ratusan, dan Ribuan.",
+    example: "Pada bilangan 8.542, angka 8 bernilai Ribuan (8.000), 5 bernilai Ratusan (500), 4 bernilai Puluhan (40), dan 2 bernilai Satuan (2)."
+  },
+  "1-1": {
+    concept: "Penjumlahan & Pengurangan s.d. 10.000",
+    explanation: "Penjumlahan menyatukan kelompok benda (menambah), sedangkan pengurangan mengambil benda dari kelompoknya (mengurangi). Kita bisa menghitungnya menggunakan cara susun ke bawah dengan memperhatikan nilai tempat.",
+    example: "Hitung 4.250 + 1.830. Susun ke bawah: 0+0=0, 5+3=8, 2+8=10 (tulis 0 simpan 1), 4+1+simpanan 1=6. Hasilnya adalah 6.080."
+  },
+  "1-2": {
+    concept: "Perkalian, Pembagian, & Uang",
+    explanation: "Perkalian adalah penjumlahan berulang, sedangkan pembagian adalah pengurangan berulang sampai habis. Operasi campuran mendahulukan perkalian/pembagian sebelum penjumlahan/pengurangan. Kita juga menggunakan ini dalam perhitungan mata uang Rupiah.",
+    example: "Raka membeli 3 buku seharga Rp2.500 per buku dengan selembar uang Rp10.000. Kembaliannya: Rp10.000 - (3 × Rp2.500) = Rp10.000 - Rp7.500 = Rp2.500."
+  },
+  "2-0": {
+    concept: "Pecahan Senilai & Menyederhanakan",
+    explanation: "Pecahan senilai adalah pecahan-pecahan yang memiliki nilai yang sama meskipun dituliskan dalam bentuk berbeda. Kita bisa mencari pecahan senilai dengan mengalikan atau membagi pembilang dan penyebut dengan angka yang sama.",
+    example: "Pecahan 2/4 senilai dengan 1/2 karena jika pembilang (2) dan penyebut (4) sama-sama dibagi 2, hasilnya adalah 1/2. Ini juga disebut menyederhanakan pecahan."
+  },
+  "2-1": {
+    concept: "Membandingkan & Pecahan Campuran",
+    explanation: "Membandingkan pecahan berpenyebut berbeda dilakukan dengan menyamakan penyebutnya terlebih dahulu. Pecahan campuran adalah pecahan yang terdiri dari bilangan bulat dan pecahan biasa.",
+    example: "Bandingkan 1/2 dengan 2/3. Samakan penyebut menjadi 6: 1/2 = 3/6, sedangkan 2/3 = 4/6. Karena 3/6 < 4/6, maka 1/2 < 2/3. Contoh pecahan campuran: 1 1/2 (satu setengah) yang nilainya sama dengan 3/2."
+  },
+  "2-2": {
+    concept: "Operasi Pecahan Penyebut Sama",
+    explanation: "Untuk menjumlahkan atau mengurangkan pecahan yang penyebutnya sudah sama, kita cukup menjumlahkan atau mengurangkan pembilangnya saja, sementara penyebutnya tetap.",
+    example: "Sena memotong semangka menjadi 8 bagian. Dia makan 3/8 bagian dan adiknya makan 2/8 bagian. Total semangka yang dimakan adalah 3/8 + 2/8 = (3+2)/8 = 5/8 bagian."
+  },
+  "3-0": {
+    concept: "Segi Banyak Beraturan & Tidak Beraturan",
+    explanation: "Segi banyak beraturan adalah bangun datar tertutup yang semua sisinya sama panjang dan semua sudutnya sama besar (contoh: segitiga sama sisi, persegi). Segi banyak tidak beraturan memiliki panjang sisi atau besar sudut yang berbeda (contoh: persegi panjang, segitiga siku-siku).",
+    example: "Persegi adalah segi banyak beraturan karena 4 sisinya sama panjang dan 4 sudutnya siku-siku (90°). Layang-layang adalah segi banyak tidak beraturan karena sisinya tidak sama panjang."
+  },
+  "3-1": {
+    concept: "Keliling Bangun Datar",
+    explanation: "Keliling adalah jumlah panjang seluruh sisi yang membatasi suatu bangun datar. Rumus keliling: Persegi = 4 × sisi; Persegi Panjang = 2 × (panjang + lebar); Segitiga = sisi A + sisi B + sisi C.",
+    example: "Sebuah persegi memiliki sisi 8 cm. Kelilingnya adalah 4 × 8 cm = 32 cm. Segitiga dengan sisi 5 cm, 12 cm, and 13 cm memiliki keliling 5 + 12 + 13 = 30 cm."
+  },
+  "3-2": {
+    concept: "Luas Bangun Datar",
+    explanation: "Luas adalah ukuran seberapa besar daerah yang ditutupi oleh bangun datar tersebut. Rumus luas: Persegi = sisi × sisi; Persegi Panjang = panjang × lebar; Segitiga = 1/2 × alas × tinggi.",
+    example: "Segitiga dengan alas 6 cm dan tinggi 4 cm memiliki Luas = 1/2 × 6 × 4 = 12 cm². Lapangan persegi panjang berukuran 10 m × 6 m memiliki Luas = 10 × 6 = 60 m²."
+  }
+};
+
 export const MaterialScreen = ({ 
   mission, 
   character = 'sena', 
@@ -66,11 +117,13 @@ export const MaterialScreen = ({
   isFromGame = false,
 }) => {
   const [showAlgebraBook, setShowAlgebraBook] = useState(false);
-  const activeChapter = mission && CLASS_CHAPTERS[5]?.chapters.find(c => Number(c.worldId) === Number(mission.worldId));
+  const activeChapter = mission && CLASS_CHAPTERS[selectedClass]?.chapters.find(c => Number(c.worldId) === Number(mission.worldId));
   
-  const displayMaterial = (selectedClass === 5 && CLASS_5_MATERIALS[mission?.id])
-    ? CLASS_5_MATERIALS[mission.id]
-    : (mission?.material || { concept: '', explanation: '', example: '' });
+  const displayMaterial = (selectedClass === 4 && CLASS_4_MATERIALS[mission?.id])
+    ? CLASS_4_MATERIALS[mission.id]
+    : (selectedClass === 5 && CLASS_5_MATERIALS[mission?.id])
+      ? CLASS_5_MATERIALS[mission.id]
+      : (mission?.material || { concept: '', explanation: '', example: '' });
 
   const getInitialPertemuan = () => {
     if (!mission || !mission.id) return 'pertemuan-1';
@@ -490,76 +543,71 @@ export const MaterialScreen = ({
         <PlayfulCard color="sky" bubbly={false} className="flex justify-between items-center py-4 px-6">
           <div className="flex items-center gap-2">
             <BookOpen className="text-blue-800 animate-bounce" size={24} />
-            <span className="font-extrabold text-sm uppercase tracking-wider text-blue-900">Buku Catatan Ekspedisi</span>
+            <span className="font-extrabold text-sm uppercase tracking-wider text-blue-900">Buku Catatan Kasus</span>
           </div>
           <span className="text-xs bg-white border-2 border-black rounded-full px-3 py-1 font-bold shadow-sm uppercase">
             📍 {mission.locationName}
           </span>
         </PlayfulCard>
-
-        {/* Large Location Illustration Banner at the top */}
-        <div className="w-full relative rounded-3xl overflow-hidden border-3 border-black playful-shadow">
-          <LocationIllustration locationId={mission.id} className="w-full h-auto !rounded-none !border-none" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Left Mascot Column */}
-          <div className="flex flex-col gap-4 md:col-span-1 items-center">
-            <PlayfulCard color="amber" className="flex flex-col items-center text-center p-6 w-full flex-1 justify-center">
-              
-              {/* Cute Cendrawasih Mascot RAKA giving hints */}
-              <MascotDisplay expression="happy" size="lg" className="mb-4" />
-
-              <h3 className="text-2xl font-black italic text-slate-800 mb-1">RAKA</h3>
-              <p className="text-xs text-amber-800 font-bold bg-white/60 px-3 py-1 rounded-full border border-black/10">Maskot Cerdas</p>
-              
-              <div className="mt-4 p-3 bg-white border-2 border-dashed border-slate-300 rounded-2xl text-xs text-left italic relative">
-                <span className="absolute -top-3 left-4 bg-yellow-400 border border-black px-2 py-0.5 text-[8px] font-black uppercase rounded-full">Pesan Raka</span>
-                "{getRakaGreeting()}"
-              </div>
-            </PlayfulCard>
-          </div>
-
-          {/* Right Material Column */}
-          <div className="md:col-span-2 flex flex-col gap-6">
-            <PlayfulCard color="white" className="flex-1 space-y-6">
-              <div>
-                <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-1">
-                  <Compass size={14} className="animate-spin-slow" /> KONSEP MATEMATIKA
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight mt-1">
-                  {displayMaterial.concept}
-                </h2>
-                <div className="h-1.5 w-20 bg-indigo-500 rounded-full mt-2 border border-black/10"></div>
-              </div>
-
-              {/* Concept / Explanation Section */}
-              <div className="p-4 bg-[#f5f3ff] border-2 border-black rounded-2xl shadow-sm">
-                <h4 className="font-bold text-indigo-900 text-sm mb-1">💡 Penjelasan Konsep</h4>
-                <p className="text-[18px] text-slate-700 leading-relaxed font-extrabold">
-                  {displayMaterial.explanation}
-                </p>
-              </div>
-
-              {/* Examples Section */}
-              <div className="p-4 bg-yellow-100 border-2 border-black rounded-2xl shadow-sm">
-                <h4 className="font-bold text-amber-900 text-sm mb-1 flex items-center gap-1">📝 Contoh Nyata:</h4>
-                <p className="text-[18px] text-slate-700 leading-relaxed font-extrabold">
-                  {displayMaterial.example}
-                </p>
-              </div>
-
-              {/* Dynamic SVG Illustration Card */}
-              <div className="p-4 bg-emerald-50 border-3 border-black rounded-3xl shadow-sm flex flex-col items-center">
-                <span className="text-[9px] font-black text-emerald-800 uppercase tracking-wider mb-2 self-start flex items-center gap-1">
-                  <Lightbulb size={12} className="animate-bounce" /> Ilustrasi Gambar Konsep:
-                </span>
-                {renderConceptIllustration()}
-              </div>
-
-            </PlayfulCard>
-          </div>
-        </div>
+ 
+         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+           {/* Left Mascot Column */}
+           <div className="flex flex-col gap-4 md:col-span-1 items-center">
+             <PlayfulCard color="amber" className="flex flex-col items-center text-center p-6 w-full flex-1 justify-center">
+               
+               {/* Cute Cendrawasih Mascot RAKA giving hints */}
+               <MascotDisplay expression="happy" size="lg" className="mb-4" />
+ 
+               <h3 className="text-2xl font-black italic text-slate-800 mb-1">RAKA</h3>
+               <p className="text-xs text-amber-800 font-bold bg-white/60 px-3 py-1 rounded-full border border-black/10">Maskot Cerdas</p>
+               
+               <div className="mt-4 p-3 bg-white border-2 border-dashed border-slate-300 rounded-2xl text-xs text-left italic relative">
+                 <span className="absolute -top-3 left-4 bg-yellow-400 border border-black px-2 py-0.5 text-[8px] font-black uppercase rounded-full">Pesan Raka</span>
+                 "{getRakaGreeting()}"
+               </div>
+             </PlayfulCard>
+           </div>
+ 
+           {/* Right Material Column */}
+           <div className="md:col-span-2 flex flex-col gap-6">
+             <PlayfulCard color="white" className="flex-1 space-y-6">
+               <div>
+                 <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-1">
+                   <Compass size={14} className="animate-spin-slow" /> KONSEP MATEMATIKA
+                 </span>
+                 <h2 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight mt-1">
+                   {displayMaterial.concept}
+                 </h2>
+                 <div className="h-1.5 w-20 bg-indigo-500 rounded-full mt-2 border border-black/10"></div>
+               </div>
+ 
+               {/* Concept / Explanation Section */}
+               <div className="p-4 bg-indigo-950/40 border border-indigo-500/30 rounded-2xl shadow-sm">
+                 <h4 className="font-bold text-indigo-300 text-sm mb-1">💡 Penjelasan Konsep</h4>
+                 <p className="text-[18px] text-slate-200 leading-relaxed font-extrabold">
+                   {displayMaterial.explanation}
+                 </p>
+               </div>
+ 
+               {/* Examples Section */}
+               <div className="p-4 bg-amber-950/30 border border-amber-500/30 rounded-2xl shadow-sm">
+                 <h4 className="font-bold text-amber-300 text-sm mb-1 flex items-center gap-1">📝 Contoh Nyata:</h4>
+                 <p className="text-[18px] text-slate-200 leading-relaxed font-extrabold">
+                   {displayMaterial.example}
+                 </p>
+               </div>
+ 
+               {/* Dynamic SVG Illustration Card */}
+               <div className="p-4 bg-emerald-950/30 border border-emerald-500/35 rounded-3xl shadow-sm flex flex-col items-center">
+                 <span className="text-[9px] font-black text-emerald-400 uppercase tracking-wider mb-2 self-start flex items-center gap-1">
+                   <Lightbulb size={12} className="animate-bounce" /> Ilustrasi Gambar Konsep:
+                 </span>
+                 {renderConceptIllustration()}
+               </div>
+ 
+             </PlayfulCard>
+           </div>
+         </div>
 
         {/* Action Button Footer */}
         <PlayfulCard color="emerald" bubbly={false} className="p-4 flex flex-col sm:flex-row gap-4 items-center justify-between">

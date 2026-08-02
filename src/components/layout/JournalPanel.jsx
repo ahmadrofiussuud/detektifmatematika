@@ -19,7 +19,7 @@ export const JournalPanel = ({ solvedNodes, intelCodes, mission, onInitiateExtra
         <div className="flex items-center gap-2 border-b-2 border-slate-300 pb-3">
           <BookOpen className="text-amber-600 animate-bounce" size={24} />
           <h2 className="text-xl font-bold tracking-tight text-slate-800">
-            Jurnal Ekspedisi
+            Buku Catatan Kasus
           </h2>
         </div>
         
@@ -56,7 +56,7 @@ export const JournalPanel = ({ solvedNodes, intelCodes, mission, onInitiateExtra
             ))}
           </div>
           <p className="text-[10px] text-center text-slate-500 italic mt-1">
-            {isReady ? "🎉 Sandi Terbuka! Klik tombol di bawah untuk menyelesaikan misi!" : "💡 Selesaikan tantangan pada setiap rintangan untuk mendapatkan sandi."}
+            {isReady ? "🎉 Sandi Terbuka! Klik tombol di bawah untuk memecahkan kasus!" : "💡 Selesaikan tantangan pada setiap rintangan untuk mendapatkan sandi."}
           </p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export const JournalPanel = ({ solvedNodes, intelCodes, mission, onInitiateExtra
       <div className="flex-1 flex flex-col justify-end gap-4 mt-8">
         <div className="p-4 bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl text-xs leading-relaxed">
           <p className="text-amber-800 font-bold mb-1 flex items-center gap-1">
-            <Compass size={14} className="animate-spin-slow" /> Catatan di {mission.locationName}:
+            <Compass size={14} className="animate-spin-slow" /> Berkas Kasus di {mission.locationName}:
           </p>
           <p className="text-slate-600 leading-snug italic">
             "{mission.storyIntro.substring(0, 150)}..."
@@ -78,7 +78,7 @@ export const JournalPanel = ({ solvedNodes, intelCodes, mission, onInitiateExtra
           className="w-full"
         >
           <Award size={24} className={isReady ? 'animate-bounce' : ''} />
-          <span className="text-sm font-extrabold tracking-wide uppercase">Buka Pintu Rahasia</span>
+          <span className="text-sm font-extrabold tracking-wide uppercase">Pecahkan Kasus 🔎</span>
         </FunButton>
       </div>
     </aside>

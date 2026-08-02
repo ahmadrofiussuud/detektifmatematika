@@ -16,11 +16,11 @@ export const WelcomeScreen = ({
   
   const getGreetingText = () => {
     if (selectedCharacter === 'sena') {
-      return "Halo Sena! Senang berpetualang bersamamu. Mari jelajahi nusantara!";
+      return "Halo Detektif Sena! Senang menyelidiki kasus bersamamu. Mari pecahkan misteri matematika!";
     } else if (selectedCharacter === 'rara') {
-      return "Halo Rara! Kacamata analisismu sangat keren. Ayo pecahkan misteri nusantara bersama!";
+      return "Halo Detektif Rara! Kacamata analisismu sangat keren untuk meneliti bukti. Ayo kita pecahkan kasus matematika bersama!";
     }
-    return "Kenalkan Raka, burung Cendrawasih Papua yang cerdas! Dia terpisah dari teman-temannya saat menjelajahi Indonesia yang indah. Ayo bantu Raka memecahkan teka-teki matematika agar dia bisa pulang!";
+    return "Halo! Saya Detektif Raka, burung Cendrawasih ahli matematika. Ada banyak kasus misterius di berbagai kota yang belum terpecahkan. Ayo bantu saya memecahkan teka-teki matematika dan mengungkap kebenaran!";
   };
 
   const fullText = getGreetingText();
@@ -64,11 +64,11 @@ export const WelcomeScreen = ({
             transition={{ type: 'spring', stiffness: 200, damping: 15 }}
             className="text-4xl sm:text-5xl font-black text-slate-800 leading-none select-none drop-shadow-sm animate-pulse"
           >
-            EKSPEDISI <br/>
-            <span className="text-amber-500">NUSANTARA</span>
+            DETEKTIF <br/>
+            <span className="text-amber-500">MATEMATIKA</span>
           </motion.h1>
           <p className="text-[10px] sm:text-xs font-black text-emerald-700 tracking-widest uppercase">
-            🇮🇩 Game Edukasi Matematika Ceria SD 🇮🇩
+            🔎 Klub Detektif Matematika Sekolah Dasar 🔎
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export const WelcomeScreen = ({
           <PlayfulCard color="white" className="p-4 text-left border-3 border-black relative overflow-hidden shadow-sm min-h-[100px]">
             <div className="absolute top-0 left-0 w-2.5 h-full bg-yellow-400"></div>
             <h4 className="font-extrabold text-amber-800 text-xs uppercase mb-1 flex items-center gap-1">
-              🦜 Pesan dari Raka
+              🦜 Pesan dari Detektif Raka
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed font-bold">
               {typedText}
@@ -126,7 +126,7 @@ export const WelcomeScreen = ({
                 </svg>
               </div>
               <span className="font-extrabold text-xs text-slate-800">SENA</span>
-              <span className="text-[8px] bg-white border border-black/10 text-amber-700 font-bold px-2 py-0.5 rounded-full uppercase leading-none">Petualang</span>
+              <span className="text-[8px] bg-white border border-black/10 text-amber-700 font-bold px-2 py-0.5 rounded-full uppercase leading-none">Detektif Cilik</span>
             </button>
 
             {/* Rara Card (LOCKED) */}
@@ -176,7 +176,7 @@ export const WelcomeScreen = ({
             onClick={onStart}
             className="w-full"
           >
-            Mulai Petualangan! 🚀
+            Mulai Penyelidikan! 🔎
           </FunButton>
         </div>
 

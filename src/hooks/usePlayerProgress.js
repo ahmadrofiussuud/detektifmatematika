@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../utils/supabaseClient';
+import { MISSIONS_BY_WORLD } from '../data/missions';
 
 const DEFAULT_PROGRESS = {
   totalXP: 0,
@@ -311,8 +312,9 @@ export const usePlayerProgress = () => {
       
       const newTotalXP = currentXP + xpDiff;
 
-      const unlockedWorlds = [...prev.unlockedWorlds];
-      if (missionId.endsWith('-2')) {
+      const missionsForCurrentWorld = MISSIONS_BY_WORLD[worldId] || [];
+      const lastMissionIndex = missionsForCurrentWorld.length - 1;
+      if (missionId.endsWith(`-${lastMissionIndex}`)) {
         const nextWorld = parseInt(worldId) + 1;
         if (nextWorld <= 3 && !unlockedWorlds.includes(nextWorld)) {
           unlockedWorlds.push(nextWorld);

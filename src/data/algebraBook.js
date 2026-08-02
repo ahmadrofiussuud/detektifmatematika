@@ -400,7 +400,7 @@ export const MATHEMATICS_BOOKS = {
         subtitle: 'Kamu siap untuk lanjut ke Pertemuan 3!',
         color: '#F44336',
         bgColor: '#fff5f5',
-        content: 'Luar biasa! Kamu telah berhasil menaklukkan materi perbandingan dan pengurutan bilangan cacah besar. Pengetahuan ini sangat penting untuk menyortir data dalam ekspedisi game.',
+        content: 'Luar biasa! Kamu telah berhasil menaklukkan materi perbandingan dan pengurutan bilangan cacah besar. Pengetahuan ini sangat penting untuk menyortir barang bukti dalam investigasi kasus.',
         keyPoints: [
           'Simbol perbandingan: > (lebih besar), < (lebih kecil), dan = (sama dengan).',
           'Perbandingan dilakukan dari digit paling kiri (puluh ribuan) ke kanan.',
@@ -599,20 +599,20 @@ export const MATHEMATICS_BOOKS = {
         page: 10,
         emoji: '🏆',
         title: 'Rangkuman Bab 1',
-        subtitle: 'Selamat! Kamu siap memulai ekspedisi!',
+        subtitle: 'Selamat! Kamu siap memulai penyelidikan kasus!',
         color: '#F44336',
         bgColor: '#fff5f5',
-        content: 'Luar biasa! Kamu telah menyelesaikan 30 halaman materi Bilangan Cacah s.d. 100.000. Sekarang kamu adalah ahli angka besar yang siap membantu Sena & Rara di Lumbung Desa Padi!',
+        content: 'Luar biasa! Kamu telah menyelesaikan 30 halaman materi Bilangan Cacah s.d. 100.000. Sekarang kamu adalah ahli angka besar yang siap membantu Detektif Sena & Detektif Rara di Lumbung Desa Padi!',
         keyPoints: [
           'Kamu sudah bisa membaca, menulis, dan menguraikan nilai tempat hingga 100.000.',
           'Kamu sudah bisa membandingkan dan mengurutkan pola deret angka.',
           'Kamu menguasai hitung campuran bersusun dan perhitungan uang kembalian.'
         ],
         example: {
-          soal: '🎯 Tantangan Ekspedisi: Berapa kembalian dari belanja 5 kantong benih (masing-masing Rp15.000) jika membayar dengan Rp80.000?',
+          soal: '🎯 Tantangan Detektif: Berapa kembalian dari belanja 5 kantong benih (masing-masing Rp15.000) jika membayar dengan Rp80.000?',
           penyelesaian: 'Total = 5 × 15.000 = 75.000. Kembalian = 80.000 - 75.000 = Rp5.000 🏆'
         },
-        rakaHint: 'Selamat bertualang di Dunia 1! Kerahkan semua ilmumu dan raih bintang terbanyak! 🚀',
+        rakaHint: 'Selamat menyelidiki Kasus 1! Kerahkan semua ilmumu dan kumpulkan bukti terbanyak! 🚀',
         svgType: 'summary'
       }
     ]
@@ -1214,17 +1214,17 @@ export const MATHEMATICS_BOOKS = {
         subtitle: 'Selamat! Kamu siap menghadapi Boss Fight!',
         color: '#F44336',
         bgColor: '#fff5f5',
-        content: 'Luar biasa! Kamu telah menyelesaikan 30 halaman materi KPK dan FPB dengan sangat baik. Sekarang kamu adalah ahli kelipatan dan faktor yang siap membantu menertibkan pasar Kalimantan!',
+        content: 'Luar biasa! Kamu telah menyelesaikan 30 halaman materi KPK dan FPB dengan sangat baik. Sekarang kamu adalah ahli kelipatan dan faktor yang siap membantu memecahkan misteri di Kalimantan!',
         keyPoints: [
           'FPB adalah faktor persekutuan terbesar, dicari dengan pangkat terkecil dari faktor prima yang sama.',
           'KPK digunakan untuk menyamakan waktu, FPB digunakan untuk membagi barang secara rata.',
-          'Kamu sudah siap meluncur ke petualangan Dunia 2!'
+          'Kamu sudah siap meluncur ke penyelidikan Kasus 2!'
         ],
         example: {
-          soal: '🎯 Tantangan Ekspedisi: Cari FPB dan KPK dari 8 dan 10!',
+          soal: '🎯 Tantangan Detektif: Cari FPB dan KPK dari 8 dan 10!',
           penyelesaian: 'FPB = 2. KPK = 40. Nilai KPK - FPB = 40 - 2 = 38 🏆'
         },
-        rakaHint: 'Selamat bertualang di Dunia 2 Kalimantan! Gunakan rakitmu dan pecahkan teka-teki pesut dengan cerdas! 🚀',
+        rakaHint: 'Selamat bertualang di Kasus 2 Kalimantan! Gunakan perahu patrolimu dan pecahkan misteri pesut dengan cerdas! 🚀',
         svgType: 'summary'
       }
     ]

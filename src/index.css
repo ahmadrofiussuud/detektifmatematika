@@ -1,36 +1,18 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;700;800&display=swap');
 
 :root {
   /* Font */
-  --font-main: 'Nunito', sans-serif;
-  --font-body: 'Nunito Sans', sans-serif;
-
-  /* Warna ceria per dunia */
-  --world1-bg: #FFF9E6;
-  --world1-primary: #F9A825;
-  --world1-secondary: #66BB6A;
-  --world1-card: #FFFDE7;
-
-  --world2-bg: #E8F5E9;
-  --world2-primary: #43A047;
-  --world2-secondary: #FF7043;
-  --world2-card: #F1F8E9;
-
-  --world3-bg: #E3F2FD;
-  --world3-primary: #1E88E5;
-  --world3-secondary: #AB47BC;
-  --world3-card: #E8EAF6;
+  --font-main: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
 
   /* UI umum */
   --btn-radius: 16px;
-  --card-radius: 20px;
-  --shadow-fun: 0 6px 0 rgba(0,0,0,0.12);
-  --shadow-card: 0 4px 16px rgba(0,0,0,0.08);
-
-  --bg-main: #FFFDE7;
-  --text-primary: #1A1A2E;
+  --card-radius: 24px;
+  
+  --bg-main: #070a13;
+  --text-primary: #f3f4f6;
 }
 
 body {
@@ -47,29 +29,210 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-main);
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: var(--text-primary);
+  color: inherit;
 }
 
-/* Playful Cartoon Shadow */
-.playful-shadow {
-  box-shadow: 4px 4px 0px 0px #000000;
+/* Headings inside dark containers default to white */
+.bg-slate-950 h1, .bg-slate-950 h2, .bg-slate-950 h3, .bg-slate-950 h4, .bg-slate-950 h5, .bg-slate-950 h6,
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, .bg-slate-900 h4, .bg-slate-900 h5, .bg-slate-900 h6,
+.bg-white h1, .bg-white h2, .bg-white h3, .bg-white h4, .bg-white h5, .bg-white h6,
+.bg-\[\#070a13\] h1, .bg-\[\#070a13\] h2, .bg-\[\#070a13\] h3, .bg-\[\#070a13\] h4, .bg-\[\#070a13\] h5, .bg-\[\#070a13\] h6 {
+  color: #ffffff;
 }
 
-.playful-shadow-lg {
-  box-shadow: 6px 6px 0px 0px #000000;
+/* ==========================================================================
+   Contrast & Typography Overrides (Dark Mode Readability)
+   ========================================================================== */
+
+/* Redefine Text Color Overrides for Slate elements to work beautifully inside dark containers */
+.bg-slate-950 .text-slate-800, .bg-slate-950 .text-slate-700, .bg-slate-950 .text-slate-600,
+.bg-slate-900 .text-slate-800, .bg-slate-900 .text-slate-700, .bg-slate-900 .text-slate-600,
+.bg-white .text-slate-800, .bg-white .text-slate-700, .bg-white .text-slate-600,
+.bg-\[\#070a13\] .text-slate-800, .bg-\[\#070a13\] .text-slate-700, .bg-\[\#070a13\] .text-slate-600,
+.playful-border .text-slate-800, .playful-border .text-slate-700, .playful-border .text-slate-600 {
+  color: #e2e8f0 !important; /* Silver grey on dark theme */
+}
+.bg-slate-950 .text-slate-900,
+.bg-slate-900 .text-slate-900,
+.bg-white .text-slate-900,
+.bg-\[\#070a13\] .text-slate-900 {
+  color: #ffffff !important; /* Pure white on dark theme */
 }
 
-.playful-shadow-sm {
-  box-shadow: 2px 2px 0px 0px #000000;
+/* Ensure inputs remain dark text on light backgrounds for maximum accessibility */
+input, select, textarea {
+  color: #0f172a !important; /* Dark text */
+  background-color: #ffffff !important; /* White background */
+}
+input::placeholder {
+  color: #64748b !important;
 }
 
-/* Rounded and border designs */
+/* Button with bg-white style to translucent dark */
+button.bg-white, a.bg-white, [role="button"].bg-white {
+  background: rgba(30, 41, 59, 0.6) !important;
+  color: #f3f4f6 !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+button.bg-white:hover, a.bg-white:hover, [role="button"].bg-white:hover {
+  background: rgba(99, 102, 241, 0.25) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+}
+
+/* Alert/Special text colors to be bright on dark backgrounds */
+.text-rose-700, .text-rose-800, .text-rose-900 {
+  color: #fca5a5 !important; /* light rose-300 */
+}
+.text-emerald-700, .text-emerald-800, .text-emerald-900 {
+  color: #a7f3d0 !important; /* light emerald-300 */
+}
+.text-amber-700, .text-amber-800, .text-amber-900 {
+  color: #fde047 !important; /* light yellow-300 */
+}
+.text-blue-700, .text-blue-800, .text-blue-900 {
+  color: #93c5fd !important; /* light blue-300 */
+}
+
+/* Sena & Rara avatar labels and locks */
+.bg-slate-200.border.border-slate-300.text-slate-600 {
+  background: rgba(30, 41, 59, 0.7) !important;
+  color: #94a3b8 !important;
+}
+.bg-white.border.border-black\/10.text-amber-700 {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: #fde047 !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+/* ==========================================================================
+   Background & Border Overrides (Dark HUD Theme)
+   ========================================================================== */
+
+/* Override all light backgrounds to be dark translucent */
+.bg-slate-50, .bg-slate-100, .bg-slate-200, .bg-slate-300 {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+.bg-white\/70, .bg-white\/60, .bg-white\/80, .bg-white\/90 {
+  background: rgba(15, 23, 42, 0.75) !important;
+  border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+/* Specific modal/container overrides */
+.bg-\[\#fffef0\] {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-color: rgba(244, 63, 94, 0.4) !important; /* Rose border for extraction modal */
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 24px 0 rgba(244, 63, 94, 0.15) !important;
+}
+
+.bg-\[\#fffbeb\], .bg-\[\#fef3c7\] {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+.bg-indigo-100 {
+  background: rgba(99, 102, 241, 0.2) !important;
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+
+/* Neutralize yellow/amber gradients to dark translucent styles */
+.from-yellow-50, .to-amber-50, .from-yellow-50\/50 {
+  --tw-gradient-from: rgba(15, 23, 42, 0.85) !important;
+  --tw-gradient-to: rgba(15, 23, 42, 0.75) !important;
+  background-color: rgba(15, 23, 42, 0.8) !important;
+}
+
+/* Glassmorphism Cards with Neon Border */
 .playful-border {
-  border: 3px solid #000000;
+  border: 1.5px solid rgba(99, 102, 241, 0.35);
+  background: rgba(15, 23, 42, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 
 .playful-border-sm {
-  border: 2px solid #000000;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Transform black/dark borders into high-tech indigo/slate borders */
+.border-black, .border-3.border-black, .border-2.border-black, [class*="border-black"] {
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+.border-black\/10, .border-black\/20 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Redefine original ad-hoc card colors to sleek glowing glass cards */
+.bg-\[\#fdfbfc\], .bg-white {
+  background: rgba(15, 23, 42, 0.75) !important;
+  color: #f3f4f6 !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+.bg-cream {
+  background: rgba(17, 24, 39, 0.8) !important;
+  color: #f3f4f6 !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+.bg-\[\#bae6fd\] {
+  background: rgba(14, 116, 144, 0.2) !important;
+  color: #e0f2fe !important;
+  border-color: rgba(6, 182, 212, 0.4) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), 0 0 16px 0 rgba(6, 182, 212, 0.15) !important;
+}
+.bg-\[\#bbf7d0\] {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #d1fae5 !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), 0 0 16px 0 rgba(16, 185, 129, 0.15) !important;
+}
+.bg-\[\#fef08a\] {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: #fef3c7 !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), 0 0 16px 0 rgba(245, 158, 11, 0.15) !important;
+}
+.bg-\[\#fecdd3\] {
+  background: rgba(244, 63, 94, 0.15) !important;
+  color: #ffe4e6 !important;
+  border-color: rgba(244, 63, 94, 0.4) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), 0 0 16px 0 rgba(244, 63, 94, 0.15) !important;
+}
+.bg-yellow-50, .bg-\[\#fffbeb\], .bg-\[\#fef3c7\], .bg-amber-50 {
+  background: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #fef3c7 !important;
+}
+.bg-emerald-100 {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.bg-sky-100 {
+  background: rgba(14, 116, 144, 0.15) !important;
+  border-color: rgba(6, 182, 212, 0.3) !important;
+}
+.bg-amber-100 {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+.bg-rose-100 {
+  background: rgba(244, 63, 94, 0.15) !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+/* Premium Ambient Neon Shadows */
+.playful-shadow {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 16px 0 rgba(99, 102, 241, 0.15);
+}
+
+.playful-shadow-lg {
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 24px 0 rgba(99, 102, 241, 0.25);
+}
+
+.playful-shadow-sm {
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2), 0 0 8px 0 rgba(99, 102, 241, 0.1);
 }
 
 /* Bubbly Hover effect */
@@ -77,64 +240,67 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .bubbly-hover:hover {
-  transform: scale(1.04) translateY(-2px);
+  transform: scale(1.03) translateY(-2px);
 }
 .bubbly-hover:active {
-  transform: scale(0.97) translateY(0px);
+  transform: scale(0.98) translateY(0px);
 }
 
-/* 3D Fun Button styles */
+/* 3D Fun Button styles mapped to modern glowing buttons */
 .fun-btn {
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   font-family: var(--font-main);
-  font-weight: 800;
-  font-size: 18px;
+  font-weight: 700;
+  font-size: 16px;
   color: white;
   cursor: pointer;
   transform: translateY(0);
-  transition: transform 0.08s, box-shadow 0.08s;
-  -webkit-text-stroke: 0.5px rgba(0,0,0,0.15);
+  transition: transform 0.1s, box-shadow 0.1s;
+  -webkit-text-stroke: 0px !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  border-radius: 14px !important;
 }
 
 .fun-btn:active:not(:disabled) {
-  transform: translateY(4px);
+  transform: translateY(2px);
 }
 
 .fun-btn-green {
-  background: #4CAF50;
-  box-shadow: 0 6px 0 #2E7D32, 0 8px 12px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3) !important;
 }
 .fun-btn-green:active:not(:disabled) {
-  box-shadow: 0 2px 0 #2E7D32, 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2) !important;
 }
 
 .fun-btn-yellow {
-  background: #FFD600;
-  box-shadow: 0 6px 0 #F9A825, 0 8px 12px rgba(0,0,0,0.15);
-  color: #5D4037 !important;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3) !important;
+  color: #070a13 !important; /* Deep dark text on golden yellow background */
 }
 .fun-btn-yellow:active:not(:disabled) {
-  box-shadow: 0 2px 0 #F9A825, 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2) !important;
 }
 
 .fun-btn-red {
-  background: #F44336;
-  box-shadow: 0 6px 0 #B71C1C, 0 8px 12px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3) !important;
 }
 .fun-btn-red:active:not(:disabled) {
-  box-shadow: 0 2px 0 #B71C1C, 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(244, 63, 94, 0.2) !important;
 }
 
 .fun-btn-blue {
-  background: #1E88E5;
-  box-shadow: 0 6px 0 #0D47A1, 0 8px 12px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3) !important;
 }
 .fun-btn-blue:active:not(:disabled) {
-  box-shadow: 0 2px 0 #0D47A1, 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2) !important;
 }
 
 /* Keyframes shake untuk jawaban salah */
@@ -147,25 +313,6 @@ h1, h2, h3, h4, h5, h6 {
   animation: shake 0.4s ease-in-out;
 }
 
-/* Keyframe untuk Awan Berarak */
-@keyframes cloud-drift {
-  0% { transform: translateX(-10%); }
-  50% { transform: translateX(10%); }
-  100% { transform: translateX(-10%); }
-}
-.animate-cloud-drift {
-  animation: cloud-drift 20s ease-in-out infinite;
-}
-
-/* Keyframe untuk Pin Map yang Membal-Membal */
-@keyframes pin-bounce {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-8px) scale(1.05); }
-}
-.animate-pin-bounce {
-  animation: pin-bounce 2s ease-in-out infinite;
-}
-
 /* Keyframe Confetti Fall */
 @keyframes confetti-fall {
   0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
@@ -174,16 +321,16 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: #ffe082; /* amber-200 */
+  background: rgba(99, 102, 241, 0.3);
   border-radius: 9999px;
   border: 2px solid var(--bg-main);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffd54f; /* amber-300 */
+  background: rgba(99, 102, 241, 0.5);
 }

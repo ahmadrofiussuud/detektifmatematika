@@ -15,8 +15,8 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
     { id: 1, icon: '🌱', bg: 'bg-[#E8F5E9]', border: 'border-emerald-400', label: 'Kelas 1', locked: true },
     { id: 2, icon: '🌿', bg: 'bg-[#C8E6C9]', border: 'border-green-400',   label: 'Kelas 2', locked: true },
     { id: 3, icon: '⭐', bg: 'bg-[#FFF9C4]', border: 'border-amber-400',   label: 'Kelas 3', locked: true },
-    { id: 4, icon: '🌟', bg: 'bg-[#FFE0B2]', border: 'border-orange-400',  label: 'Kelas 4', locked: true },
-    { id: 5, icon: '🚀', bg: 'bg-[#E1F5FE]', border: 'border-blue-400',   label: 'Kelas 5', locked: false },
+    { id: 4, icon: '🌟', bg: 'bg-[#FFE0B2]', border: 'border-orange-400',  label: 'Kelas 4', locked: false },
+    { id: 5, icon: '🚀', bg: 'bg-[#E1F5FE]', border: 'border-blue-400',   label: 'Kelas 5', locked: true },
     { id: 6, icon: '🏆', bg: 'bg-[#F3E5F5]', border: 'border-purple-400', label: 'Kelas 6', locked: true },
   ];
 
@@ -76,7 +76,7 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
             Kamu kelas berapa?
           </h2>
           <p className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider">
-            Pilih kelasmu biar petualangan sesuai untukmu! 🧭
+            Pilih kelasmu biar tingkat kasus penyelidikan sesuai untukmu! 🔎
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export const ClassSelectScreen = ({ onSelectClass }) => {
               className="p-4 bg-emerald-100 border-3 border-black rounded-2xl shadow-sm text-emerald-800 text-center font-black text-sm uppercase tracking-wide flex items-center justify-center gap-1.5"
             >
               <Sparkles size={16} className="text-amber-500 animate-bounce" />
-              Hore! Siap petualangan Kelas {selectedClassLocal}! 🚀
+              Hore! Siap menyelidiki kasus Kelas {selectedClassLocal}! 🕵️
             </motion.div>
           )}
         </AnimatePresence>

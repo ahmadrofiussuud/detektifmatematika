@@ -35,8 +35,8 @@ export const CLASS_CONFIG = {
   4: {
     label: "Kelas 4",
     phase: "B",
-    unlockedWorlds: [1, 2],
-    recommendedWorld: 2,
+    unlockedWorlds: [1, 2, 3],
+    recommendedWorld: 1,
     difficultyLabel: "Menengah",
     maxNumber: 100,
     timeMultiplier: 1.0,

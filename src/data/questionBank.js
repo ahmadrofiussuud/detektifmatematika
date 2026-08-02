@@ -1,6 +1,6 @@
 export const QUESTION_BANK = {
-  // ==================== DUNIA 1 — PENJUMLAHAN & PENGURANGAN ====================
-  // Pos 1: Lumbung Desa Padi (Penjumlahan)
+  // ==================== DUNIA 1 — BILANGAN S.D. 10.000 ====================
+  // Pos 1: Lumbung Desa Padi (Nilai Tempat & Lambang Bilangan)
   "w1-m1-n1": {
     A: [
       { question: "Ada 8 ikat padi di gerobak utara. Ada 7 ikat padi di gerobak selatan. Berapa total ikat padi Pak Tani?", answer: 15 },
@@ -8,9 +8,9 @@ export const QUESTION_BANK = {
       { question: "Di rak atas ada 12 ikat padi, dan di rak bawah ada 6 ikat padi. Berapa total ikat padi?", answer: 18 }
     ],
     B: [
-      { question: "Ada 35 ikat padi di gerobak utara. Ada 27 ikat padi di gerobak selatan. Berapa total ikat padi Pak Tani?", answer: 62 },
-      { question: "Di dalam lumbung ada 48 ikat padi. Pak Tani memasukkan lagi 36 ikat padi. Berapa total padi sekarang?", answer: 84 },
-      { question: "Kelompok tani A menyumbang 59 ikat padi, kelompok tani B menyumbang 25 ikat. Berapa total ikat padi?", answer: 84 }
+      { question: "Berapakah nilai tempat angka 4 pada bilangan 4.520? (Ketik Ribuan, Ratusan, Puluhan, atau Satuan)", answer: "Ribuan", hint: "Angka 4 berada di posisi ribuan pada 4.520." },
+      { question: "Berapakah nilai tempat angka 8 pada bilangan 9.870? (Ketik Ribuan, Ratusan, Puluhan, atau Satuan)", answer: "Ratusan", hint: "Angka 8 berada di posisi ratusan pada 9.870." },
+      { question: "Berapakah nilai tempat angka 2 pada bilangan 3.520? (Ketik Ribuan, Ratusan, Puluhan, atau Satuan)", answer: "Puluhan", hint: "Angka 2 berada di posisi puluhan pada 3.520." }
     ],
     C: [
       { question: "Ada 45.200 ikat padi di lumbung A. Ada 38.400 ikat padi di lumbung B. Berapa total ikat padi seluruhnya?", answer: 83600 },
@@ -25,9 +25,9 @@ export const QUESTION_BANK = {
       { question: "Di truk ada 11 karung beras, diturunkan 4 karung beras lagi ke gudang. Berapa total karung beras di gudang?", answer: 15 }
     ],
     B: [
-      { question: "Ada 48 karung beras di lumbung. Pak Tani membawa masuk 25 karung beras lagi. Berapa total karung beras sekarang?", answer: 73 },
-      { question: "Gudang desa menyimpan 57 karung beras merah dan 38 karung beras putih. Berapa total karung beras di gudang?", answer: 95 },
-      { question: "Truk logistik membawa 64 karung beras bantuan, lalu menambah 29 karung beras lagi dari lumbung. Berapa karung beras di truk?", answer: 93 }
+      { question: "Tuliskan lambang bilangan dari 'delapan ribu sembilan puluh'! (Gunakan titik, contoh: 8.090)", answer: "8.090", hint: "Delapan ribu sembilan puluh ditulis 8.090." },
+      { question: "Tuliskan lambang bilangan dari 'lima ribu empat ratus'! (Gunakan titik, contoh: 5.400)", answer: "5.400", hint: "Lima ribu empat ratus ditulis 5.400." },
+      { question: "Tuliskan lambang bilangan dari 'tiga ribu lima'! (Gunakan titik, contoh: 3.005)", answer: "3.005", hint: "Tiga ribu lima ditulis 3.005." }
     ],
     C: [
       { question: "Pada bilangan 85.420, angka 5 berada pada nilai tempat apa? (Ketik 1 untuk Satuan, 2 untuk Puluhan, 3 untuk Ratusan, 4 untuk Ribuan, 5 untuk Puluh Ribuan)", answer: 4 },
@@ -42,9 +42,9 @@ export const QUESTION_BANK = {
       { question: "Di kandang sapi ada 10 ikat jerami, ditaruh lagi 7 ikat jerami untuk pakan. Berapa total ikat jerami?", answer: 17 }
     ],
     B: [
-      { question: "Ada 56 ikat jerami kering di rak. Pak Tani menambah 19 ikat jerami lagi. Berapa total ikat jerami sekarang?", answer: 75 },
-      { question: "Kandang peternakan menyimpan 62 ikat jerami. Sore ini disetor lagi 29 ikat jerami oleh warga. Berapa total jerami?", answer: 91 },
-      { question: "Pak Tani mengikat 47 ikat jerami kering di kebun utara dan 38 ikat di kebun selatan. Berapa total ikat jerami?", answer: 85 }
+      { question: "Berapakah nilai angka dari digit 5 pada bilangan 3.520?", answer: 500, hint: "Digit 5 berada di tempat ratusan sehingga bernilai 5 × 100 = 500." },
+      { question: "Berapakah nilai angka dari digit 7 pada bilangan 7.420?", answer: 7000, hint: "Digit 7 berada di tempat ribuan sehingga bernilai 7 × 1.000 = 7.000." },
+      { question: "Berapakah nilai angka dari digit 8 pada bilangan 2.180?", answer: 80, hint: "Digit 8 berada di tempat puluhan sehingga bernilai 8 × 10 = 80." }
     ],
     C: [
       { question: "Petani A memanen 65.400 kg padi, petani B memanen 65.290 kg padi. Mana yang memanen lebih banyak? (Ketik 1 untuk Petani A, 2 untuk Petani B)", answer: 1 },
@@ -53,228 +53,235 @@ export const QUESTION_BANK = {
     ]
   },
 
-  // Pos 2: Oleh-Oleh Beringharjo (Pengurangan)
+  // Pos 2: Oleh-Oleh Beringharjo (Membandingkan, Mengurutkan, Pola Bilangan)
   "w1-m2-n1": {
     A: [
-      { question: "Bu Tedjo membeli 14 kotak bakpia. Ibu memberikan 5 kotak bakpia kepada anak-anak. Berapa sisa kotak bakpia sekarang?", answer: 9 },
-      { question: "Ada 12 kotak bakpia pathok di meja. Dimakan adik sebanyak 4 kotak. Sisa berapa kotak bakpia di meja?", answer: 8 },
-      { question: "Sena membawa 15 kotak bakpia untuk oleh-oleh. Sebanyak 7 kotak diberikan kepada tetangga. Berapa sisa kotak bakpia?", answer: 8 }
+      { question: "Jarak Kapal A = 18 meter. Kapal B = 12 meter. Kapal C = 15 meter. Kapal mana yang paling dekat? (Jawab A, B, atau C)", answer: "B" },
+      { question: "Suhu air di titik X = 20 derajat. Di titik Y = 18 derajat. Titik mana yang lebih dingin? (Jawab X atau Y)", answer: "Y" }
     ],
     B: [
-      { question: "Bu Tedjo membeli 75 kotak bakpia. Ibu memberikan 28 kotak bakpia kepada anak-anak. Berapa sisa kotak bakpia sekarang?", answer: 47 },
-      { question: "Persediaan bakpia di toko ada 92 kotak. Hari ini terjual sebanyak 35 kotak. Berapa sisa kotak bakpia di toko?", answer: 57 },
-      { question: "Rara membawa 84 kotak bakpia cokelat untuk pameran. Sebanyak 49 kotak habis dibagikan gratis. Berapa sisa kotak bakpia?", answer: 35 }
+      { question: "Bandingkan bilangan berikut dengan simbol > atau <: 4.520 ... 4.250", answer: ">", hint: "4.520 memiliki 5 ratusan, sedangkan 4.250 memiliki 2 ratusan. Jadi 4.520 lebih besar dari 4.250." },
+      { question: "Bandingkan bilangan berikut dengan simbol > atau <: 7.180 ... 7.810", answer: "<", hint: "7.180 memiliki 1 ratusan, sedangkan 7.810 memiliki 8 ratusan. Jadi 7.180 lebih kecil dari 7.810." },
+      { question: "Bandingkan bilangan berikut dengan simbol > atau <: 9.500 ... 9.500 (Ketik =, >, atau <)", answer: "=", hint: "Kedua bilangan memiliki nilai tempat dan angka yang sama persis." }
     ],
     C: [
-      { question: "Pak Tani memanen 75.000 kg padi. Sebanyak 28.500 kg dijual ke kota. Berapa kg sisa padi Pak Tani sekarang?", answer: 46500 },
-      { question: "Dari stok 92.400 karung pupuk di koperasi, telah disalurkan 35.200 karung. Berapa sisa karung pupuk di koperasi?", answer: 57200 },
-      { question: "Gudang beras memiliki persediaan 84.000 kg beras. Hari ini dikirim 49.500 kg beras. Berapa kg sisa beras di gudang?", answer: 34500 }
+      { question: "Bandingkan tiga lumbung padi. Lumbung A berisi 45.300 kg, B berisi 45.100 kg. Lumbung mana yang stoknya lebih banyak? (Jawab A atau B)", answer: "A" }
     ]
   },
   "w1-m2-n2": {
     A: [
-      { question: "Ada 18 buah jeruk di keranjang. Pengunjung membeli 9 buah jeruk tersebut. Sisa berapa buah jeruk di keranjang?", answer: 9 },
-      { question: "Penjual buah memiliki 15 jeruk manis. Sebanyak 6 jeruk busuk dan dibuang. Berapa sisa jeruk manis yang bagus?", answer: 9 },
-      { question: "Di piring ada 16 buah jeruk, Rara mengambil 8 buah untuk jus. Sisa berapa buah jeruk di piring?", answer: 8 }
+      { question: "Lengkapi urutan nomor pelampung berikut: 14, 15, ..., 17, 18. Angka berapakah yang hilang?", answer: 16 },
+      { question: "Lengkapi urutan ban karet: 8, 9, 10, ..., 12. Angka berapa yang hilang?", answer: 11 }
     ],
     B: [
-      { question: "Ada 82 buah jeruk di keranjang. Pengunjung membeli 36 buah jeruk tersebut. Sisa berapa buah jeruk di keranjang?", answer: 46 },
-      { question: "Di dalam peti terdapat 95 buah jeruk lokal. Sebanyak 47 buah jeruk terjual ke pembeli pertama. Sisa berapa jeruk di peti?", answer: 48 },
-      { question: "Sena memetik 73 jeruk di kebun. Sebanyak 29 jeruk diberikan kepada paman. Sisa berapa buah jeruk Sena?", answer: 44 }
+      { question: "Lengkapi angka yang hilang dari pola bilangan berikut: 1.000, 1.200, 1.400, ...?", answer: 1600, hint: "Pola bertambah 200 secara teratur. Hitung: 1.400 + 200 = 1.600." },
+      { question: "Lengkapi pola bilangan berikut: 4.500, 4.000, 3.500, ...?", answer: 3000, hint: "Pola berkurang 500 secara teratur. Hitung: 3.500 - 500 = 3.000." },
+      { question: "Lengkapi deret berikut: 8.100, 8.150, 8.200, ...?", answer: 8250, hint: "Pola bertambah 50 secara teratur. Hitung: 8.200 + 50 = 8.250." }
     ],
     C: [
-      { question: "Sebuah truk dapat mengangkut 4.500 kg padi. Jika ada 12 truk yang sama, berapa kg total padi yang bisa diangkut?", answer: 54000 },
-      { question: "Ada 72.000 kg pupuk yang akan dibagikan rata ke 8 desa tani. Berapa kg pupuk yang diterima masing-masing desa?", answer: 9000 },
-      { question: "Pak Tani membagikan 85.000 benih padi secara merata kepada 5 kelompok tani. Berapa benih yang didapat setiap kelompok?", answer: 17000 }
+      { question: "Lengkapi urutan nomor pelampung berikut: 125, 250, ..., 500, 625. Angka berapakah yang hilang?", answer: 375 }
     ]
   },
   "w1-m2-n3": {
     A: [
-      { question: "Toko mempunyai 20 lembar kain lurik. Sebanyak 12 lembar kain lurik sudah terjual. Berapa sisa lembar kain lurik?", answer: 8 },
-      { question: "Rara membawa 16 gulung kain lurik ke pasar tradisional. Terjual 9 gulung. Sisa berapa gulung kain lurik?", answer: 7 },
-      { question: "Di lemari pajang ada 18 lembar kain lurik tenun. Pengunjung mengambil 10 lembar untuk dibeli. Sisa berapa kain lurik?", answer: 8 }
+      { question: "Ada 13 kepiting jantan dan 6 kepiting betina. Berapa total kepiting pasir?", answer: 19 },
+      { question: "Rara mengumpulkan 11 kerang, Sena mengumpulkan 8 kerang. Berapa total kerang?", answer: 19 }
     ],
     B: [
-      { question: "Toko mempunyai 90 lembar kain lurik. Sebanyak 47 lembar kain lurik sudah terjual. Berapa sisa lembar kain lurik?", answer: 43 },
-      { question: "Pengrajin tenun memproduksi 84 lembar kain lurik khas Yogyakarta. Sebanyak 39 lembar dibeli oleh butik ternama. Berapa sisa kain lurik?", answer: 45 },
-      { question: "Persediaan kain lurik merah di gudang ada 75 lembar. Terjual sebanyak 28 lembar hari ini. Berapa sisa kain lurik merah?", answer: 47 }
+      { question: "Hitung penjumlahan susun berikut: 3.250 + 1.480!", answer: 4730, hint: "Jumlahkan kolom demi kolom dari kanan: 0+0=0, 5+8=13 (tulis 3 simpan 1), 2+4+simpanan 1=7, 3+1=4. Hasil: 4.730." },
+      { question: "Hitung pengurangan susun berikut: 5.420 - 1.250!", answer: 4170, hint: "Lakukan pengurangan dari kanan. Di puluhan, 2-5 tidak cukup, pinjam dari ratusan. Hasil: 4.170." },
+      { question: "Hitung hasil dari 8.350 - 2.820!", answer: 5530, hint: "Lakukan pengurangan dari kanan. Di ratusan, 3-8 tidak cukup, pinjam dari ribuan. Hasil: 5.530." }
     ],
     C: [
-      { question: "Sena membeli cangkul seharga Rp45.000 dan sabit seharga Rp32.500. Ia membayar dengan uang Rp100.000. Berapa rupiah kembalian yang diterima Sena?", answer: 22500 },
-      { question: "Ibu membeli bibit bunga seharga Rp55.000. Jika ia membayar dengan dua lembar uang Rp50.000, berapa rupiah kembaliannya?", answer: 45000 },
-      { question: "Rara membeli 3 keranjang mangga dengan total harga Rp75.000. Berapa rupiah harga 1 keranjang mangga?", answer: 25000 }
+      { question: "Sena menemukan kepiting pasir kecil. Ada 485 kepiting jantan dan 378 kepiting betina. Berapa total kepiting pasir?", answer: 863 },
+      { question: "Hitung hasil penjumlahan susun berikut: 45.200 + 38.400!", answer: 83600 }
     ]
   },
-
-  // Pos 3: Pantai Parangtritis (Mengenal Angka & Urutan)
   "w1-m3-n1": {
     A: [
-      { question: "Sena menemukan kepiting pasir kecil. Ada 13 kepiting jantan dan 6 kepiting betina. Berapa total kepiting pasir?", answer: 19 },
-      { question: "Di tepi pantai ada 11 kepiting merah dan 8 kepiting hitam merayap di batu. Berapa jumlah kepiting pasir?", answer: 19 },
-      { question: "Rara menangkap 12 kepiting pasir kecil, lalu melepaskan 5 kepiting kembali ke laut. Berapa kepiting yang tersisa di ember?", answer: 7 }
+      { question: "Ada 3 ikat rambutan. Setiap ikat berisi 4 buah rambutan. Berapa total buah rambutan?", answer: 12 },
+      { question: "Nelayan membawa 2 sisir pisang. Setiap sisir berisi 9 buah pisang. Berapa total buah pisang?", answer: 18 }
     ],
     B: [
-      { question: "Sena menemukan kepiting pasir kecil. Ada 58 kepiting jantan dan 37 kepiting betina. Berapa total kepiting pasir?", answer: 95 },
-      { question: "Nelayan mengumpulkan 64 kepiting pasir besar dan 29 kepiting pasir kecil. Berapa total kepiting pasir yang dikumpulkan nelayan?", answer: 93 },
-      { question: "Di area penangkaran pantai ada 85 kepiting. Sebanyak 38 kepiting dilepasliarkan ke laut. Berapa sisa kepiting di penangkaran?", answer: 47 }
+      { question: "Ibu membeli 6 kotak bakpia. Setiap kotak berisi 8 bakpia. Berapa total bakpia yang dibeli Ibu?", answer: 48, hint: "Gunakan perkalian perkalian dasar: 6 kotak × 8 bakpia = 48 bakpia." },
+      { question: "Sena menata 7 baris bibit tanaman. Setiap baris berisi 9 bibit. Berapa total bibit tanaman?", answer: 63, hint: "Gunakan perkalian perkalian dasar: 7 baris × 9 bibit = 63 bibit." },
+      { question: "Rara membeli 4 bungkus gethuk. Setiap bungkus berisi 5 potong gethuk. Berapa total potong gethuk?", answer: 20, hint: "Gunakan perkalian perkalian dasar: 4 bungkus × 5 gethuk = 20 gethuk." }
     ],
     C: [
-      { question: "Pak Tani memanen 35.800 kg padi pada hari Senin dan 42.150 kg pada hari Selasa. Berapa kg total panen selama dua hari?", answer: 77950 },
-      { question: "Koperasi desa menyalurkan 18.250 kg beras merah dan 24.300 kg beras putih. Berapa kg total beras yang disalurkan koperasi?", answer: 42550 },
-      { question: "Gudang logistik menampung 95.000 kg jagung. Setelah dikirim 38.600 kg ke pabrik pakan, berapa kg sisa jagung di gudang?", answer: 56400 }
+      { question: "Sebuah truk mengangkut 12 kotak besar. Setiap kotak berisi 12 kaleng susu. Berapa total kaleng susu?", answer: 144 }
     ]
   },
   "w1-m3-n2": {
     A: [
-      { question: "Lengkapi urutan nomor pelampung berikut: 14, 15, ..., 17, 18. Angka berapakah yang hilang?", answer: 16 },
-      { question: "Lengkapi deret nomor penyelamat pantai berikut: 8, 9, 10, ..., 12. Angka berapakah yang tepat?", answer: 11 },
-      { question: "Lengkapi deret bilangan loncat berikut: 2, 4, 6, ..., 10. Angka berapakah yang tepat mengisi titik-titik?", answer: 8 }
+      { question: "Ada 3 keranjang di perahu. Setiap keranjang berisi 5 buah pisang. Berapa total buah pisang?", answer: 15 }
     ],
     B: [
-      { question: "Lengkapi urutan nomor pelampung berikut: 54, 57, ..., 63, 66. Angka berapakah yang hilang?", answer: 60 },
-      { question: "Deret nomor kapal penyelamat pantai adalah: 12, 16, 20, ..., 28. Nomor berapakah yang kosong?", answer: 24 },
-      { question: "Rara menyusun nomor loket pantai: 81, 72, ..., 54, 45. Angka berapakah yang hilang dalam urutan mundur tersebut?", answer: 63 }
+      { question: "Ada 72 buah jeruk yang akan dimasukkan ke 8 keranjang secara sama rata. Berapa buah jeruk dalam setiap keranjang?", answer: 9, hint: "Gunakan pembagian dasar: 72 buah ÷ 8 keranjang = 9 jeruk per keranjang." },
+      { question: "Rara membagikan 54 kue lupis secara rata kepada 6 temannya. Berapa kue lupis yang didapat setiap teman?", answer: 9, hint: "Gunakan pembagian dasar: 54 kue ÷ 6 orang = 9 kue per orang." },
+      { question: "Sebanyak 48 keping koin dibagikan sama rata ke dalam 6 kantong detektif. Berapa koin per kantong?", answer: 8, hint: "Gunakan pembagian dasar: 48 koin ÷ 6 kantong = 8 koin per kantong." }
     ],
     C: [
-      { question: "Lengkapi urutan bilangan cacah berikut: 25.000, 50.000, ..., 100.000. Angka berapakah yang hilang?", answer: 75000 },
-      { question: "Lengkapi deret bilangan berpola berikut: 12.000, 24.000, 36.000, ..., 60.000. Nomor berapakah yang kosong?", answer: 48000 },
-      { question: "Lengkapi pola deret mundur berikut: 90.000, 80.000, 70.000, ..., 50.000. Urutan angka berapakah yang kosong?", answer: 60000 }
+      { question: "Ada 720 buah jeruk yang akan dibagikan ke 8 desa tani secara sama rata. Berapa buah jeruk per desa?", answer: 90 }
     ]
   },
   "w1-m3-n3": {
     A: [
-      { question: "Jarak Kapal A = 18 meter. Kapal B = 12 meter. Kapal C = 15 meter. Kapal mana yang paling dekat? (Ketik huruf B)", answer: "B" },
-      { question: "Nelayan melihat tiga mercusuar. Mercusuar A jaraknya 19m, B jaraknya 11m, C jaraknya 16m. Mercusuar mana yang paling dekat? (Ketik B)", answer: "B" },
-      { question: "Ada 3 pulau kecil. Pulau X berjarak 8m, Pulau Y berjarak 14m, Pulau Z berjarak 10m. Pulau mana yang paling jauh? (Ketik Y)", answer: "Y" }
+      { question: "Ada 5 meja memesan soto. Setiap meja memesan 2 mangkuk soto. Berapa total mangkuk soto?", answer: 10 }
     ],
     B: [
-      { question: "Jarak Kapal A = 85 meter. Kapal B = 72 meter. Kapal C = 93 meter. Kapal mana yang paling dekat? (Ketik huruf B)", answer: "B" },
-      { question: "Mercusuar memantau Kapal X berjarak 76 meter, Kapal Y berjarak 82 meter, Kapal Z berjarak 64 meter. Kapal mana yang berjarak paling dekat? (Ketik Z)", answer: "Z" },
-      { question: "Sena mengukur jarak 3 karang penahan ombak. Karang A = 54 meter, Karang B = 45 meter, Karang C = 62 meter. Karang mana yang paling jauh? (Ketik C)", answer: "C" }
+      { question: "Toko memiliki 23 gulung kain lurik untuk dibagikan ke 5 pembeli secara sama rata. Berapa gulung kain lurik yang tersisa (tidak terbagi)?", answer: 3, hint: "Lakukan pembagian bersisa: 23 ÷ 5 = 4 dengan sisa 3 gulung kain." },
+      { question: "Sebanyak 34 butir kelereng dibagi rata ke 4 anak. Berapa butir sisa kelereng yang tidak terbagi?", answer: 2, hint: "Lakukan pembagian bersisa: 34 ÷ 4 = 8 dengan sisa 2 butir kelereng." },
+      { question: "Raka membagikan 17 buah apel kepada 3 orang secara sama rata. Berapa sisa buah apel Raka?", answer: 2, hint: "Lakukan pembagian bersisa: 17 ÷ 3 = 5 dengan sisa 2 buah apel." }
     ],
     C: [
-      { question: "Bandingkan tiga lumbung padi. Lumbung A berisi 45.300 kg, Lumbung B berisi 45.100 kg, Lumbung C berisi 45.250 kg. Lumbung mana yang isinya paling sedikit? (Ketik B)", answer: "B" },
-      { question: "Bandingkan tabungan tiga petani di koperasi desa. Petani X memiliki Rp87.000, Petani Y memiliki Rp91.000, Petani Z memiliki Rp84.000. Petani mana yang memiliki tabungan paling banyak? (Ketik Y)", answer: "Y" },
-      { question: "Tiga desa mengajukan anggaran perbaikan irigasi: Desa A sebesar Rp74.000, Desa B sebesar Rp76.000, Desa C sebesar Rp72.000. Desa mana yang mengajukan anggaran terkecil? (Ketik C)", answer: "C" }
+      { question: "Gudang kain membagikan 843 lembar kain ke 10 agen secara rata. Berapa lembar kain yang tersisa?", answer: 3 }
+    ]
+  },
+  "w1-m4-n1": {
+    A: [
+      { question: "Lengkapi urutan ban karet: 8, 9, 10, ..., 12. Angka berapa yang hilang?", answer: 11 }
+    ],
+    B: [
+      { question: "Hitunglah hasil dari operasi campuran berikut: 8 + 6 × 5 !", answer: 38, hint: "Dahulukan perkalian: 6 × 5 = 30. Kemudian hitung 8 + 30 = 38." },
+      { question: "Hitunglah hasil dari operasi campuran berikut: 20 - 12 ÷ 3 !", answer: 16, hint: "Dahulukan pembagian: 12 ÷ 3 = 4. Kemudian hitung 20 - 4 = 16." },
+      { question: "Hitunglah hasil dari operasi campuran berikut: (5 + 3) × 4 !", answer: 32, hint: "Dahulukan pengerjaan dalam tanda kurung: 5 + 3 = 8. Kemudian kalikan 8 × 4 = 32." }
+    ],
+    C: [
+      { question: "Hitunglah hasil dari operasi campuran berikut: 125 + 250 × 4 !", answer: 1125 }
+    ]
+  },
+  "w1-m4-n2": {
+    A: [
+      { question: "Hitunglah hasil pengurangan sederhana: 18 - 9 =", answer: 9 }
+    ],
+    B: [
+      { question: "Rara menemukan 3 lembar uang Rp2.000 dan 1 keping uang logam Rp1.000. Berapa rupiah total nilainya?", answer: 7000, hint: "Hitung: (3 × Rp2.000) + Rp1.000 = Rp6.000 + Rp1.000 = Rp7.000." },
+      { question: "Sena mengumpulkan 2 lembar uang Rp5.000 dan 2 keping uang Rp500. Berapa rupiah total nilai uang Sena?", answer: 11000, hint: "Hitung: (2 × Rp5.000) + (2 × Rp500) = Rp10.000 + Rp1.000 = Rp11.000." },
+      { question: "Tuliskan nominal 'lima ribu lima ratus rupiah' dalam angka! (Gunakan titik, tanpa Rp, contoh: 5.500)", answer: "5.500", hint: "Tuliskan angka nominal lima ribu lima ratus: 5.500." }
+    ],
+    C: [
+      { question: "Rara menemukan 3 lembar uang Rp20.000 dan 1 lembar uang Rp10.000. Berapa rupiah total nilainya?", answer: 70000 }
+    ]
+  },
+  "w1-m4-n3": {
+    A: [
+      { question: "Suhu air di titik X = 20 derajat. Di titik Y = 18 derajat. Titik mana yang lebih dingin? (Jawab X atau Y)", answer: "Y" }
+    ],
+    B: [
+      { question: "Pak Tani membayar belanjaan seharga Rp7.500 menggunakan selembar uang Rp10.000. Berapa rupiah uang kembaliannya?", answer: 2500, hint: "Uang kembalian = Uang Bayar - Harga Belanjaan. Hitung: Rp10.000 - Rp7.500 = Rp2.500." },
+      { question: "Raka membeli 3 buku tulis seharga Rp2.500 per buku. Ia membayar dengan uang Rp10.000. Berapa rupiah kembaliannya?", answer: 2500, hint: "Total belanja = 3 × Rp2.500 = Rp7.500. Kembalian = Rp10.000 - Rp7.500 = Rp2.500." },
+      { question: "Sena membeli penggaris Rp1.500 dan pensil Rp1.500. Ia membayar dengan uang Rp5.000. Berapa rupiah kembaliannya?", answer: 2000, hint: "Total belanja = Rp1.500 + Rp1.500 = Rp3.000. Kembalian = Rp5.000 - Rp3.000 = Rp2.000." }
+    ],
+    C: [
+      { question: "Pak Tani membayar pupuk seharga Rp75.000 menggunakan selembar uang Rp100.000. Berapa rupiah uang kembaliannya?", answer: 25000 }
     ]
   },
 
-  // ==================== DUNIA 2 — PERKALIAN & PEMBAGIAN & PECAHAN ====================
-  // Pos 1: Pasar Terapung Lok Baintan (Perkalian)
+  // ==================== DUNIA 2 — PECAHAN ====================
+  // Pos 1: Pasar Terapung Lok Baintan (Pecahan Senilai & Campuran)
   "w2-m1-n1": {
     A: [
       { question: "Acil membuat 3 ikat rambutan. Setiap ikat berisi 4 buah rambutan. Berapa total buah rambutan?", answer: 12 },
-      { question: "Ada 4 ikat rambutan manis di atas tikar perahu. Setiap ikat berisi 3 buah rambutan. Berapa jumlah rambutan?", answer: 12 },
-      { question: "Rara membeli 5 ikat rambutan aceh. Setiap ikat berisi 2 buah rambutan. Berapa total rambutan Rara?", answer: 10 }
+      { question: "Nelayan membawa 2 sisir pisang raja. Setiap sisir berisi 9 buah pisang. Berapa total buah pisang?", answer: 18 }
     ],
     B: [
-      { question: "Acil membuat 6 ikat rambutan. Setiap ikat berisi 9 buah rambutan. Berapa total buah rambutan?", answer: 54 },
-      { question: "Di dalam keranjang bambu acil ada 8 ikat rambutan. Setiap ikat berisi 7 buah rambutan. Berapa total rambutan?", answer: 56 },
-      { question: "Sena membeli 7 ikat rambutan kupas. Setiap ikat berisi 8 buah rambutan. Berapa total buah rambutan?", answer: 56 }
+      { question: "Apakah pecahan 2/4 senilai dengan 1/2? (Ketik Ya atau Tidak)", answer: "Ya" },
+      { question: "Apakah pecahan 3/9 senilai dengan 1/3? (Ketik Ya atau Tidak)", answer: "Ya" },
+      { question: "Apakah pecahan 2/5 senilai dengan 4/10? (Ketik Ya atau Tidak)", answer: "Ya" }
     ],
     C: [
       { question: "Tentukan KPK dari bilangan 4 dan 6!", answer: 12 },
-      { question: "Berapakah Kelipatan Persekutuan Terkecil (KPK) dari 8 dan 12?", answer: 24 },
-      { question: "Tentukan KPK dari bilangan 5 dan 10!", answer: 10 }
+      { question: "Berapakah Kelipatan Persekutuan Terkecil (KPK) dari 8 dan 12?", answer: 24 }
     ]
   },
   "w2-m1-n2": {
     A: [
-      { question: "Ada 3 keranjang di perahu klotok. Setiap keranjang berisi 5 buah pisang. Berapa total buah pisang?", answer: 15 },
-      { question: "Rara menata 4 wadah kayu pisang ambon. Setiap wadah berisi 4 buah pisang. Berapa total buah pisang?", answer: 16 },
-      { question: "Nelayan membawa 2 sisir pisang raja di perahu. Setiap sisir berisi 9 buah pisang. Berapa total buah pisang?", answer: 18 }
+      { question: "Ada 3 keranjang di perahu. Setiap keranjang berisi 5 buah pisang. Berapa total buah pisang?", answer: 15 },
+      { question: "Rara menata 4 wadah kayu. Setiap wadah berisi 4 buah pisang. Berapa total buah pisang?", answer: 16 }
     ],
     B: [
-      { question: "Ada 4 keranjang di perahu klotok. Setiap keranjang berisi 12 buah pisang. Berapa total buah pisang?", answer: 48 },
-      { question: "Di dermaga penimbunan terdapat 6 keranjang buah pisang emas. Setiap keranjang berisi 15 buah pisang. Berapa total buah pisang?", answer: 90 },
-      { question: "Acil menjual 7 keranjang pisang kepok untuk digoreng. Setiap keranjang berisi 11 buah pisang. Berapa total buah pisang?", answer: 77 }
+      { question: "Sederhanakan pecahan 6/8 ke bentuk paling sederhana! (Ketik dalam bentuk a/b, misal: 3/4)", answer: "3/4" },
+      { question: "Sederhanakan pecahan 5/10 ke bentuk paling sederhana! (Ketik dalam bentuk a/b, misal: 1/2)", answer: "1/2" },
+      { question: "Sederhanakan pecahan 9/12 ke bentuk paling sederhana! (Ketik dalam bentuk a/b, misal: 3/4)", answer: "3/4" }
     ],
     C: [
-      { question: "Lampu merah berkedip setiap 6 detik. Lampu hijau berkedip setiap 8 detik. Pada detik ke berapa kedua lampu berkedip bersamaan pertama kalinya?", answer: 24 },
-      { question: "Bus A berangkat setiap 10 menit. Bus B berangkat setiap 15 menit. Setiap berapa menit kedua bus berangkat bersamaan dari terminal?", answer: 30 },
-      { question: "Sena berenang setiap 4 hari sekali. Rara berenang setiap 6 hari sekali. Jika hari ini mereka berenang bersama, berapa hari lagi mereka berenang bersama lagi?", answer: 12 }
+      { question: "Lampu merah berkedip setiap 6 detik. Lampu hijau setiap 8 detik. Pada detik ke berapa berkedip bersamaan pertama kalinya?", answer: 24 },
+      { question: "Bus A setiap 10 menit. Bus B setiap 15 menit. Setiap berapa menit kedua bus berangkat bersamaan?", answer: 30 }
     ]
   },
   "w2-m1-n3": {
     A: [
       { question: "Ada 5 meja memesan soto Banjar. Setiap meja memesan 2 mangkuk soto. Berapa total mangkuk soto?", answer: 10 },
-      { question: "Rombongan turis di perahu warung terapung memesan soto. Ada 3 meja, masing-masing memesan 4 mangkuk soto Banjar. Berapa total mangkuk soto?", answer: 12 },
-      { question: "Penjual soto Banjar menyajikan makanan hangat. Ada 4 piring di nampan, masing-masing berisi 3 mangkuk soto. Berapa total soto?", answer: 12 }
+      { question: "Rombongan memesan soto. Ada 3 meja, masing-masing memesan 4 mangkuk soto. Berapa total soto?", answer: 12 }
     ],
     B: [
-      { question: "Ada 7 meja memesan soto Banjar. Setiap meja memesan 5 mangkuk soto. Berapa total mangkuk soto?", answer: 35 },
-      { question: "Keluarga besar memesan soto Banjar di warung terapung. Ada 8 meja, masing-masing memesan 6 mangkuk soto Banjar. Berapa total mangkuk soto?", answer: 48 },
-      { question: "Pramusaji warung menyajikan soto Banjar hangat. Ada 9 meja yang memesan masing-masing 4 mangkuk soto. Berapa total mangkuk soto?", answer: 36 }
+      { question: "Ubah pecahan biasa 7/3 menjadi pecahan campuran! (Contoh ketik: 2 1/3)", answer: "2 1/3" },
+      { question: "Ubah pecahan biasa 9/4 menjadi pecahan campuran! (Contoh ketik: 2 1/4)", answer: "2 1/4" },
+      { question: "Ubah pecahan biasa 5/2 menjadi pecahan campuran! (Contoh ketik: 2 1/2)", answer: "2 1/2" }
     ],
     C: [
-      { question: "Dua orang ronda memukul kentongan bersamaan. Penjaga A memukul setiap 12 menit, penjaga B setiap 18 menit. Setelah berapa menit mereka memukul kentongan bersamaan lagi?", answer: 36 },
-      { question: "Dua alarm disetel berbunyi berkala. Alarm A berbunyi setiap 15 menit, alarm B setiap 20 menit. Setelah berapa menit kedua alarm berbunyi bersamaan?", answer: 60 },
-      { question: "Ali mengunjungi perpustakaan setiap 8 hari sekali, Budi setiap 6 hari sekali. Berapa hari sekali mereka akan bertemu di perpustakaan?", answer: 24 }
+      { question: "Dua orang ronda memukul kentongan bersamaan. Penjaga A setiap 12 menit, B setiap 18 menit. Setelah berapa menit memukul bersamaan lagi?", answer: 36 },
+      { question: "Dua alarm berbunyi berkala. Alarm A setiap 15 menit, B setiap 20 menit. Setelah berapa menit berbunyi bersamaan?", answer: 60 }
     ]
   },
 
-  // Pos 2: Tanjung Puting (Pembagian)
+  // Pos 2: Tanjung Puting (Membandingkan, Mengurutkan, Persen, Desimal)
   "w2-m2-n1": {
     A: [
       { question: "Dokter membawa 12 buah pisang emas. Pisang dibagikan rata kepada 3 anak orangutan. Berapa buah pisang per anak?", answer: 4 },
-      { question: "Ada 10 buah pisang matang dibagikan rata kepada 2 ekor anak orangutan. Berapa buah pisang didapat setiap anak orangutan?", answer: 5 },
-      { question: "Sena memegang 15 pisang manis untuk ditaruh di 3 piring makan anak orangutan secara merata. Berapa buah pisang per piring?", answer: 5 }
+      { question: "Ada 10 buah pisang matang dibagikan rata kepada 2 ekor anak orangutan. Berapa buah pisang didapat setiap anak?", answer: 5 }
     ],
     B: [
-      { question: "Dokter membawa 48 buah pisang emas. Pisang dibagikan rata kepada 6 anak orangutan. Berapa buah pisang per anak?", answer: 8 },
-      { question: "Tim rehabilitasi membagikan 56 buah pisang susu secara merata kepada 7 kandang orangutan. Berapa buah pisang per kandang?", answer: 8 },
-      { question: "Rara menghitung ada 72 pisang liar yang dibagikan merata kepada 8 anak orangutan. Berapa pisang yang diterima setiap anak orangutan?", answer: 9 }
+      { question: "Bandingkan pecahan berikut dengan simbol > atau <: 1/2 ... 1/3", answer: ">" },
+      { question: "Bandingkan pecahan berikut dengan simbol > atau <: 2/5 ... 3/5", answer: "<" },
+      { question: "Bandingkan pecahan berikut dengan simbol > atau <: 3/4 ... 2/3", answer: ">" }
     ],
     C: [
       { question: "Tentukan FPB dari bilangan 12 dan 18!", answer: 6 },
-      { question: "Berapakah Faktor Persekutuan Terbesar (FPB) dari 15 dan 25?", answer: 5 },
-      { question: "Tentukan FPB dari bilangan 24 dan 36!", answer: 12 }
+      { question: "Berapakah Faktor Persekutuan Terbesar (FPB) dari 15 dan 25?", answer: 5 }
     ]
   },
   "w2-m2-n2": {
     A: [
-      { question: "Ada 15 bibit kantong semar. Bbit diletakkan merata ke dalam 3 kotak. Berapa bibit di setiap kotak?", answer: 5 },
-      { question: "Sena merapikan 12 bibit kantong semar hias liar ke dalam 2 baris penanaman secara merata. Berapa bibit kantong semar per baris?", answer: 6 },
-      { question: "Di lab botani terdapat 16 tanaman kantong semar kecil yang ditaruh di 4 rak kaca secara merata. Berapa tanaman per rak?", answer: 4 }
+      { question: "Ada 15 bibit kantong semar. Bibit diletakkan merata ke dalam 3 kotak. Berapa bibit di setiap kotak?", answer: 5 },
+      { question: "Di lab terdapat 16 tanaman kantong semar kecil yang ditaruh di 4 rak kaca secara merata. Berapa tanaman per rak?", answer: 4 }
     ],
     B: [
-      { question: "Ada 35 bibit kantong semar. Bibit diletakkan merata ke dalam 5 kotak. Berapa bibit di setiap kotak?", answer: 7 },
-      { question: "Petugas kebun botani menyusun 63 tanaman kantong semar langka ke dalam 9 area bedengan secara merata. Berapa tanaman di setiap bedengan?", answer: 7 },
-      { question: "Terdapat 56 bibit kantong semar liar hutan hujan yang dikelompokkan merata ke dalam 8 pot besar. Berapa bibit di setiap pot besar?", answer: 7 }
+      { question: "Ubah pecahan biasa 3/5 menjadi bentuk persen! (Contoh tulis: 60%)", answer: "60%" },
+      { question: "Ubah pecahan biasa 1/4 menjadi bentuk persen! (Contoh tulis: 25%)", answer: "25%" },
+      { question: "Ubah pecahan biasa 7/10 menjadi bentuk persen! (Contoh tulis: 70%)", answer: "70%" }
     ],
     C: [
-      { question: "Ibu memiliki 12 apel dan 18 jeruk untuk dibagikan ke beberapa anak secara merata. Berapa anak terbanyak yang bisa menerima buah tersebut?", answer: 6 },
-      { question: "Sena mempunyai 20 kelereng merah dan 30 kelereng biru. Ia ingin membaginya ke dalam beberapa kantong plastik secara rata. Berapa kantong plastik terbanyak yang dibutuhkan?", answer: 10 },
-      { question: "Rara membuat 24 kue sus dan 36 kue mangkok. Kue-kue itu akan ditaruh di piring saji secara rata. Berapa piring terbanyak yang dibutuhkan?", answer: 12 }
+      { question: "Ibu memiliki 12 apel dan 18 jeruk untuk dibagikan rata. Berapa anak terbanyak yang bisa menerima buah tersebut?", answer: 6 },
+      { question: "Sena mempunyai 20 kelereng merah dan 30 kelereng biru. Berapa kantong plastik terbanyak yang dibutuhkan agar dibagi rata?", answer: 10 }
     ]
   },
   "w2-m2-n3": {
     A: [
       { question: "Ada 16 pot anggrek hitam. Pot disusun merata di 4 rak kaca. Berapa pot anggrek di setiap rak?", answer: 4 },
-      { question: "Rara memajang 10 pot anggrek hitam khas Kalimantan yang langka di 2 etalase pameran secara merata. Berapa pot di setiap etalase?", answer: 5 },
-      { question: "Di ruang laboratorium botani ada 12 pot anggrek hitam anakan yang diletakkan merata di 3 meja khusus. Berapa pot di setiap meja?", answer: 4 }
+      { question: "Terdapat 12 pot anggrek hitam anakan yang diletakkan merata di 3 meja. Berapa pot di setiap meja?", answer: 4 }
     ],
     B: [
-      { question: "Ada 72 pot anggrek hitam. Pot disusun merata di 8 rak kaca. Berapa pot anggrek di setiap rak?", answer: 9 },
-      { question: "Toko bunga memajang 54 pot anggrek hitam di 6 rak pajangan depan secara merata. Berapa pot anggrek di setiap rak?", answer: 9 },
-      { question: "Petani anggrek menata 81 pot anggrek hitam premium di 9 baris meja pameran botani secara merata. Berapa pot anggrek di setiap baris?", answer: 9 }
+      { question: "Ubah pecahan 1/2 menjadi pecahan desimal! (Contoh tulis: 0,5)", answer: "0,5" },
+      { question: "Ubah pecahan 4/5 menjadi pecahan desimal! (Contoh tulis: 0,8)", answer: "0,8" },
+      { question: "Ubah pecahan 3/10 menjadi pecahan desimal! (Contoh tulis: 0,3)", answer: "0,3" }
     ],
     C: [
-      { question: "Pak Tani memanen 40 kg melon dan 60 kg semangka. Ia ingin memasukkannya ke dalam keranjang dengan jumlah sama banyak. Berapa keranjang terbanyak yang dibutuhkan?", answer: 20 },
-      { question: "Sekolah membagikan bantuan 45 buku tulis dan 75 pensil secara rata kepada siswa berprestasi. Berapa siswa terbanyak yang menerima bantuan?", answer: 15 },
-      { question: "Sebanyak 32 bibit mangga dan 48 bibit rambutan akan ditanam di beberapa baris kebun secara rata. Berapa baris terbanyak yang bisa dibuat?", answer: 16 }
+      { question: "Pak Tani memanen 40 kg melon dan 60 kg semangka. Berapa keranjang terbanyak yang dibutuhkan agar buah terbagi rata?", answer: 20 },
+      { question: "Sebanyak 32 bibit mangga dan 48 bibit rambutan akan ditanam di beberapa baris secara rata. Berapa baris terbanyak yang bisa dibuat?", answer: 16 }
     ]
   },
 
-  // Pos 3: Sungai Mahakam (Pecahan)
+  // Pos 3: Boss Fight - Perahu Klotok Tersesat (Operasi Tambah & Kurang Pecahan Penyebut Sama)
   "w2-m3-n1": {
     A: [
       { question: "Wilayah air dibagi menjadi 2 zona. 1 zona adalah area aman pesut. Berapa pecahan area aman? (Ketik 1/2)", answer: "1/2" },
-      { question: "Sebuah papan peta perlindungan pesut dibagi 4 kotak. Rara memberi warna hijau pada 2 kotak. Berapa pecahan kotak yang diwarnai? (Ketik 1/2)", answer: "1/2" }
+      { question: "Sebuah papan dibagi 4 kotak. Rara mewarnai 2 kotak. Berapa pecahan kotak yang diwarnai? (Ketik 1/2)", answer: "1/2" }
     ],
     B: [
-      { question: "Wilayah air dibagi menjadi 4 zona. Sebanyak 3 zona adalah area aman pesut. Berapa pecahan area aman? (Ketik 3/4)", answer: "3/4" },
-      { question: "Tim navigasi sungai membagi jalur menjadi 4 ruas. Sebanyak 3 ruas sudah dipasangi pelampung penanda. Berapa pecahan ruas yang ditandai? (Ketik 3/4)", answer: "3/4" }
+      { question: "Hitung hasil dari 2/7 + 3/7! (Contoh tulis: 5/7)", answer: "5/7" },
+      { question: "Hitung hasil dari 4/9 + 1/9! (Contoh tulis: 5/9)", answer: "5/9" },
+      { question: "Hitung hasil dari 3/10 + 4/10! (Contoh tulis: 7/10)", answer: "7/10" }
     ],
     C: [
       { question: "Tentukan KPK dari 9 dan 12!", answer: 36 },
@@ -283,172 +290,174 @@ export const QUESTION_BANK = {
   },
   "w2-m3-n2": {
     A: [
-      { question: "Kayu bakar dipotong menjadi 2 bagian. Rara memakai 1 bagian untuk memasak. Berapa pecahan kayu yang dipakai? (Ketik 1/2)", answer: "1/2" },
-      { question: "Nelayan membelah kayu bakar kering menjadi 4 potongan. Sebanyak 2 potongan dimasukkan ke perapian tungku. Berapa pecahan kayu yang dipakai? (Ketik 1/2)", answer: "1/2" }
+      { question: "Kayu bakar dipotong menjadi 2 bagian. Rara memakai 1 bagian. Berapa pecahan kayu yang dipakai? (Ketik 1/2)", answer: "1/2" },
+      { question: "Papan kayu dipotong menjadi 4 bagian. Rara mengambil 2 bagian. Berapa pecahan kayu yang diambil? (Ketik 1/2)", answer: "1/2" }
     ],
     B: [
-      { question: "Kayu bakar dipotong menjadi 4 bagian. Rara memakai 1 bagian untuk memasak. Berapa pecahan kayu yang dipakai? (Ketik 1/4)", answer: "1/4" },
-      { question: "Sena memotong sebuah papan kayu logistik menjadi 4 bagian sama besar. Rara mengambil 1 bagian untuk menambal lantai dapur perahu. Berapa pecahan kayu yang diambil Rara? (Ketik 1/4)", answer: "1/4" }
+      { question: "Hitung hasil dari 5/8 - 1/8 ke bentuk paling sederhana! (Contoh tulis: 1/2)", answer: "1/2" },
+      { question: "Hitung hasil dari 7/10 - 3/10 ke bentuk paling sederhana! (Contoh tulis: 2/5)", answer: "2/5" },
+      { question: "Hitung hasil dari 5/6 - 1/6 ke bentuk paling sederhana! (Contoh tulis: 2/3)", answer: "2/3" }
     ],
     C: [
       { question: "Sena berlatih memanah setiap 6 hari sekali, Ali setiap 9 hari sekali. Kapan mereka memanah bersamaan lagi?", answer: 18 },
-      { question: "Tersedia 30 bibit jeruk dan 45 bibit apel untuk ditanam rata di beberapa kebun. Berapa kebun terbanyak yang bisa menerima bibit?", answer: 15 }
+      { question: "Tersedia 30 bibit jeruk dan 45 bibit apel untuk ditanam rata. Berapa kebun terbanyak yang bisa menerima bibit?", answer: 15 }
     ]
   },
   "w2-m3-n3": {
     A: [
-      { question: "Jaring nelayan sepanjang 8 meter. Setengah (1/2) bagian jaring terendam air. Berapa meter jaring yang basah?", answer: 4 },
-      { question: "Sena membantu nelayan merentangkan jala apung sepanjang 10 meter. Setengah (1/2) bagian terendam air. Berapa meter yang basah?", answer: 5 }
+      { question: "Jaring nelayan sepanjang 8 meter. Setengah (1/2) bagian terendam air. Berapa meter jaring yang basah?", answer: 4 },
+      { question: "Jala apung sepanjang 10 meter. Setengah (1/2) bagian terendam air. Berapa meter yang basah?", answer: 5 }
     ],
     B: [
-      { question: "Jaring nelayan sepanjang 12 meter. Setengah (1/2) bagian jaring terendam air. Berapa meter jaring yang basah?", answer: 6 },
-      { question: "Rara membantu nelayan membentangkan jala jaring sepanjang 18 meter. Setengah (1/2) bagian jaring basah terkena air. Berapa meter jaring yang basah?", answer: 9 }
+      { question: "Sena membeli pita 3/10 meter dan Rara membeli 4/10 meter. Berapa total panjang pita mereka? (Contoh tulis: 7/10)", answer: "7/10" },
+      { question: "Ibu memotong kue 5/8 bagian. Rara makan 2/8 bagian kue. Berapa sisa bagian kue Ibu? (Contoh tulis: 3/8)", answer: "3/8" },
+      { question: "Pak Tani memiliki pupuk 7/12 karung, lalu membeli lagi 4/12 karung. Berapa total pupuk sekarang? (Contoh tulis: 11/12)", answer: "11/12" }
     ],
     C: [
-      { question: "KPK dari 12 dan 15 adalah x. FPB dari 12 dan 15 adalah y. Berapakah nilai dari x - y? (KPK - FPB)", answer: 57 },
-      { question: "KPK dari 8 dan 10 adalah x. FPB dari 8 dan 10 adalah y. Berapakah nilai dari x + y? (KPK + FPB)", answer: 42 }
+      { question: "KPK dari 12 and 15 adalah x. FPB dari 12 and 15 adalah y. Berapakah nilai dari x - y?", answer: 57 },
+      { question: "KPK dari 8 and 10 adalah x. FPB dari 8 and 10 adalah y. Berapakah nilai dari x + y?", answer: 42 }
     ]
   },
 
-  // ==================== DUNIA 3 — PERSEN & RASIO & ALJABAR ====================
-  // Pos 1: Pelestarian Danau Toba (Persen & Desimal)
+  // ==================== DUNIA 3 — BANGUN DATAR ====================
+  // Pos 1: Puncak Jayawijaya (Segi Banyak Beraturan & Tidak Beraturan)
   "w3-m1-n1": {
     A: [
       { question: "Ada 20 lokasi sampel air. Sebanyak 5 lokasi tercemar ringan. Berapa banyak lokasi air yang bersih?", answer: 15 },
-      { question: "Di stasiun pemantau air Danau Toba ada 18 stasiun sensor aktif. Sebanyak 6 sensor mendeteksi lumpur tebal. Berapa sensor yang bersih?", answer: 12 }
+      { question: "Di stasiun pemantau air ada 18 sensor aktif. Sebanyak 6 sensor mendeteksi lumpur. Berapa sensor yang bersih?", answer: 12 }
     ],
     B: [
-      { question: "Ada 100 sampel air danau yang diuji. Sebanyak 25 sampel tercemar ringan. Berapa banyak lokasi yang tercemar?", answer: 25 },
-      { question: "Laboratorium air meneliti kebersihan Danau Toba menggunakan 100 gelas sampel air. Ditemukan 18 sampel mengandung limbah mikroplastik. Berapa banyak sampel yang bersih?", answer: 82 }
+      { question: "Apakah lingkaran termasuk segi banyak? (Ketik Ya atau Tidak)", answer: "Tidak" },
+      { question: "Apakah oval termasuk segi banyak? (Ketik Ya atau Tidak)", answer: "Tidak" },
+      { question: "Apakah trapesium termasuk segi banyak? (Ketik Ya atau Tidak)", answer: "Ya" }
     ],
     C: [
-      { question: "Berapakah hasil dari 1/2 + 1/3? (Ketik dalam bentuk pecahan sederhana a/b, misal: 5/6)", answer: "5/6" },
-      { question: "Sena membeli 1/4 kg kopi dan 1/2 kg gula. Berapa kg total berat belanjaan Sena? (Ketik a/b, misal: 3/4)", answer: "3/4" },
-      { question: "Tentukan hasil penjumlahan pecahan 2/5 + 1/10! (Ketik a/b, misal: 1/2)", answer: "1/2" }
+      { question: "Berapakah hasil dari 1/2 + 1/3? (Ketik a/b, misal: 5/6)", answer: "5/6" },
+      { question: "Sena membeli 1/4 kg kopi dan 1/2 kg gula. Berapa kg total berat belanjaan Sena? (Ketik a/b, misal: 3/4)", answer: "3/4" }
     ]
   },
   "w3-m1-n2": {
     A: [
       { question: "Timbangan A = 4 kg ikan mas. Timbangan B = 3 kg ikan mas. Berapa kg total berat gabungan ikan?", answer: 7 },
-      { question: "Nelayan menimbang hasil tangkapan di keramba apung. Keranjang A berisi 9 kg ikan mas, Keranjang B berisi 8 kg ikan mas. Berapa kg total berat ikan mas?", answer: 17 }
+      { question: "Nelayan menimbang hasil tangkapan. Keranjang A berisi 9 kg ikan, Keranjang B berisi 8 kg ikan. Berapa kg total berat?", answer: 17 }
     ],
     B: [
-      { question: "Timbangan A = 4.5 kg ikan mas. Timbangan B = 3.5 kg ikan mas. Berapa kg total berat gabungan ikan?", answer: 8 },
-      { question: "Nelayan menimbang panen ikan mas menggunakan timbangan digital digital. Keranjang A seberat 12.4 kg, Keranjang B seberat 8.6 kg. Berapa kg total berat gabungan ikan mas nelayan?", answer: 21 }
+      { question: "Segitiga sama sisi adalah segi banyak ...? (Ketik Beraturan atau Tidak Beraturan)", answer: "Beraturan" },
+      { question: "Persegi adalah segi banyak ...? (Ketik Beraturan atau Tidak Beraturan)", answer: "Beraturan" },
+      { question: "Segi lima sama sisi termasuk segi banyak ...? (Ketik Beraturan atau Tidak Beraturan)", answer: "Beraturan" }
     ],
     C: [
       { question: "Berapakah hasil dari 3/4 - 1/2? (Ketik a/b, misal: 1/4)", answer: "1/4" },
-      { question: "Ibu memiliki 5/6 bagian kue, lalu memberikan 1/3 bagian kepada Rara. Berapa bagian sisa kue Ibu? (Ketik a/b, misal: 1/2)", answer: "1/2" },
-      { question: "Tentukan hasil dari 7/10 - 2/5! (Ketik a/b, misal: 3/10)", answer: "3/10" }
+      { question: "Ibu memiliki 5/6 bagian kue, lalu memberikan 1/3 bagian kepada Rara. Berapa bagian sisa kue Ibu? (Ketik a/b, misal: 1/2)", answer: "1/2" }
     ]
   },
   "w3-m1-n3": {
     A: [
       { question: "Target panjang kain Ulos adalah 5 meter. Baru ditenun sepanjang 3 meter. Berapa meter lagi yang belum ditenun?", answer: 2 },
-      { question: "Pengrajin lokal menargetkan menenun 8 kain Ulos tradisional Batak. Baru ditenun 5 kain Ulos. Berapa kain lagi yang harus ditenun?", answer: 3 }
+      { question: "Pengrajin lokal menargetkan menenun 8 kain Ulos. Baru ditenun 5 kain Ulos. Berapa kain lagi?", answer: 3 }
     ],
     B: [
-      { question: "Target panjang kain Ulos adalah 10 meter. Baru ditenun sepanjang 5 meter. Berapa pecahan kain yang selesai? (Ketik 1/2)", answer: "1/2" },
-      { question: "Pengrajin kain tenun Ulos tradisional Batak menargetkan panjang tenunan 12 meter. Kain baru selesai ditenun sepanjang 9 meter. Berapa bentuk pecahan paling sederhana kain ulos yang selesai? (Ketik 3/4)", answer: "3/4" }
+      { question: "Persegi panjang termasuk segi banyak ...? (Ketik Beraturan atau Tidak Beraturan)", answer: "Tidak Beraturan" },
+      { question: "Segitiga sama kaki termasuk segi banyak ...? (Ketik Beraturan atau Tidak Beraturan)", answer: "Tidak Beraturan" },
+      { question: "Layang-layang termasuk segi banyak ...? (Ketik Beraturan atau Tidak Beraturan)", answer: "Tidak Beraturan" }
     ],
     C: [
       { question: "Hitunglah hasil dari 1 1/2 + 2 1/4! (Ketik dalam pecahan biasa paling sederhana, misal: 15/4)", answer: "15/4" },
-      { question: "Ibu memiliki 2 3/4 kg terigu, dipakai membuat kue sebanyak 1 1/2 kg. Berapa kg sisa terigu Ibu? (Ketik pecahan biasa paling sederhana, misal: 5/4)", answer: "5/4" },
-      { question: "Tentukan hasil dari 3 1/3 - 1 5/6! (Ketik pecahan biasa paling sederhana, misal: 3/2)", answer: "3/2" }
+      { question: "Ibu memiliki 2 3/4 kg terigu, dipakai membuat kue sebanyak 1 1/2 kg. Berapa kg sisa terigu Ibu? (Ketik pecahan biasa, misal: 5/4)", answer: "5/4" }
     ]
   },
 
-  // Pos 2: Konservasi Bahari Wayag (Rasio & Perbandingan)
+  // Pos 2: Konservasi Bahari Wayag (Keliling Bangun Datar)
   "w3-m2-n1": {
     A: [
       { question: "Ada 12 penyu hijau dan 8 penyu sisik. Berapa total seluruh penyu di penangkaran?", answer: 20 },
-      { question: "Rara menghitung ada 14 ekor penyu hijau besar dan 5 ekor penyu sisik kecil berenang dekat karang. Berapa total penyu laut?", answer: 19 }
+      { question: "Rara menghitung ada 14 ekor penyu hijau besar dan 5 ekor penyu sisik kecil. Berapa total penyu?", answer: 19 }
     ],
     B: [
-      { question: "Ada 24 penyu hijau. Setengah (1/2) dari penyu hijau adalah penyu sisik. Berapa banyak penyu sisik?", answer: 12 },
-      { question: "Nelayan merawat penyu laut terluka di stasiun karantina. Ada 36 penyu hijau. Sepertiga (1/3) dari jumlah tersebut adalah penyu sisik langka. Berapa banyak penyu sisik yang dirawat?", answer: 12 }
+      { question: "Sebuah persegi memiliki sisi 8 cm. Berapa cm keliling persegi tersebut?", answer: 32 },
+      { question: "Keliling persegi adalah 20 cm. Berapa cm panjang sisi persegi tersebut?", answer: 5 },
+      { question: "Sena memagari tanah persegi bersisi 15 meter. Berapa meter keliling pagar tersebut?", answer: 60 }
     ],
     C: [
       { question: "Berapakah hasil perkalian 1/2 × 3/4? (Ketik a/b, misal: 3/8)", answer: "3/8" },
-      { question: "Tentukan hasil dari 2/3 × 4/5! (Ketik a/b, misal: 8/15)", answer: "8/15" },
-      { question: "Tentukan hasil dari 3/5 × 5/6! (Ketik a/b, misal: 1/2)", answer: "1/2" }
+      { question: "Tentukan hasil dari 2/3 × 4/5! (Ketik a/b, misal: 8/15)", answer: "8/15" }
     ]
   },
   "w3-m2-n2": {
     A: [
       { question: "Ada 10 ikan badut oranye dan 5 ikan badut hitam. Berapa selisih jumlah ikan badut oranye dan hitam?", answer: 5 },
-      { question: "Sena melihat 14 ekor ikan badut oranye (clownfish) dan 8 ekor ikan badut hitam di anemon. Berapa selisih jumlah ikan badut?", answer: 6 }
+      { question: "Sena melihat 14 ekor ikan badut oranye dan 8 ekor ikan badut hitam. Berapa selisih jumlah ikan?", answer: 6 }
     ],
     B: [
-      { question: "Rasio ikan badut oranye dan hitam adalah 1 : 2. Ada 10 ikan badut oranye. Berapa banyak ikan badut hitam?", answer: 20 },
-      { question: "Sena mengamati populasi ikan badut di satu kelompok terumbu karang kipas. Rasio ikan badut oranye dan hitam adalah 3 : 5. Jika ikan badut oranye berjumlah 12 ekor, berapa jumlah ikan badut hitam?", answer: 20 }
+      { question: "Sebuah persegi panjang memiliki panjang 10 cm dan lebar 6 cm. Berapa cm kelilingnya?", answer: 32 },
+      { question: "Papan tulis berukuran panjang 120 cm dan lebar 80 cm. Berapa cm keliling papan tulis tersebut?", answer: 400 },
+      { question: "Keliling persegi panjang adalah 50 cm. Jika lebarnya 10 cm, berapa cm panjangnya?", answer: 15 }
     ],
     C: [
-      { question: "Sena membeli 4 kantong jeruk, masing-masing beratnya 1 1/2 kg. Berapa kg total berat jeruk Sena? (Ketik angka bulat atau pecahan biasa, misal: 6)", answer: 6 },
-      { question: "Hitunglah hasil dari 5 × 2/3! (Ketik pecahan biasa, misal: 10/3)", answer: "10/3" },
-      { question: "Pak Tani menyiram 2/3 dari kebunnya yang luasnya 15 hektar. Berapa hektar kebun yang disiram? (Ketik angka bulat, misal: 10)", answer: 10 }
+      { question: "Sena membeli 4 kantong jeruk, masing-masing beratnya 1 1/2 kg. Berapa kg total berat jeruk Sena?", answer: 6 },
+      { question: "Hitunglah hasil dari 5 × 2/3! (Ketik pecahan biasa, misal: 10/3)", answer: "10/3" }
     ]
   },
   "w3-m2-n3": {
     A: [
       { question: "Ada 15 butir mutiara super dan 10 butir mutiara biasa. Berapa total mutiara dipanen?", answer: 25 },
-      { question: "Rara membantu menyeleksi butir mutiara budidaya air laut Raja Ampat. Ditemukan 18 butir mutiara super dan 7 butir mutiara biasa. Berapa total mutiara?", answer: 25 }
+      { question: "Rara membantu menyeleksi butir mutiara. Ditemukan 18 butir mutiara super dan 7 butir mutiara biasa. Berapa total?", answer: 25 }
     ],
     B: [
-      { question: "Ada 40 butir mutiara. Sebanyak seperempat (1/4) bagian adalah mutiara super. Berapa butir mutiara super?", answer: 10 },
-      { question: "Supermarket memesan mutiara laut Raja Ampat untuk diekspor. Ada 80 butir mutiara laut dipanen. Sebanyak sepertiga (1/3) dari mutiara biasa dikesampingkan. Jika total mutiara super bernilai 3/8 bagian, berapa butir mutiara super?", answer: 30 }
+      { question: "Segitiga memiliki sisi sepanjang 5 cm, 12 cm, dan 13 cm. Berapa cm keliling segitiga tersebut?", answer: 30 },
+      { question: "Segitiga sama sisi memiliki sisi 15 cm. Berapa cm keliling segitiga tersebut?", answer: 45 },
+      { question: "Segitiga sama kaki memiliki alas 10 cm dan panjang kaki 12 cm. Berapa cm keliling segitiga tersebut?", answer: 34 }
     ],
     C: [
-      { question: "Sebuah resep kue membutuhkan 3/4 cangkir gula. Jika Ibu ingin membuat 1/2 resep saja, berapa cangkir gula yang dibutuhkan? (Ketik a/b, misal: 3/8)", answer: "3/8" },
-      { question: "Rara memiliki uang Rp60.000. Sebanyak 2/5 dari uangnya ditabung. Berapa rupiah uang yang ditabung Rara? (Ketik angka bulat saja, misal: 24000)", answer: 24000 },
-      { question: "Sebuah tangki air berisi 4/5 bagian. Jika 1/4 dari air tersebut digunakan, berapa bagian air yang terpakai dari tangki? (Ketik a/b, misal: 1/5)", answer: "1/5" }
+      { question: "Sebuah resep kue membutuhkan 3/4 cangkir gula. Jika Ibu ingin membuat 1/2 resep saja, berapa cangkir gula? (Ketik a/b, misal: 3/8)", answer: "3/8" },
+      { question: "Rara memiliki uang Rp60.000. Sebanyak 2/5 dari uangnya ditabung. Berapa rupiah uang yang ditabung Rara?", answer: 24000 }
     ]
   },
 
-  // Pos 3: Puncak Jayawijaya (Aljabar)
+  // Pos 3: Boss Fight - Hutan Lindung Oknum (Luas Bangun Datar)
   "w3-m3-n1": {
     A: [
       { question: "Sensor termometer menunjukkan angka 7. Jika suhu naik 3 derajat, berapa derajat suhunya sekarang?", answer: 10 },
-      { question: "Sena memantau termometer digital pos cuaca bersalju Jayawijaya. Angka termometer menunjukkan 12 derajat. Jika suhu turun 4 derajat, berapa derajat suhunya?", answer: 8 }
+      { question: "Sena memantau termometer digital. Angka menunjukkan 12 derajat. Jika suhu turun 4 derajat, berapa derajat suhunya?", answer: 8 }
     ],
     B: [
-      { question: "Jika suhu udara x ditambah 10 menghasilkan 25 derajat (x + 10 = 25). Berapakah nilai x?", answer: 15 },
-      { question: "Bantu kalibrasi sensor termometer digital pos pendakian es dengan memecahkan persamaan aljabar: x - 8 = 12. Berapakah nilai x?", answer: 20 }
+      { question: "Sebuah persegi memiliki sisi 9 cm. Berapa cm² luas persegi tersebut?", answer: 81 },
+      { question: "Luas sebuah persegi adalah 49 cm². Berapa cm panjang sisi persegi tersebut?", answer: 7 },
+      { question: "Kertas lipat persegi memiliki sisi 15 cm. Berapa cm² luas kertas lipat tersebut?", answer: 225 }
     ],
     C: [
-      { question: "Berapakah hasil dari 1/2 ÷ 3/4? (Ketik pecahan biasa paling sederhana, misal: 2/3)", answer: "2/3" },
-      { question: "Tentukan hasil pembagian 3/5 ÷ 2/3! (Ketik a/b, misal: 9/10)", answer: "9/10" },
-      { question: "Tentukan hasil dari 4/7 ÷ 4/5! (Ketik a/b, misal: 5/7)", answer: "5/7" }
+      { question: "Berapakah hasil dari 1/2 ÷ 3/4? (Ketik pecahan biasa, misal: 2/3)", answer: "2/3" },
+      { question: "Tentukan hasil pembagian 3/5 ÷ 2/3! (Ketik a/b, misal: 9/10)", answer: "9/10" }
     ]
   },
   "w3-m3-n2": {
     A: [
       { question: "Ada dua kantong logistik yang beratnya sama. Jika total beratnya adalah 16 kg, berapa kg berat satu kantong?", answer: 8 },
-      { question: "Rara membantu merapikan ransel logistik makanan bekal pendakian. Ada 3 kantong logistik bekal beratnya sama. Jika total beratnya 15 kg, berapa kg berat satu kantong?", answer: 5 }
+      { question: "Ada 3 kantong logistik bekal beratnya sama. Jika total beratnya 15 kg, berapa kg berat satu kantong?", answer: 5 }
     ],
     B: [
-      { question: "Dua kantong logistik (2x) beratnya sama. Jika ditambah tali 4 kg beratnya 14 kg (2x + 4 = 14). Berapa berat satu kantong (x)?", answer: 5 },
-      { question: "Rara membagi adil berat barang bawaan di ransel logistik. Tiga botol air (3x) ditambah kompor camp 2 kg total beratnya 17 kg (3x + 2 = 17). Berapa berat satu botol air (x)?", answer: 5 }
+      { question: "Sebuah lapangan persegi panjang berukuran panjang 12 m dan lebar 5 m. Berapa m² luas lapangan tersebut?", answer: 60 },
+      { question: "Luas kebun persegi panjang adalah 200 m². Jika panjangnya 20 m, berapa meter lebarnya?", answer: 10 },
+      { question: "Buku gambar memiliki ukuran panjang 30 cm dan lebar 20 cm. Berapa cm² luas buku gambar tersebut?", answer: 600 }
     ],
     C: [
-      { question: "Sebuah tali sepanjang 4 meter dipotong menjadi beberapa bagian yang masing-masing panjangnya 1/2 meter. Berapa banyak potongan tali yang diperoleh? (Ketik angka bulat, misal: 8)", answer: 8 },
-      { question: "Rara membagi 3 liter susu ke dalam botol-botol kecil berukuran 3/4 liter. Berapa banyak botol yang dibutuhkan? (Ketik angka bulat, misal: 4)", answer: 4 },
-      { question: "Ibu membagikan 2 loyang kue kepada anak-anaknya. Setiap anak mendapat 1/3 bagian kue. Berapa banyak anak yang menerima kue? (Ketik angka bulat, misal: 6)", answer: 6 }
+      { question: "Sebuah tali sepanjang 4 meter dipotong menjadi beberapa bagian yang masing-masing panjangnya 1/2 meter. Berapa banyak potongan tali?", answer: 8 },
+      { question: "Rara membagi 3 liter susu ke dalam botol-botol kecil berukuran 3/4 liter. Berapa banyak botol yang dibutuhkan?", answer: 4 }
     ]
   },
   "w3-m3-n3": {
     A: [
       { question: "Tali pengaman sepanjang 15 meter dipotong 5 meter. Berapa meter sisa panjang tali sekarang?", answer: 10 },
-      { question: "Sena mengukur panjang tali keselamatan panjat tebing es sepanjang 20 meter. Tali dipotong sepanjang 8 meter untuk jangkar pengaman. Berapa meter sisa tali?", answer: 12 }
+      { question: "Sena mengukur panjang tali keselamatan sepanjang 20 meter. Tali dipotong sepanjang 8 meter. Berapa meter sisa?", answer: 12 }
     ],
     B: [
-      { question: "Sebuah tali jika dibagi dua sama panjang menghasilkan potongan sepanjang 12 meter. Berapa panjang tali awal?", answer: 24 },
-      { question: "Sena membentangkan gulungan tali baja pengaman di lereng es Jayawijaya. Setengah (1/2) panjang tali baja awal dipotong menjadi 15 meter. Berapa meter panjang tali baja awal?", answer: 30 }
+      { question: "Segitiga memiliki alas 10 cm and tinggi 6 cm. Berapa cm² luas segitiga tersebut?", answer: 30 },
+      { question: "Segitiga siku-siku memiliki alas 12 cm dan tinggi 5 cm. Berapa cm² luas segitiga tersebut?", answer: 30 },
+      { question: "Segitiga siku-siku memiliki alas 8 cm, tinggi 15 cm, dan sisi miring 17 cm. Berapa cm² luas segitiga tersebut? (Ingat, abaikan sisi miring saat menghitung luas!)", answer: 60 }
     ],
     C: [
       { question: "Sena mempunyai 1/2 kg pupuk. Pupuk tersebut akan dibagi rata untuk 3 tanaman. Berapa kg pupuk untuk setiap tanaman? (Ketik a/b, misal: 1/6)", answer: "1/6" },
-      { question: "Luas pekarangan rumah adalah 2/3 hektar. Pekarangan tersebut dibagi menjadi 4 bagian sama besar untuk kebun sayur. Berapa hektar luas setiap bagian kebun sayur? (Ketik a/b, misal: 1/6)", answer: "1/6" },
-      { question: "Sebuah tangki berisi 3/4 bagian air. Air tersebut dituangkan habis ke dalam 6 gelas besar dengan volume yang sama. Berapa bagian air di setiap gelas? (Ketik a/b, misal: 1/8)", answer: "1/8" }
+      { question: "Luas pekarangan rumah adalah 2/3 hektar. Pekarangan tersebut dibagi menjadi 4 bagian sama besar. Berapa hektar luas setiap bagian? (Ketik a/b, misal: 1/6)", answer: "1/6" }
     ]
   }
 };

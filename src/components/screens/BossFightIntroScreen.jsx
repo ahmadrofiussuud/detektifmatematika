@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Shield, Sword } from 'lucide-react';
 
 const WORLD_NAMES = {
-  1: 'Jelajah Jawa',
-  2: 'Petualangan Kalimantan',
-  3: 'Ekspedisi Timur Indonesia',
+  1: 'Misteri Lumbung Padi Jawa',
+  2: 'Kasus Pasar Terapung Kalimantan',
+  3: 'Misteri Kaldera Timur Indonesia',
 };
 
 // Lightning bolt SVG decoration

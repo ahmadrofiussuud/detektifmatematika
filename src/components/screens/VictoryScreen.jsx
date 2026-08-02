@@ -32,8 +32,8 @@ export const VictoryScreen = ({
           className="text-3xl sm:text-4xl font-black text-slate-800 uppercase tracking-tight leading-tight"
         >
           LUAR BIASA, {charUpper}!{' '}
-          <span className="text-amber-500">Misi Pamungkas</span>{' '}
-          Ditaklukkan! 🏆
+          <span className="text-amber-500">Kasus Pamungkas</span>{' '}
+          Dipecahkan! 🏆
         </motion.h1>
       );
     }
@@ -54,7 +54,7 @@ export const VictoryScreen = ({
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl sm:text-5xl font-black text-slate-800 uppercase tracking-tight"
         >
-          MISI BERHASIL! SELAMAT {charUpper}! 🚀
+          KASUS BERHASIL DIPECAHKAN! SELAMAT {charUpper}! 🚀
         </motion.h1>
       );
     } else {
@@ -64,7 +64,7 @@ export const VictoryScreen = ({
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl sm:text-5xl font-black text-slate-800 uppercase tracking-tight"
         >
-          EKSPEDISI SUKSES! HEBAT, {charUpper}! 🏆
+          KASUS BERHASIL DIPECAHKAN! HEBAT, {charUpper}! 🏆
         </motion.h1>
       );
     }
@@ -272,24 +272,21 @@ export const VictoryScreen = ({
               <div>
                 <p className="text-[9px] font-black uppercase text-amber-900 mb-1 tracking-widest">Lencana Eksklusif 🏆</p>
                 <h4 className="text-sm font-black text-amber-900 uppercase italic leading-tight flex items-center gap-1">
-                  <Trophy size={14} className="text-yellow-600" /> Penakluk {['', 'Jawa', 'Kalimantan', 'Timur Indonesia'][mission.worldId] || ''} ⚔️
+                  <Trophy size={14} className="text-yellow-600" /> Pemecah Kasus {['', 'Jawa', 'Kalimantan', 'Timur Indonesia'][mission.worldId] || ''} ⚔️
                 </h4>
               </div>
               <p className="text-[9px] text-amber-800 mt-2 font-bold leading-normal">
-                Badge boss fight eksklusif — hanya bisa diraih di Misi Pamungkas!
+                Badge boss fight eksklusif — hanya bisa diraih di Kasus Pamungkas!
               </p>
             </PlayfulCard>
           ) : (
             <PlayfulCard color="sky" className="text-left flex flex-col justify-between" bubbly={false}>
               <div>
-                <p className="text-[9px] font-black uppercase text-blue-900 mb-1 tracking-widest">Lencana Kebudayaan</p>
+                <p className="text-[9px] font-black uppercase text-blue-900 mb-1 tracking-widest">Lencana Kehormatan</p>
                 <h4 className="text-sm font-black text-blue-900 uppercase italic leading-tight flex items-center gap-1">
                   <Trophy size={14} className="text-blue-700" /> {mission.badge.name} {mission.badge.icon}
                 </h4>
               </div>
-              <p className="text-[9px] text-blue-800 mt-2 font-bold leading-normal">
-                Ditambahkan ke jurnal petualang!
-              </p>
             </PlayfulCard>
           )}
         </div>
@@ -302,11 +299,11 @@ export const VictoryScreen = ({
               onClick={onNext}
               className="w-full"
             >
-              Misi Berikutnya! 🧭
+              Kasus Berikutnya! 🕵️
             </FunButton>
           ) : (
             <PlayfulCard color="cream" className="py-4 border-2 text-center text-xs font-black uppercase rounded-2xl animate-pulse text-amber-900">
-              🎉 Selamat! Kamu telah menaklukkan seluruh misi di kepulauan ini!
+              🎉 Selamat! Kamu telah memecahkan seluruh kasus di daerah ini!
             </PlayfulCard>
           )}
           
@@ -315,7 +312,7 @@ export const VictoryScreen = ({
             onClick={onLobby}
             className="w-full !text-xs !py-3"
           >
-            Kembali ke Peta Dunia
+            Kembali ke Peta Kasus
           </FunButton>
         </div>
 

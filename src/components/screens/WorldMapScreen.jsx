@@ -51,7 +51,8 @@ export const WorldMapScreen = ({
 
   const getCompletedCount = (worldId) => {
     let count = 0;
-    for (let i = 0; i < 3; i++) {
+    const total = MISSIONS_BY_WORLD[worldId]?.length || 3;
+    for (let i = 0; i < total; i++) {
       if (completedMissions[`${worldId}-${i}`]) {
         count++;
       }
@@ -62,7 +63,8 @@ export const WorldMapScreen = ({
   // Get total stars earned in a specific world
   const getWorldStarsCount = (worldId) => {
     let count = 0;
-    for (let i = 0; i < 3; i++) {
+    const total = MISSIONS_BY_WORLD[worldId]?.length || 3;
+    for (let i = 0; i < total; i++) {
       const mId = `${worldId}-${i}`;
       if (completedMissions[mId]) {
         count += completedMissions[mId].stars;
@@ -189,17 +191,17 @@ export const WorldMapScreen = ({
       {/* Title */}
       <div className="text-center space-y-1.5 mb-6 z-10">
         <h2 className="text-3xl md:text-4xl font-black text-slate-800 tracking-tight flex items-center justify-center gap-2">
-          <Map size={32} className="text-amber-500 animate-bounce" /> PETA EKSPEDISI NUSANTARA
+          <Map size={32} className="text-amber-500 animate-bounce" /> PETA KASUS DETEKTIF
         </h2>
         <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
-          Jelajahi kepulauan dan selesaikan tantangan matematika!
+          Pecahkan kasus misteri matematika di seluruh Indonesia!
         </p>
       </div>
 
       {/* Badges Drawer */}
       {badgesEarned.length > 0 && (
         <div className="w-full max-w-5xl z-10 flex flex-wrap justify-center gap-2 mb-6 p-3 bg-white border-3 border-black rounded-3xl playful-shadow-sm">
-          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest self-center mr-2">Lencana Budaya:</span>
+          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest self-center mr-2">Lencana Detektif:</span>
           {badgesEarned.map((bName, i) => (
             <motion.div 
               key={i}
@@ -213,71 +215,75 @@ export const WorldMapScreen = ({
         </div>
       )}
 
-      {/* Cartoon Indonesian Map (SVG Inline) */}
-      <div className="w-full max-w-5xl bg-sky-100/90 border-3 border-black rounded-3xl p-6 relative overflow-hidden playful-shadow flex flex-col items-center justify-center mb-8 min-h-[300px]">
-        {/* Sky / Grid Overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px] opacity-[0.03] z-0"></div>
+      {/* Detective HUD Blueprint Board (replaces Indonesian Map) */}
+      <div className="w-full max-w-5xl bg-slate-950/80 border-2 border-indigo-500/35 rounded-3xl p-6 relative overflow-hidden playful-shadow flex flex-col items-center justify-center mb-8 min-h-[300px]">
+        {/* Radar/Digital Scan Grid overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.05)_1px,transparent_1px)] bg-[size:30px_30px] opacity-40 z-0"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.08)_0%,transparent_70%)] z-0"></div>
 
-        {/* Highly Stylized Cartoon SVG Map of Indonesia */}
+        {/* High-Tech Case Board SVG */}
         <svg 
           viewBox="0 0 800 280" 
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-auto z-10 max-w-[750px] overflow-visible"
         >
-          {/* Sumatera (Green Island, West) */}
-          <path 
-            d="M 50,40 L 95,65 L 140,110 L 160,145 L 130,170 L 115,160 L 70,120 L 40,80 Z" 
-            fill="#a5f3fc" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
-            className="transition-colors duration-500 fill-[#81C784]"
-          />
-          {/* Java (Green Long Island, South-West) */}
-          <path 
-            d="M 175,185 L 230,185 L 290,195 L 340,195 L 335,205 L 250,205 L 170,195 Z" 
-            fill="#81C784" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
-          />
-          {/* Kalimantan (Large Orange Island, Center-North) */}
-          <path 
-            d="M 230,50 L 295,40 L 330,65 L 340,110 L 315,145 L 255,145 L 220,105 Z" 
-            fill="#AED581" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
-            className="transition-colors duration-500 fill-[#FFB74D]"
-          />
-          {/* Sulawesi (Orchid shape, Center-East) */}
-          <path 
-            d="M 390,50 L 420,50 L 405,80 L 440,85 L 430,98 L 398,90 L 415,125 L 390,125 L 380,85 Z" 
-            fill="#FFB74D" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
-            className="transition-colors duration-500 fill-[#FFB74D]"
-          />
-          {/* Nusa Tenggara / Bali chain */}
-          <path d="M 350,198 H 375 L 395,200 L 425,203 L 450,205 L 475,202 Z" stroke="black" strokeWidth="6" strokeLinecap="round" />
-          <path d="M 350,198 H 375 L 395,200 L 425,203 L 450,205 L 475,202 Z" stroke="#FFD54F" strokeWidth="3" strokeLinecap="round" />
-
-          {/* Papua (Large Blue Bird-like, East) */}
-          <path 
-            d="M 580,90 L 610,95 L 615,80 L 640,95 L 670,125 L 675,185 L 630,185 L 595,145 L 565,135 Z" 
-            fill="#a5f3fc" stroke="black" strokeWidth="2.5" strokeLinejoin="round" 
-            className="transition-colors duration-500 fill-[#4FC3F7]"
-          />
-
-          {/* COMPASS DECOR AT TOP-LEFT */}
-          <g transform="translate(680, 40) scale(0.6)">
-            <circle cx="50" cy="50" r="40" fill="white" stroke="black" strokeWidth="3" />
-            <path d="M 50,20 L 58,45 L 50,50 Z" fill="#F44336" stroke="black" strokeWidth="1.5" />
-            <path d="M 50,80 L 42,55 L 50,50 Z" fill="#90A4AE" stroke="black" strokeWidth="1.5" />
-            <circle cx="50" cy="50" r="4" fill="white" stroke="black" strokeWidth="2" />
-            <text x="47" y="14" fill="black" fontSize="12" fontWeight="bold">U</text>
+          {/* Red Glowing Link Threads (Laser analysis) */}
+          <g stroke="rgba(239, 68, 68, 0.45)" strokeWidth="2.5" strokeDasharray="4, 4">
+            <line x1="176" y1="140" x2="360" y2="98" />
+            <line x1="360" y1="98" x2="608" y2="126" />
           </g>
 
-          {/* Map Grid Text decorative */}
-          <text x="320" y="240" fill="rgba(0,0,0,0.15)" fontSize="10" fontWeight="bold" fontFamily="monospace">SAMUDERA HINDIA</text>
-          <text x="320" y="25" fill="rgba(0,0,0,0.15)" fontSize="10" fontWeight="bold" fontFamily="monospace">LAUT UTARA</text>
+          {/* Node 1: Java (HUD Rings) */}
+          <g>
+            <circle cx="176" cy="140" r="45" stroke="rgba(99, 102, 241, 0.15)" strokeWidth="1" />
+            <circle cx="176" cy="140" r="30" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1.5" strokeDasharray="4, 4" />
+            <circle cx="176" cy="140" r="12" fill="rgba(99, 102, 241, 0.05)" stroke="rgba(99, 102, 241, 0.3)" strokeWidth="1" />
+            {/* Holographic Text */}
+            <text x="176" y="200" fill="rgba(255,255,255,0.4)" fontSize="9" fontWeight="bold" fontFamily="monospace" textAnchor="middle">CASE FILE #01</text>
+            <text x="176" y="212" fill="rgba(16, 185, 129, 0.6)" fontSize="7" fontWeight="bold" fontFamily="monospace" textAnchor="middle">JAVA LANDMARK</text>
+          </g>
+
+          {/* Node 2: Kalimantan (HUD Rings) */}
+          <g>
+            <circle cx="360" cy="98" r="45" stroke="rgba(99, 102, 241, 0.15)" strokeWidth="1" />
+            <circle cx="360" cy="98" r="30" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1.5" strokeDasharray="4, 4" />
+            <circle cx="360" cy="98" r="12" fill="rgba(99, 102, 241, 0.05)" stroke="rgba(99, 102, 241, 0.3)" strokeWidth="1" />
+            {/* Holographic Text */}
+            <text x="360" y="158" fill="rgba(255,255,255,0.4)" fontSize="9" fontWeight="bold" fontFamily="monospace" textAnchor="middle">CASE FILE #02</text>
+            <text x="360" y="170" fill="rgba(6, 182, 212, 0.6)" fontSize="7" fontWeight="bold" fontFamily="monospace" textAnchor="middle">BORNEO RIVER</text>
+          </g>
+
+          {/* Node 3: Papua (HUD Rings) */}
+          <g>
+            <circle cx="608" cy="126" r="45" stroke="rgba(99, 102, 241, 0.15)" strokeWidth="1" />
+            <circle cx="608" cy="126" r="30" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1.5" strokeDasharray="4, 4" />
+            <circle cx="608" cy="126" r="12" fill="rgba(99, 102, 241, 0.05)" stroke="rgba(99, 102, 241, 0.3)" strokeWidth="1" />
+            {/* Holographic Text */}
+            <text x="608" y="186" fill="rgba(255,255,255,0.4)" fontSize="9" fontWeight="bold" fontFamily="monospace" textAnchor="middle">CASE FILE #03</text>
+            <text x="608" y="198" fill="rgba(245, 158, 11, 0.6)" fontSize="7" fontWeight="bold" fontFamily="monospace" textAnchor="middle">EAST HIGHLANDS</text>
+          </g>
+
+          {/* Top-Right Decorative Target Scope */}
+          <g transform="translate(680, 20) scale(0.6)">
+            <circle cx="50" cy="50" r="35" stroke="rgba(99, 102, 241, 0.25)" strokeWidth="2" strokeDasharray="5, 5" />
+            <circle cx="50" cy="50" r="15" stroke="rgba(239, 68, 68, 0.4)" strokeWidth="1" />
+            <line x1="50" y1="5" x2="50" y2="95" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1.5" />
+            <line x1="5" y1="50" x2="95" y2="50" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1.5" />
+            <text x="50" y="47" fill="rgba(99, 102, 241, 0.4)" fontSize="9" fontWeight="bold" fontFamily="monospace" textAnchor="middle">HUD v2.0</text>
+          </g>
+
+          {/* Faint HUD markings and coordinates */}
+          <text x="400" y="260" fill="rgba(99, 102, 241, 0.2)" fontSize="8" fontWeight="bold" fontFamily="monospace" textAnchor="middle">DETECTION SECTOR ACTIVE // LATENCY 12MS</text>
+          <text x="30" y="25" fill="rgba(99, 102, 241, 0.25)" fontSize="8" fontWeight="bold" fontFamily="monospace">GRID REGION: 0A-E9</text>
         </svg>
 
         {/* 3 WORLD PINS OVERLAID DYNAMICALLY */}
         <div className="absolute inset-0 z-20 pointer-events-none">
           {WORLDS.map((w) => {
             const isUnlocked = finalUnlockedWorlds.includes(w.id);
-            const isCompleted = getCompletedCount(w.id) === 3;
+            const totalMissions = MISSIONS_BY_WORLD[w.id]?.length || 3;
+            const isCompleted = getCompletedCount(w.id) === totalMissions;
             const starCount = getWorldStarsCount(w.id);
             const isRecommended = classConfig.recommendedWorld === w.id;
 
@@ -364,7 +370,8 @@ export const WorldMapScreen = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {CLASS_CHAPTERS[selectedClass].chapters.map((chapter, idx) => {
               const completedCount = getCompletedCount(chapter.worldId);
-              const isCompleted = completedCount === 3;
+              const totalMissions = MISSIONS_BY_WORLD[chapter.worldId]?.length || 3;
+              const isCompleted = completedCount === totalMissions;
               const isUnlocked = finalUnlockedWorlds.includes(chapter.worldId);
 
               return (
@@ -379,7 +386,7 @@ export const WorldMapScreen = ({
                 >
                   {/* Lock overlay */}
                   {!isUnlocked && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-slate-100/80">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-slate-950/75 backdrop-blur-xs">
                       <Lock size={28} className="text-slate-400 mb-1" />
                       <span className="text-[9px] font-black text-slate-500 uppercase">Bab Terkunci</span>
                     </div>
@@ -425,11 +432,11 @@ export const WorldMapScreen = ({
                       <div className="h-2 flex-1 bg-black/10 rounded-full overflow-hidden border border-black/10">
                         <div
                           className="h-full rounded-full transition-all duration-700"
-                          style={{ width: `${(completedCount / 3) * 100}%`, backgroundColor: chapter.color }}
+                          style={{ width: `${(completedCount / (MISSIONS_BY_WORLD[chapter.worldId]?.length || 3)) * 100}%`, backgroundColor: chapter.color }}
                         />
                       </div>
                       <span className="text-[8px] font-black text-slate-500">
-                        {completedCount}/3
+                        {completedCount}/{MISSIONS_BY_WORLD[chapter.worldId]?.length || 3}
                       </span>
                     </div>
 
@@ -457,7 +464,7 @@ export const WorldMapScreen = ({
                       onClick={() => onSelectWorld(chapter.worldId)}
                       className="w-full"
                     >
-                      🚀 Mulai Ekspedisi
+                      🕵️ Mulai Penyelidikan
                     </FunButton>
                   </div>
                 </motion.div>
@@ -504,16 +511,16 @@ export const WorldMapScreen = ({
                   <h3 className="text-xl font-black text-slate-800 leading-tight mb-2 uppercase">{w.name}</h3>
                   <div className="flex items-center gap-2 mb-4">
                     <div className="h-1.5 flex-1 bg-black/10 rounded-full overflow-hidden p-0.5 border border-black/10">
-                      <div className="h-full bg-slate-800 rounded-full" style={{ width: `${(completedCount / 3) * 100}%` }} />
+                      <div className="h-full bg-slate-800 rounded-full" style={{ width: `${(completedCount / (MISSIONS_BY_WORLD[w.id]?.length || 3)) * 100}%` }} />
                     </div>
-                    <span className="text-[8px] font-black uppercase text-slate-600 bg-white/60 px-2 py-0.5 border border-black/10 rounded-full">{completedCount} / 3 Misi Selesai</span>
+                    <span className="text-[8px] font-black uppercase text-slate-600 bg-white/60 px-2 py-0.5 border border-black/10 rounded-full">{completedCount} / {MISSIONS_BY_WORLD[w.id]?.length || 3} Kasus Selesai</span>
                   </div>
                   <p className="text-xs text-slate-600 font-medium leading-relaxed mt-2">{w.description}</p>
                 </div>
                 <div className="mt-6">
                   <FunButton variant="green" onClick={() => onSelectWorld(w.id)} className="w-full">
-                    🚀 Pilih Ekspedisi
-                  </FunButton>
+                     🕵️ Pilih Penyelidikan
+                   </FunButton>
                 </div>
               </PlayfulCard>
             );
@@ -553,13 +560,11 @@ export const WorldMapScreen = ({
 
             {/* Scrollable Modal Content */}
             <div className="overflow-y-auto flex-1 scrollbar-hide pr-1 mt-6">
-              <div className="text-center space-y-2 mb-8 mt-2">
-                <span className="text-[10px] bg-yellow-400 border-2 border-black rounded-full px-3 py-1 font-black text-amber-900 uppercase">
-                  📖 Petunjuk Petualangan
-                </span>
+              <div className="text-center space-y-2 mb-6">
+                <div className="text-5xl mb-1 animate-bounce">💡</div>
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-800 uppercase tracking-tight mt-2">Cara Bermain Game</h3>
                 <p className="text-xs font-bold text-slate-500 leading-normal max-w-md mx-auto">
-                  Bantu Raka memecahkan teka-teki matematika dengan 4 langkah mudah berikut ini!
+                  Bantu Detektif Raka memecahkan kasus misteri matematika dengan 4 langkah mudah berikut ini!
                 </p>
               </div>
 
@@ -574,7 +579,7 @@ export const WorldMapScreen = ({
                   <BookOpen size={32} className="text-sky-600 animate-bounce" style={{ animationDuration: '3s' }} />
                   <h4 className="font-extrabold text-slate-800 text-sm">Belajar Materi</h4>
                   <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
-                    Pahami konsep matematika sederhana di buku Raka sebelum mulai bermain!
+                    Pahami konsep matematika di buku petunjuk Detektif Raka sebelum mulai bermain!
                   </p>
                 </div>
 
@@ -586,7 +591,7 @@ export const WorldMapScreen = ({
                   <Edit3 size={32} className="text-emerald-600 animate-bounce" style={{ animationDuration: '3.5s' }} />
                   <h4 className="font-extrabold text-slate-800 text-sm">Jawab Soal</h4>
                   <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
-                    Selesaikan 3 pos teka-teki perjalanan matematika yang seru dan menyenangkan!
+                    Selesaikan 3 pos teka-teki penyelidikan kasus matematika yang seru dan menyenangkan!
                   </p>
                 </div>
 
@@ -598,7 +603,7 @@ export const WorldMapScreen = ({
                   <Key size={32} className="text-amber-600 animate-bounce" style={{ animationDuration: '4s' }} />
                   <h4 className="font-extrabold text-slate-800 text-sm">Kumpulkan Sandi</h4>
                   <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
-                    Catat setiap kepingan huruf sandi rahasia yang terkumpul di dalam jurnal!
+                    Catat setiap kepingan huruf sandi rahasia yang terkumpul di dalam buku catatan kasus!
                   </p>
                 </div>
 
@@ -608,9 +613,9 @@ export const WorldMapScreen = ({
                     4
                   </div>
                   <Trophy size={32} className="text-rose-600 animate-bounce" style={{ animationDuration: '4.5s' }} />
-                  <h4 className="font-extrabold text-slate-800 text-sm">Buka Peti Emas</h4>
+                  <h4 className="font-extrabold text-slate-800 text-sm">Buka Brankas Misteri</h4>
                   <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
-                    Masukkan sandi rahasia dengan tepat untuk membuka peti emas dan raih bintang!
+                    Masukkan sandi rahasia dengan tepat untuk membuka brankas misteri dan selesaikan kasus!
                   </p>
                 </div>
 
@@ -620,7 +625,7 @@ export const WorldMapScreen = ({
                 onClick={() => setShowGuide(false)}
                 className="w-full py-4.5 bg-yellow-400 hover:bg-yellow-300 border-3 border-black text-sm font-black tracking-wide text-slate-800 rounded-2xl shadow-[4px_4px_0px_#000] active:translate-y-0.5 transition-all uppercase cursor-pointer min-h-[44px] mb-2"
               >
-                Aku Siap Berpetualang! 🧭
+                Aku Siap Menyelidiki Kasus! 🔎
               </button>
             </div>
           </motion.div>
@@ -639,14 +644,14 @@ export const WorldMapScreen = ({
               initial={{ scale: 0.9, opacity: 0, y: 30 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 30 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl z-50 bg-[#FFFDE7] border-4 border-black rounded-3xl p-6 shadow-[6px_6px_0px_#000] overflow-y-auto max-h-[90vh] space-y-6"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl z-50 bg-slate-950/95 border-2 border-indigo-500/35 rounded-3xl p-6 shadow-2xl overflow-y-auto max-h-[90vh] space-y-6"
             >
               {/* Header */}
-              <div className="flex justify-between items-center border-b-3 border-dashed border-slate-300 pb-3">
+              <div className="flex justify-between items-center border-b-2 border-indigo-500/20 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">📖</span>
                   <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight">
-                    Jurnal Profil Petualang: {activeProfile.name}
+                    Buku Catatan Detektif: {activeProfile.name}
                   </h3>
                 </div>
                 <button 
@@ -672,13 +677,13 @@ export const WorldMapScreen = ({
                     <span className="text-5xl filter drop-shadow-md block mb-2">{activeProfile.animal}</span>
                     <h4 className="text-2xl font-black text-slate-800 uppercase leading-none">{activeProfile.name}</h4>
                     <span className="text-[9px] bg-white border border-black/10 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase leading-none mt-2 inline-block">
-                      Petualang Matematika 🧭
+                      Detektif Matematika 🔎
                     </span>
                   </div>
 
                   {/* Core Stats Card */}
                   <PlayfulCard color="white" className="p-4 space-y-3">
-                    <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider">Statistik Ekspedisimu:</h5>
+                    <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider">Catatan Kasus Detektif:</h5>
                     <div className="grid grid-cols-2 gap-3 text-center">
                       <div className="bg-amber-50 p-2.5 border-2 border-black rounded-xl">
                         <span className="text-xl">🌟</span>
@@ -754,7 +759,7 @@ export const WorldMapScreen = ({
 
                   {/* Culture Badges collected */}
                   <PlayfulCard color="white" className="p-4 space-y-2">
-                    <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider block">Koleksi Lencana Budaya:</h5>
+                    <h5 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider block">Koleksi Lencana Detektif:</h5>
                     {badgesEarned.length > 0 ? (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {badgesEarned.map((bName, i) => (
@@ -767,7 +772,7 @@ export const WorldMapScreen = ({
                         ))}
                       </div>
                     ) : (
-                      <p className="text-[10px] font-extrabold text-slate-400 uppercase italic">Belum ada lencana budaya yang terkumpul. Mulai ekspedisimu! 🌾</p>
+                      <p className="text-[10px] font-extrabold text-slate-400 uppercase italic">Belum ada lencana detektif yang terkumpul. Mulai penyelidikanmu! 🕵️</p>
                     )}
                   </PlayfulCard>
                 </div>

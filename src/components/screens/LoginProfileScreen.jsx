@@ -113,7 +113,7 @@ export const LoginProfileScreen = ({
 
         <div className="space-y-1">
           <h1 className="text-4xl font-black text-slate-800 tracking-tight leading-none">
-            SIAPA YANG MAU <span className="text-amber-500">BERPETUALANG?</span> 🧭
+            SIAPA YANG MAU <span className="text-amber-500">MENYELIDIKI KASUS?</span> 🔎
           </h1>
           <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
             Pilih profilmu atau daftarkan nama barumu!
@@ -170,8 +170,8 @@ export const LoginProfileScreen = ({
               <Plus className="text-slate-400" size={24} />
             </div>
             <div className="text-center">
-              <span className="font-extrabold text-sm text-slate-700 block">Daftar Baru 🚀</span>
-              <span className="text-[9px] text-slate-400 font-bold uppercase">Buat profil petualang</span>
+              <span className="font-extrabold text-sm text-slate-700 block">Daftar Baru 🕵️</span>
+              <span className="text-[9px] text-slate-400 font-bold uppercase">Buat profil detektif</span>
             </div>
           </motion.button>
         </div>
@@ -194,7 +194,7 @@ export const LoginProfileScreen = ({
             >
               <div className="flex justify-between items-center">
                 <span className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                  🔑 Validasi Petualang
+                  🔑 Validasi Detektif
                 </span>
                 <button 
                   onClick={() => setSelectedProfileForLogin(null)}
@@ -283,7 +283,7 @@ export const LoginProfileScreen = ({
             >
               <div className="flex justify-between items-center">
                 <span className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                  🚀 Pendaftaran Petualang Baru
+                  🕵️ Pendaftaran Detektif Baru
                 </span>
                 <button 
                   onClick={() => setShowCreateModal(false)}
@@ -297,7 +297,7 @@ export const LoginProfileScreen = ({
                 {/* Name Input */}
                 <div className="space-y-1">
                   <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">
-                    Nama Petualangmu:
+                    Nama Detektifmu:
                   </label>
                   <input
                     type="text"
@@ -332,7 +332,7 @@ export const LoginProfileScreen = ({
                 {/* Animal Avatar Selector */}
                 <div className="space-y-1">
                   <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">
-                    Pilih Karakter Hewan Khas Nusantara:
+                    Pilih Karakter Hewan Rekan Detektif:
                   </label>
                   <div className="grid grid-cols-4 gap-2">
                     {ANIMAL_AVATARS.map(avatar => (

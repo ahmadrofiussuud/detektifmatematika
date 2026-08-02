@@ -1,79 +1,76 @@
 /**
  * classChapters.js
  * Data bab (chapter) per kelas — tiap bab dipetakan ke worldId yang sudah ada.
- * Fokus awal: Kelas 5 — Aljabar
+ * Fokus awal: Kelas 4 — Bilangan 10.000, Pecahan, Bangun Datar
  */
 
 export const CLASS_CHAPTERS = {
-  5: {
-    subject: 'Matematika Kelas V',
+  4: {
+    subject: 'Matematika Kelas IV',
     subjectIcon: '📐',
-    subjectColor: '#2196F3',
-    description: 'Pelajari Bilangan Cacah s.d. 100.000, Kelipatan & Faktor Persekutuan (KPK & FPB), serta Operasi Hitung Pecahan!',
+    subjectColor: '#FF9800',
+    description: 'Pelajari Bilangan s.d. 10.000, Pecahan Senilai & Campuran, serta Segi Banyak & Bangun Datar!',
     chapters: [
       {
-        id: 'c5-1',
-        worldId: 1,         // memetakan ke World 1 (misi & soal tetap sama, fase C)
+        id: 'c4-1',
+        worldId: 1,         // memetakan ke World 1
         order: 1,
-        title: 'Bilangan Cacah s.d. 100.000',
-        subtitle: 'Membaca, menulis, & operasi bilangan cacah!',
+        title: 'Bilangan s.d. 10.000',
+        subtitle: 'Nilai tempat, membandingkan, & operasi bilangan!',
         icon: '🪙',
         color: '#4CAF50',
-        bgColor: '#f0fdf4',
-        borderColor: '#4CAF50',
-        description: 'Pelajari cara membaca, menulis, menentukan nilai tempat, membandingkan, serta melakukan operasi penjumlahan, pengurangan, perkalian, pembagian, dan masalah sehari-hari tentang uang sampai dengan 100.000.',
+        bgColor: 'rgba(16, 185, 129, 0.12)',
+        borderColor: 'rgba(16, 185, 129, 0.35)',
+        description: 'Pelajari nilai tempat ribuan, membandingkan & mengurutkan bilangan, penjumlahan & pengurangan s.d. 10.000, perkalian & pembagian s.d. 100, operasi campuran, serta nilai uang.',
         keyPoints: [
-          'Membaca dan menulis bilangan cacah besar sampai dengan 100.000',
-          'Menentukan nilai tempat (satuan, puluhan, ratusan, ribuan, puluh ribuan)',
-          'Membandingkan bilangan, penjumlahan, pengurangan, perkalian, pembagian, dan masalah uang',
+          'Nilai tempat (satuan, puluhan, ratusan, ribuan) & membandingkan bilangan',
+          'Penjumlahan & pengurangan s.d. 10.000, serta perkalian & pembagian s.d. 100',
+          'Operasi hitung campuran & memecahkan masalah penggunaan uang',
         ],
-        example: 'Harga tas sekolah Raka adalah Rp85.500 dan harga buku Rp12.000. Mana yang lebih mahal? Tuliskan nilai tempat dari Rp85.500! → Tas lebih mahal. Nilai tempat 8 adalah puluh ribuan, 5 adalah ribuan, 5 ratusan.',
-        location: 'Desa Padi, Jawa Tengah',
+        example: 'Raka membawa uang Rp10.000. Dia membeli 2 pensil seharga Rp3.000 per pensil. Berapa uang kembalian Raka? → Rp10.000 - (2 × Rp3.000) = Rp10.000 - Rp6.000 = Rp4.000.',
+        location: 'TKP 1: Desa Padi, Jawa Tengah',
         locationIcon: '🌾',
       },
       {
-        id: 'c5-2',
+        id: 'c4-2',
         worldId: 2,         // memetakan ke World 2
         order: 2,
-        title: 'KPK dan FPB',
-        subtitle: 'Tentukan Kelipatan & Faktor Persekutuan!',
-        icon: '⚖️',
+        title: 'Pecahan Senilai & Campuran',
+        subtitle: 'Pecahan senilai, membandingkan, & penjumlahan pecahan!',
+        icon: '🍰',
         color: '#FF9800',
-        bgColor: '#fff7ed',
-        borderColor: '#FF9800',
-        description: 'Belajar konsep kelipatan dan faktor persekutuan untuk mencari Kelipatan Persekutuan Terkecil (KPK) dan Faktor Persekutuan Terbesar (FPB) guna menyelesaikan masalah dalam kehidupan sehari-hari.',
+        bgColor: 'rgba(245, 158, 11, 0.12)',
+        borderColor: 'rgba(245, 158, 11, 0.35)',
+        description: 'Pahami pecahan senilai, cara menyederhanakan pecahan, membandingkan & mengurutkan pecahan, pecahan campuran, serta penjumlahan & pengurangan pecahan penyebut sama.',
         keyPoints: [
-          'KPK: Kelipatan terkecil yang sama dari beberapa bilangan',
-          'FPB: Faktor terbesar yang sama yang dapat membagi bilangan-bilangan tersebut',
-          'Menyelesaikan masalah sehari-hari berkaitan dengan KPK dan FPB',
+          'Menentukan pecahan senilai & menyederhanakan pecahan',
+          'Membandingkan pecahan & memahami konsep pecahan campuran',
+          'Penjumlahan & pengurangan pecahan dengan penyebut yang sama',
         ],
-        example: 'Lampu A menyala setiap 4 detik, lampu B setiap 6 detik. Kapan menyala bersamaan? → KPK(4, 6) = 12 detik. Ibu punya 12 permen & 18 cokelat untuk dibagi rata. Berapa anak terbanyak yang menerima? → FPB(12, 18) = 6 anak.',
-        location: 'Pasar Terapung, Kalimantan',
+        example: 'Apakah 2/4 senilai dengan 1/2? Sederhanakan 4/8! → Ya, senilai. 4/8 disederhanakan menjadi 1/2 dengan membagi pembilang dan penyebut dengan 4.',
+        location: 'TKP 2: Pasar Terapung, Kalimantan',
         locationIcon: '🛶',
       },
       {
-        id: 'c5-3',
+        id: 'c4-3',
         worldId: 3,         // memetakan ke World 3
         order: 3,
-        title: 'Operasi Hitung Pecahan',
-        subtitle: 'Penjumlahan, pengurangan, kali, & bagi pecahan!',
-        icon: '🍰',
+        title: 'Segi Banyak & Bangun Datar',
+        subtitle: 'Segi banyak, luas & keliling persegi/segitiga!',
+        icon: '📐',
         color: '#9C27B0',
-        bgColor: '#fdf4ff',
-        borderColor: '#9C27B0',
-        description: 'Kuasai cara menjumlahkan dan mengurangkan pecahan dengan penyebut berbeda, operasi pecahan campuran, serta perkalian dan pembagian pecahan.',
+        bgColor: 'rgba(156, 39, 176, 0.12)',
+        borderColor: 'rgba(156, 39, 176, 0.35)',
+        description: 'Mengenal segi banyak beraturan & tidak beraturan, serta menghitung luas & keliling persegi, persegi panjang, dan segitiga.',
         keyPoints: [
-          'Menjumlahkan dan mengurangkan pecahan dengan menyamakan penyebutnya',
-          'Melakukan perkalian pecahan (atas × atas, bawah × bawah) & pembagian pecahan (balik & kali)',
-          'Menyelesaikan masalah sehari-hari berkaitan dengan operasi hitung pecahan',
+          'Mengenal segi banyak beraturan (sama sisi/sudut) & tidak beraturan',
+          'Menghitung luas bangun datar (persegi, persegi panjang, segitiga)',
+          'Menghitung keliling bangun datar (persegi, persegi panjang, segitiga)',
         ],
-        example: 'Sena memiliki 1/2 kg jeruk dan membeli lagi 1/3 kg. Berapa totalnya? → 1/2 + 1/3 = 3/6 + 2/6 = 5/6 kg. Jika 2/3 kue dibagi rata untuk 4 orang, berapa bagian tiap orang? → 2/3 ÷ 4 = 2/3 × 1/4 = 2/12 = 1/6 bagian.',
-        location: 'Puncak Jayawijaya, Papua',
+        example: 'Sebuah lapangan berbentuk persegi panjang memiliki panjang 10 m dan lebar 5 m. Berapa luas dan kelilingnya? → Luas = 10 × 5 = 50 m². Keliling = 2 × (10 + 5) = 30 m.',
+        location: 'TKP 3: Jayawijaya & Raja Ampat',
         locationIcon: '🏔️',
       },
     ],
   },
-
-  // Placeholder kelas lain bisa ditambah di sini nanti
-  // 6: { ... }
 };

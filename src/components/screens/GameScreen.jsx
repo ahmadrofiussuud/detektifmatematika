@@ -199,7 +199,9 @@ export const GameScreen = ({
   return (
     <div className="min-h-screen text-[#1A1A2E] font-sans relative overflow-hidden flex flex-col">
       <WorldBackground worldId={mission.worldId} />
-      <HUD mission={mission} timeLeft={timeLeft} formatTime={() => {}} />
+      <div style={{ visibility: activeNode ? 'hidden' : 'visible', height: activeNode ? 0 : 'auto', overflow: 'hidden' }}>
+        <HUD mission={mission} timeLeft={timeLeft} formatTime={() => {}} />
+      </div>
 
       <main className="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden relative z-10">
         
@@ -300,7 +302,7 @@ export const GameScreen = ({
 
           {/* Mini map checkpoint route */}
           <div className="w-full max-w-3xl mx-auto bg-white/80 p-3 border-3 border-black rounded-2xl shadow-sm z-10 flex items-center justify-around gap-2 text-[10px] font-black text-slate-500 uppercase">
-            <span>🏁 Awal Ekspedisi</span>
+            <span>🏁 Awal Penyelidikan</span>
             {[0, 1, 2].map(idx => {
               const done = solvedNodes.includes(mission.nodes[idx].id);
               return (
@@ -312,7 +314,7 @@ export const GameScreen = ({
                 </div>
               );
             })}
-            <span>Peti Emas 🔑</span>
+            <span>Brankas Kasus 🔑</span>
           </div>
 
           {/* Map layout node buttons */}
@@ -376,21 +378,28 @@ export const GameScreen = ({
                   ${isShaking ? 'animate-shake border-rose-500' : ''}`}
               >
                 {/* Header */}
-                <div className="p-4 border-b-3 border-black flex justify-between items-center bg-indigo-50 shrink-0">
-                  <div className="flex items-center gap-2 text-indigo-900 font-extrabold text-sm">
-                    <BookOpen size={20} className="text-indigo-600 animate-bounce" />
-                    <span>MEMECAHKAN RINTANGAN</span>
+                <div className="p-3 border-b-3 border-black flex justify-between items-center bg-indigo-950 shrink-0">
+                  <div className="flex items-center gap-2 text-white font-extrabold text-sm">
+                    <BookOpen size={18} className="text-indigo-300 animate-bounce" />
+                    <span className="text-indigo-100">MEMECAHKAN RINTANGAN</span>
                   </div>
-                  <button 
-                    onClick={() => {
-                      setMascotMood('idle');
-                      setActiveNode(null); 
-                      setInputValue('');
-                    }} 
-                    className="p-1 hover:bg-rose-100 hover:text-rose-600 rounded-full border-2 border-black bg-white transition-colors cursor-pointer"
-                  >
-                    <X size={20} className="stroke-[2.5]" />
-                  </button>
+                  <div className="flex items-center gap-3">
+                    {/* Mini Timer di dalam modal */}
+                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-xl border-2 border-black font-black text-sm tabular-nums
+                      ${timeLeft < 60 ? 'bg-rose-500 text-white animate-pulse' : 'bg-yellow-400 text-[#0b1329]'}`}>
+                      ⏱ {Math.floor(timeLeft / 60)}m {String(timeLeft % 60).padStart(2,'0')}d
+                    </div>
+                    <button 
+                      onClick={() => {
+                        setMascotMood('idle');
+                        setActiveNode(null); 
+                        setInputValue('');
+                      }} 
+                      className="p-1 hover:bg-rose-700 hover:text-white rounded-full border-2 border-indigo-400 bg-indigo-800 text-indigo-200 transition-colors cursor-pointer"
+                    >
+                      <X size={18} className="stroke-[2.5]" />
+                    </button>
+                  </div>
                 </div>
                 
                 {/* Body Form */}
@@ -415,18 +424,18 @@ export const GameScreen = ({
 
                       {/* Story Context / Raka dialogue */}
                       <div className="pr-10">
-                        <span className="text-[10px] font-black text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-full px-2.5 py-0.5 uppercase tracking-wide">
+                        <span className="text-[10px] font-black text-indigo-300 bg-indigo-950/50 border border-indigo-500/30 rounded-full px-2.5 py-0.5 uppercase tracking-wide">
                           Catatan Perjalanan Raka 🧭
                         </span>
-                        <p className="text-xs sm:text-sm text-slate-600 font-extrabold leading-relaxed mt-1.5">
+                        <p className="text-xs sm:text-sm text-slate-300 font-extrabold leading-relaxed mt-1.5">
                           {activeNode.storyContext}
                         </p>
                       </div>
 
                       {/* Teka Teki Question */}
-                      <div className="p-4 bg-yellow-50 border-3 border-black rounded-2xl playful-shadow-sm">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Teka-Teki:</p>
-                        <p className="text-[20px] sm:text-[22px] font-black text-slate-800 leading-normal">
+                      <div className="p-4 bg-amber-950/40 border border-amber-500/30 rounded-2xl">
+                        <p className="text-[8px] font-black text-amber-400 uppercase tracking-widest mb-0.5">Teka-Teki:</p>
+                        <p className="text-[20px] sm:text-[22px] font-black text-slate-100 leading-normal">
                           {adaptive ? adaptive.question : activeNode.question}
                         </p>
                       </div>
@@ -443,14 +452,14 @@ export const GameScreen = ({
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="p-3 bg-sky-50 border-2 border-sky-300 rounded-2xl flex items-start gap-3 text-sky-900 font-bold text-sm relative overflow-hidden"
+                        className="p-3 bg-sky-950/40 border border-sky-500/30 rounded-2xl flex items-start gap-3 text-slate-100 font-bold text-sm relative overflow-hidden"
                       >
-                        <div className="absolute top-0 left-0 w-1.5 h-full bg-sky-300" />
+                        <div className="absolute top-0 left-0 w-1.5 h-full bg-sky-500/55" />
                         <span className="text-lg shrink-0">🤔</span>
                         <div>
-                          <p className="text-[10px] font-black text-sky-600 uppercase tracking-widest mb-0.5">Coba pikirkan lagi...</p>
-                          <p className="text-slate-700 font-bold leading-relaxed text-xs">
-                            Petunjuk: {activeNode.hint}
+                          <p className="text-[10px] font-black text-sky-400 uppercase tracking-widest mb-0.5">Coba pikirkan lagi...</p>
+                          <p className="text-slate-200 font-bold leading-relaxed text-xs">
+                            Petunjuk: {adaptive?.hint || activeNode.hint}
                           </p>
                         </div>
                       </motion.div>
@@ -460,13 +469,13 @@ export const GameScreen = ({
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="p-4 bg-amber-50 border-3 border-amber-400 rounded-2xl flex items-start gap-3 text-amber-900 font-bold text-sm relative overflow-hidden"
+                        className="p-4 bg-amber-950/40 border border-amber-500/30 rounded-2xl flex items-start gap-3 text-slate-100 font-bold text-sm relative overflow-hidden"
                       >
-                        <div className="absolute top-0 left-0 w-2 h-full bg-amber-400" />
-                        <HelpCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5 animate-bounce" />
+                        <div className="absolute top-0 left-0 w-2 h-full bg-amber-500/55" />
+                        <HelpCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5 animate-bounce" />
                         <div>
-                          <p className="text-[10px] font-black text-amber-700 uppercase tracking-widest mb-0.5">Petunjuk dari Raka: 🦜</p>
-                          <p className="text-slate-700 font-bold leading-relaxed">{activeNode.hint}</p>
+                          <p className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-0.5">Petunjuk dari Raka: 🦜</p>
+                          <p className="text-slate-200 font-bold leading-relaxed">{adaptive?.hint || activeNode.hint}</p>
                         </div>
                       </motion.div>
                     )}
@@ -484,7 +493,11 @@ export const GameScreen = ({
                       value={inputValue}
                       onChange={(e) => setInputValue(e.target.value)}
                       className="w-full bg-slate-50 border-3 border-black p-4 text-2xl text-center rounded-2xl focus:bg-white focus:border-indigo-500 outline-none font-black text-slate-800"
-                      placeholder={activeNode.answerType === 'fraction' ? "Contoh: 1/2 atau 3/4" : "Tulis jawaban di sini"}
+                      placeholder={
+                        activeNode.answerType === 'fraction' ? "Contoh: 1/2 atau 3/4" :
+                        activeNode.answerType === 'text' ? "Ketik teks jawabanmu" :
+                        "Ketik angka jawabanmu"
+                      }
                     />
                     {/* No-penalty reassurance */}
                     <p className="text-center text-[10px] text-slate-400 font-bold">
@@ -536,7 +549,7 @@ export const GameScreen = ({
                 <div className="p-4 border-b-3 border-black flex justify-between items-center bg-rose-50 shrink-0">
                   <div className="flex items-center gap-2 text-rose-900 font-extrabold text-sm">
                     <Compass size={20} className="animate-spin-slow text-rose-600" />
-                    <span>GEMBOK PETI EMAS NUSANTARA</span>
+                    <span>SISTEM PENGUNCI BRANKAS KASUS</span>
                   </div>
                   <button 
                     onClick={() => setShowEscape(false)} 
@@ -549,9 +562,9 @@ export const GameScreen = ({
                 <form onSubmit={handleExtraction} className="p-6 md:p-8 space-y-8 overflow-y-auto flex-1 scrollbar-hide">
                   <div className="text-center space-y-2">
                     <div className="text-5xl mb-2 animate-bounce">🗝️</div>
-                    <h3 className="text-2xl font-black text-slate-800 uppercase tracking-tight">Peti Harta Karun Nusantara</h3>
-                    <p className="text-xs font-bold text-slate-500 leading-normal max-w-xs mx-auto">
-                      Masukkan kombinasi 3 sandi kunci yang kamu peroleh dari Jurnal Ekspedisi!
+                     <h3 className="text-2xl font-black text-slate-800 uppercase tracking-tight">Brankas Misteri</h3>
+                     <p className="text-xs font-bold text-slate-500 leading-normal max-w-xs mx-auto">
+                       Masukkan kombinasi 3 sandi kunci yang kamu peroleh dari Buku Catatan Kasus!
                     </p>
                   </div>
 
@@ -603,7 +616,7 @@ export const GameScreen = ({
                       variant="yellow"
                       className="!text-xs"
                     >
-                      Buka Peti! 🔑
+                      Buka Brankas! 🔑
                     </FunButton>
                   </div>
                 </form>

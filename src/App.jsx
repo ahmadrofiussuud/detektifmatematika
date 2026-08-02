@@ -25,7 +25,12 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState('welcome'); // welcome, worldMap, material, game, victory, gameover
   const [selectedClass, setSelectedClass] = useState(() => {
     const saved = localStorage.getItem('ekspedisi_kelas');
-    return saved ? parseInt(saved) : null;
+    const parsed = saved ? parseInt(saved) : null;
+    if (parsed === 5) {
+      localStorage.setItem('ekspedisi_kelas', '4');
+      return 4;
+    }
+    return parsed;
   });
   const [selectedWorld, setSelectedWorld] = useState(null); // 1, 2, or 3
   const [selectedMission, setSelectedMission] = useState(null); // index of mission in world (0, 1, 2)
@@ -170,6 +175,18 @@ export default function App() {
     transitionToScreen('game');
   };
 
+  // Normalisasi input jawaban: mendukung format angka Indonesia (titik sebagai pemisah ribuan)
+  // Contoh: '3.000' → '3000', '4.730' → '4730', tapi '0,5' tetap '0,5' (desimal Indonesia)
+  const normalizeAnswer = (val) => {
+    if (typeof val === 'string') {
+      // Jika mengandung koma (desimal Indonesia), jangan hapus titik
+      if (val.includes(',')) return val.trim().toUpperCase();
+      // Hapus titik yang merupakan pemisah ribuan (bukan desimal)
+      return val.trim().replace(/\./g, '').toUpperCase();
+    }
+    return String(val).toUpperCase();
+  };
+
   const handleSolveNode = (e) => {
     e.preventDefault();
     if (!activeNode) return;
@@ -177,7 +194,7 @@ export default function App() {
     const classConfig = CLASS_CONFIG[selectedClass] || CLASS_CONFIG[1];
     const { answer } = getAdaptiveQuestion(activeNode, classConfig.phase);
 
-    if (inputValue.trim().toUpperCase() === answer.toString().toUpperCase()) {
+    if (normalizeAnswer(inputValue) === normalizeAnswer(answer)) {
       // Mark as solved
       const newSolved = [...solvedNodes, activeNode.id];
       setSolvedNodes(newSolved);
@@ -193,7 +210,7 @@ export default function App() {
       setInputValue('');
       setErrorMsg('');
     } else {
-      setErrorMsg('❌ JAWABAN KURANG TEPAT! COBA BACA LAGI PANDUAN.');
+      setErrorMsg('Hmm, belum tepat! Baca petunjuk dan coba lagi ya 🤔');
       setTimeout(() => setErrorMsg(''), 3000);
     }
   };
@@ -245,7 +262,7 @@ export default function App() {
       // Reset attempt counter on success
       if (activeMission) resetAttempt(activeMission.id);
     } else {
-      setErrorMsg('❌ SANDI KUNCI SALAH! PERIKSA KEMBALI JURNAL EKSPEDISIMU.');
+      setErrorMsg('❌ SANDI KUNCI SALAH! PERIKSA KEMBALI BUKU CATATAN KASUSMU.');
       setTimeout(() => setErrorMsg(''), 3000);
     }
   };
@@ -362,69 +379,47 @@ export default function App() {
               }}
               onSelectWorld={(worldId) => {
                 setSelectedWorld(worldId);
-                // Navigate to path selection screen first
-                transitionToScreen('missionPath');
-              }}
-              onBack={() => transitionToScreen('welcome')}
-            />
-          </motion.div>
-        )}
-
-        {/* MISSION PATH SELECTION SCREEN */}
-        {currentScreen === 'missionPath' && selectedWorld && (
-          <motion.div
-            key="missionPath"
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -60 }}
-            transition={{ duration: 0.4 }}
-          >
-            <MissionPathScreen
-              worldId={selectedWorld}
-              selectedCharacter={selectedCharacter}
-              savedPath={selectedPath}
-              onSelectPath={(pathKey) => {
-                // Persist chosen path
+                
+                // Set default path to 'A' and persist it
+                const pathKey = 'A';
                 setSelectedPath(pathKey);
                 localStorage.setItem('ekspedisi_selected_path', pathKey);
 
                 // Calculate next mission to play (based on reordered list)
                 const savedProgress = progress.completedMissions;
-                const rawMissions = MISSIONS_BY_WORLD[selectedWorld];
-                const pathCfg = PATH_CONFIG[selectedWorld]?.[pathKey];
+                const rawMissions = MISSIONS_BY_WORLD[worldId];
+                const pathCfg = PATH_CONFIG[worldId]?.[pathKey];
                 const orderedIndices = pathCfg ? pathCfg.order : [0, 1, 2];
 
                 // Find the first mission in the ordered list not yet completed
                 let nextToPlay = 0;
                 for (let i = 0; i < orderedIndices.length; i++) {
                   const origIdx = orderedIndices[i];
-                  const mId = `${selectedWorld}-${origIdx}`;
+                  const mId = `${worldId}-${origIdx}`;
                   if (!savedProgress[mId]) { nextToPlay = i; break; }
                   if (i === orderedIndices.length - 1) nextToPlay = 0; // all done, replay first
                 }
 
-                setTimeout(() => {
-                  if (rawMissions) {
-                    setSelectedMission(nextToPlay);
-                    setSolvedNodes([]);
-                    setCollectedFragments(['?', '?', '?']);
-                    setExtractionCode(['', '', '']);
-                    setErrorMsg('');
-                    setActiveNode(null);
-                    setShowEscape(false);
-                    setInputValue('');
+                if (rawMissions) {
+                  setSelectedMission(nextToPlay);
+                  setSolvedNodes([]);
+                  setCollectedFragments(['?', '?', '?']);
+                  setExtractionCode(['', '', '']);
+                  setErrorMsg('');
+                  setActiveNode(null);
+                  setShowEscape(false);
+                  setInputValue('');
 
-                    const classConfig = CLASS_CONFIG[selectedClass];
-                    const multiplier = classConfig ? classConfig.timeMultiplier : 1.0;
-                    const orderedMission = rawMissions[orderedIndices[nextToPlay]];
-                    const finalTimeLimit = Math.round(orderedMission.timeLimit * multiplier);
-                    timer.reset(finalTimeLimit);
+                  const classConfig = CLASS_CONFIG[selectedClass];
+                  const multiplier = classConfig ? classConfig.timeMultiplier : 1.0;
+                  const orderedMission = rawMissions[orderedIndices[nextToPlay]];
+                  const finalTimeLimit = Math.round(orderedMission.timeLimit * multiplier);
+                  timer.reset(finalTimeLimit);
 
-                    transitionToScreen('material');
-                  }
-                }, 50);
+                  transitionToScreen('material');
+                }
               }}
-              onBack={() => transitionToScreen('worldMap')}
+              onBack={() => transitionToScreen('welcome')}
             />
           </motion.div>
         )}
@@ -578,10 +573,10 @@ export default function App() {
               transition={{ repeat: Infinity, duration: 1.0, ease: 'linear' }}
               className="w-16 h-16 border-4 border-black bg-yellow-300 rounded-full flex items-center justify-center shadow-[4px_4px_0px_#000]"
             >
-              <span className="text-3xl">🧭</span>
+              <span className="text-3xl">🔍</span>
             </motion.div>
             <p className="font-black text-slate-800 text-xs uppercase tracking-widest animate-pulse">
-              Menjelajahi Nusantara... 🇮🇩
+              Menyelidiki Kasus Misteri... 🕵️
             </p>
           </motion.div>
         )}
