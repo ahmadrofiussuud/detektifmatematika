@@ -8,6 +8,54 @@ import { WorldBackground } from '../ui/WorldBackground';
 import { AlgebraBookModal } from '../ui/AlgebraBookModal';
 import { CLASS_CHAPTERS } from '../../data/classChapters';
 
+const CLASS_5_MATERIALS = {
+  "1-0": {
+    concept: "Membaca, Menulis, & Nilai Tempat",
+    explanation: "Kita akan belajar membaca dan menulis bilangan bulat besar sampai dengan 100.000. Setiap digit memiliki nilai tempat seperti Satuan, Puluhan, Ratusan, Ribuan, dan Puluh Ribuan tergantung posisinya.",
+    example: "Angka 85.420 dibaca \"delapan puluh lima ribu empat ratus dua puluh\". Digit 8 bernilai Puluh Ribuan (80.000), 5 adalah Ribuan (5.000), 4 ratusan (400), 2 puluhan (20), dan 0 satuan (0)."
+  },
+  "1-1": {
+    concept: "Membandingkan & Mengurutkan Bilangan",
+    explanation: "Membandingkan dua bilangan besar dilakukan dengan melihat digit pada nilai tempat tertinggi terlebih dahulu (dari kiri ke kanan). Kita menggunakan simbol lebih besar (>), lebih kecil (<), atau sama dengan (=).",
+    example: "Bandingkan 75.200 dengan 75.100. Digit puluh ribuan dan ribuan sama. Ratusan: 2 > 1. Jadi: 75.200 > 75.100. Urutan dari terkecil: 12.000, 24.000, 35.000."
+  },
+  "1-2": {
+    concept: "Operasi Bilangan Cacah & Uang",
+    explanation: "Penjumlahan dan pengurangan bilangan cacah besar dilakukan dengan metode bersusun pendek. Perkalian dan pembagian digunakan untuk menghitung harga barang dan membagi rata belanjaan serta kembalian uang.",
+    example: "Sena membeli 3 cangkul dengan harga masing-masing Rp25.000. Jika ia membayar dengan uang Rp100.000, berapa rupiah kembaliannya?\nTotal Belanja = 3 × Rp25.000 = Rp75.000.\nKembalian = Rp100.000 – Rp75.000 = Rp25.000."
+  },
+  "2-0": {
+    concept: "Kelipatan & Faktor Bilangan",
+    explanation: "Kelipatan adalah hasil perkalian bilangan dengan bilangan bulat positif. Faktor adalah bilangan yang membagi habis suatu angka. Kita juga belajar membuat pohon faktor untuk mencari faktorisasi prima.",
+    example: "Kelipatan 4: 4, 8, 12, 16, 20...\nFaktor dari 12: 1, 2, 3, 4, 6, 12.\nFaktorisasi prima dari 12 adalah 2² × 3."
+  },
+  "2-1": {
+    concept: "Kelipatan Persekutuan Terkecil (KPK)",
+    explanation: "KPK adalah kelipatan terkecil yang sama dari beberapa bilangan. KPK digunakan untuk memecahkan masalah peristiwa yang berulang secara berkala (seperti jadwal bus, alarm, atau lampu bersamaan).",
+    example: "Lampu A menyala setiap 6 detik, lampu B menyala setiap 8 detik. Kapan menyala bersama pertama kali?\nKPK dari 6 (2×3) dan 8 (2³) adalah 2³ × 3 = 24. Jadi pada detik ke-24."
+  },
+  "2-2": {
+    concept: "Faktor Persekutuan Terbesar (FPB)",
+    explanation: "FPB adalah faktor terbesar yang sama dari beberapa bilangan. FPB digunakan untuk memecahkan masalah pembagian barang campuran secara adil dan sama rata ke dalam beberapa kelompok atau orang.",
+    example: "Ibu memiliki 12 apel dan 18 jeruk untuk dibagikan rata. Berapa anak terbanyak yang bisa menerima?\nFPB dari 12 (2²×3) dan 18 (2×3²) adalah 2 × 3 = 6. Jadi paling banyak 6 anak."
+  },
+  "3-0": {
+    concept: "Penjumlahan & Pengurangan Pecahan",
+    explanation: "Untuk menjumlahkan atau mengurangkan pecahan dengan penyebut berbeda, kita wajib menyamakan penyebutnya terlebih dahulu menggunakan KPK dari penyebut-penyebut tersebut.",
+    example: "Hitung 1/2 + 1/3!\nKPK dari 2 dan 3 adalah 6.\nUbah pecahan senilai: 1/2 = 3/6 dan 1/3 = 2/6.\nMaka: 3/6 + 2/6 = 5/6."
+  },
+  "3-1": {
+    concept: "Perkalian Pecahan",
+    explanation: "Mengalikan pecahan dilakukan dengan mengalikan pembilang dengan pembilang, serta penyebut dengan penyebut secara lurus. Kita juga bisa menggunakan metode coret silang untuk menyederhanakan.",
+    example: "Hitung 2/3 × 3/4!\nKalikan lurus: (2×3)/(3×4) = 6/12 = 1/2.\nAtau coret angka 3 atas dan bawah, sehingga tersisa 2/4 = 1/2."
+  },
+  "3-2": {
+    concept: "Pembagian Pecahan",
+    explanation: "Membagi pecahan dilakukan dengan cara mengubah tanda bagi (÷) menjadi tanda kali (×), lalu membalik pecahan pembagi kedua (pembilang jadi penyebut, penyebut jadi pembilang).",
+    example: "Hitung 1/2 ÷ 3/4!\nBalik pecahan kedua menjadi 4/3.\nHitung perkalian: 1/2 × 4/3 = 4/6 = 2/3."
+  }
+};
+
 export const MaterialScreen = ({ 
   mission, 
   character = 'sena', 
@@ -19,6 +67,21 @@ export const MaterialScreen = ({
 }) => {
   const [showAlgebraBook, setShowAlgebraBook] = useState(false);
   const activeChapter = mission && CLASS_CHAPTERS[5]?.chapters.find(c => Number(c.worldId) === Number(mission.worldId));
+  
+  const displayMaterial = (selectedClass === 5 && CLASS_5_MATERIALS[mission?.id])
+    ? CLASS_5_MATERIALS[mission.id]
+    : (mission?.material || { concept: '', explanation: '', example: '' });
+
+  const getInitialPertemuan = () => {
+    if (!mission || !mission.id) return 'pertemuan-1';
+    const parts = mission.id.split('-');
+    if (parts.length < 2) return 'pertemuan-1';
+    const index = Number(parts[1]);
+    if (isNaN(index)) return 'pertemuan-1';
+    return `pertemuan-${index + 1}`;
+  };
+  const initialPertemuan = getInitialPertemuan();
+
   const getRakaGreeting = () => {
     if (selectedClass === 1 || selectedClass === 2) {
       return "Halo adik kecil! Aku Raka si burung lucu! Yuk kita lihat gambar di samping biar belajarnya makin asyik! Semangat ya! 🐥";
@@ -28,10 +91,159 @@ export const MaterialScreen = ({
       return "Salam petualang cerdas! Aku Raka. Di tingkat ini, tantangan akan semakin seru dan menguji logikamu. Ayo asah kemampuan analisismu! 🏆";
     }
   };
-  // Render specific interactive SVG illustrations based on mission.id
   const renderConceptIllustration = () => {
     const id = mission.id;
     
+    if (selectedClass === 5) {
+      switch (id) {
+        case "1-0":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <g transform="translate(10, 20)">
+                {['PR', 'R', 'Ra', 'P', 'S'].map((val, idx) => (
+                  <g key={idx} transform={`translate(${idx * 60}, 0)`}>
+                    <rect x="0" y="10" width="50" height="50" rx="8" fill="#E8EAF6" stroke="black" strokeWidth="2" />
+                    <rect x="0" y="10" width="50" height="15" rx="4" fill="#3F51B5" stroke="black" strokeWidth="2" />
+                    <text x="25" y="22" fontSize="9" fontWeight="black" fill="white" textAnchor="middle">{val}</text>
+                    <text x="25" y="48" fontSize="16" fontWeight="black" fill="#1a237e" textAnchor="middle">{idx === 0 ? '8' : idx === 1 ? '5' : idx === 2 ? '4' : idx === 3 ? '2' : '0'}</text>
+                  </g>
+                ))}
+              </g>
+              <text x="160" y="98" fontSize="10" fontWeight="bold" fill="#3f51b5" textAnchor="middle">85.420 = 80.000 + 5.000 + 400 + 20 + 0</text>
+            </svg>
+          );
+        case "1-1":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <g transform="translate(80, 20)">
+                <path d="M 60,75 L 80,45 L 100,75 Z" fill="#94a3b8" stroke="black" strokeWidth="2" />
+                <line x1="80" y1="75" x2="80" y2="45" stroke="black" strokeWidth="2" />
+                <line x1="10" y1="40" x2="150" y2="50" stroke="black" strokeWidth="4" strokeLinecap="round" />
+                <line x1="30" y1="42" x2="30" y2="25" stroke="black" strokeWidth="1.5" />
+                <rect x="5" y="5" width="50" height="20" rx="4" fill="#E8F5E9" stroke="black" strokeWidth="1.5" />
+                <text x="30" y="19" fontSize="10" fontWeight="black" fill="#2E7D32" textAnchor="middle">75.200</text>
+                <line x1="130" y1="48" x2="130" y2="30" stroke="black" strokeWidth="1.5" />
+                <rect x="105" y="10" width="50" height="20" rx="4" fill="#FFEBEE" stroke="black" strokeWidth="1.5" />
+                <text x="130" y="24" fontSize="10" fontWeight="black" fill="#C62828" textAnchor="middle">75.100</text>
+                <text x="80" y="25" fontSize="16" fontWeight="black" fill="#2E7D32" textAnchor="middle">&gt;</text>
+              </g>
+              <text x="160" y="105" fontSize="10" fontWeight="bold" fill="#2e7d32" textAnchor="middle">75.200 lebih besar dari 75.100</text>
+            </svg>
+          );
+        case "1-2":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <rect x="40" y="15" width="240" height="70" rx="12" fill="#FFFDE7" stroke="black" strokeWidth="2" />
+              <text x="60" y="42" fontSize="11" fontWeight="bold" fill="#5d4037">Belanja cangkul:</text>
+              <text x="165" y="42" fontSize="11" fontWeight="black" fill="#3e2723">3 × Rp25.000 = Rp75.000</text>
+              <text x="60" y="65" fontSize="11" fontWeight="bold" fill="#5d4037">Kembalian Uang:</text>
+              <text x="165" y="65" fontSize="11" fontWeight="black" fill="#2e7d32">Rp100.000 - Rp75.000 = Rp25.000 💵</text>
+              <text x="160" y="103" fontSize="10" fontWeight="bold" fill="#d84315" textAnchor="middle">Dahulukan operasi Kali sebelum Kurang!</text>
+            </svg>
+          );
+        case "2-0":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <defs>
+                <marker id="arrow-c5" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#E65100" />
+                </marker>
+              </defs>
+              <text x="160" y="22" fontSize="10" fontWeight="bold" fill="#d84315" textAnchor="middle">Kelipatan 4 (Lompat +4):</text>
+              <g transform="translate(10, 35)">
+                {[4, 8, 12, 16, 20].map((num, idx) => (
+                  <g key={idx} transform={`translate(${idx * 60}, 0)`}>
+                    <circle cx="20" cy="20" r="16" fill="#FFF3E0" stroke="black" strokeWidth="1.5" />
+                    <text x="20" y="24" fontSize="12" fontWeight="black" fill="#E65100" textAnchor="middle">{num}</text>
+                    {idx < 4 && (
+                      <path d="M 38,15 Q 50,5 62,15" fill="none" stroke="#E65100" strokeWidth="1.5" markerEnd="url(#arrow-c5)" />
+                    )}
+                  </g>
+                ))}
+              </g>
+              <text x="160" y="105" fontSize="9" fontWeight="bold" fill="#64748b" textAnchor="middle">Faktorisasi Prima 12 = 2² × 3</text>
+            </svg>
+          );
+        case "2-1":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <g transform="translate(20, 15)">
+                <text x="0" y="20" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 6:</text>
+                <text x="80" y="20" fontSize="10" fontWeight="black" fill="#4b5563">6, 12, 18, <tspan fill="#d97706" fontWeight="black">24</tspan>, 30...</text>
+                <text x="0" y="45" fontSize="10" fontWeight="bold" fill="#374151">Kelipatan 8:</text>
+                <text x="80" y="45" fontSize="10" fontWeight="black" fill="#4b5563">8, 16, <tspan fill="#d97706" fontWeight="black">24</tspan>, 32, 40...</text>
+                <rect x="0" y="65" width="280" height="25" rx="6" fill="#FFF8E1" stroke="#FFB300" strokeWidth="1.5" />
+                <text x="140" y="81" fontSize="10" fontWeight="black" fill="#B78103" textAnchor="middle">KPK (Kecil & Sama) = 24 ⏰</text>
+              </g>
+            </svg>
+          );
+        case "2-2":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <g transform="translate(20, 15)">
+                <text x="0" y="20" fontSize="10" fontWeight="bold" fill="#374151">Faktor 12:</text>
+                <text x="80" y="20" fontSize="10" fontWeight="black" fill="#4b5563">1, 2, 3, 4, <tspan fill="#059669" fontWeight="black">6</tspan>, 12</text>
+                <text x="0" y="45" fontSize="10" fontWeight="bold" fill="#374151">Faktor 18:</text>
+                <text x="80" y="45" fontSize="10" fontWeight="black" fill="#4b5563">1, 2, 3, <tspan fill="#059669" fontWeight="black">6</tspan>, 9, 18</text>
+                <rect x="0" y="65" width="280" height="25" rx="6" fill="#E8F5E9" stroke="#81C784" strokeWidth="1.5" />
+                <text x="140" y="81" fontSize="10" fontWeight="black" fill="#2E7D32" textAnchor="middle">FPB (Besar & Sama) = 6 🍎</text>
+              </g>
+            </svg>
+          );
+        case "3-0":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <text x="160" y="25" fontSize="14" fontWeight="black" fill="#374151" textAnchor="middle">
+                1/2 + 1/3 = 3/6 + 2/6 = <tspan fill="#9c27b0">5/6</tspan>
+              </text>
+              <g transform="translate(20, 45)">
+                <circle cx="40" cy="30" r="22" fill="white" stroke="black" strokeWidth="1.5" />
+                <path d="M 40,8 A 22,22 0 0,1 40,52 Z" fill="#E1BEE7" stroke="black" strokeWidth="1.5" />
+                <text x="40" y="68" fontSize="10" fontWeight="bold" textAnchor="middle">1/2 (3/6)</text>
+                <text x="95" y="35" fontSize="20" fontWeight="black">+</text>
+                <circle cx="150" cy="30" r="22" fill="white" stroke="black" strokeWidth="1.5" />
+                <path d="M 150,30 L 150,8 A 22,22 0 0,1 169,41 Z" fill="#D1C4E9" stroke="black" strokeWidth="1.5" />
+                <line x1="150" y1="30" x2="131" y2="41" stroke="black" strokeWidth="1.5" />
+                <line x1="150" y1="30" x2="169" y2="41" stroke="black" strokeWidth="1.5" />
+                <text x="150" y="68" fontSize="10" fontWeight="bold" textAnchor="middle">1/3 (2/6)</text>
+                <text x="200" y="35" fontSize="20" fontWeight="black">=</text>
+                <circle cx="250" cy="30" r="22" fill="#E1BEE7" stroke="black" strokeWidth="1.5" />
+                <path d="M 250,30 L 250,8 L 231,41 Z" fill="white" stroke="black" strokeWidth="1.5" />
+                <text x="250" y="68" fontSize="10" fontWeight="bold" textAnchor="middle">5/6 🍰</text>
+              </g>
+            </svg>
+          );
+        case "3-1":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <rect x="50" y="15" width="220" height="60" rx="10" fill="#E0F2F1" stroke="black" strokeWidth="2" />
+              <text x="160" y="40" fontSize="14" fontWeight="black" fill="#004D40" textAnchor="middle">
+                2/3 × 3/4 = (2 × 3) / (3 × 4) = 6/12
+              </text>
+              <text x="160" y="62" fontSize="12" fontWeight="black" fill="#00796B" textAnchor="middle">
+                Sederhanakan: 6/12 = 1/2 🍰
+              </text>
+              <text x="160" y="103" fontSize="10" fontWeight="bold" fill="#004d40" textAnchor="middle">Langsung kali: Atas × Atas, Bawah × Bawah!</text>
+            </svg>
+          );
+        case "3-2":
+          return (
+            <svg viewBox="0 0 320 120" className="w-full h-auto max-h-[120px] mx-auto overflow-visible">
+              <rect x="40" y="15" width="240" height="70" rx="12" fill="#F3E5F5" stroke="black" strokeWidth="2" />
+              <text x="160" y="42" fontSize="14" fontWeight="black" fill="#4A148C" textAnchor="middle">
+                1/2 ÷ 3/4 = 1/2 <tspan fill="#d500f9">×</tspan> <tspan fill="#d500f9">4/3</tspan>
+              </text>
+              <text x="160" y="68" fontSize="14" fontWeight="black" fill="#4A148C" textAnchor="middle">
+                = (1 × 4) / (2 × 3) = 4/6 = <tspan fill="#2e7d32">2/3</tspan>
+              </text>
+              <text x="160" y="103" fontSize="10" fontWeight="bold" fill="#4a148c" textAnchor="middle">Balik pecahan pembagi, lalu ubah jadi perkalian!</text>
+            </svg>
+          );
+        default:
+          break;
+      }
+    }
+
     // Width and height of card for SVG is 320x150
     switch (id) {
       // 1. Desa Padi (Penjumlahan) -> 2 groups of items merging
@@ -316,7 +528,7 @@ export const MaterialScreen = ({
                   <Compass size={14} className="animate-spin-slow" /> KONSEP MATEMATIKA
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight mt-1">
-                  {mission.material.concept}
+                  {displayMaterial.concept}
                 </h2>
                 <div className="h-1.5 w-20 bg-indigo-500 rounded-full mt-2 border border-black/10"></div>
               </div>
@@ -325,7 +537,7 @@ export const MaterialScreen = ({
               <div className="p-4 bg-[#f5f3ff] border-2 border-black rounded-2xl shadow-sm">
                 <h4 className="font-bold text-indigo-900 text-sm mb-1">💡 Penjelasan Konsep</h4>
                 <p className="text-[18px] text-slate-700 leading-relaxed font-extrabold">
-                  {mission.material.explanation}
+                  {displayMaterial.explanation}
                 </p>
               </div>
 
@@ -333,7 +545,7 @@ export const MaterialScreen = ({
               <div className="p-4 bg-yellow-100 border-2 border-black rounded-2xl shadow-sm">
                 <h4 className="font-bold text-amber-900 text-sm mb-1 flex items-center gap-1">📝 Contoh Nyata:</h4>
                 <p className="text-[18px] text-slate-700 leading-relaxed font-extrabold">
-                  {mission.material.example}
+                  {displayMaterial.example}
                 </p>
               </div>
 
@@ -440,6 +652,7 @@ export const MaterialScreen = ({
         {showAlgebraBook && (
           <AlgebraBookModal
             chapter={activeChapter}
+            initialPertemuan={initialPertemuan}
             onClose={() => setShowAlgebraBook(false)}
             onStartExpedition={() => {
               setShowAlgebraBook(false);
